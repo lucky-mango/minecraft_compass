@@ -1,6 +1,6 @@
 #include <Adafruit_NeoPixel.h>
 
-#define LED_PIN     9
+#define LED_PIN     3
 #define LED_COUNT   56
 #define BRIGHTNESS  100
 
@@ -383,9 +383,18 @@ void setup() {
 }
 
 void loop() {
-  for (int i = 0; i < 25; i++) {
+  int i=0;
+  while (i < 25) {
         showPage(i);
+        i++;
         delay(100);  // 1 second per page, adjust as needed
+  }
+  i=0;
+  while (i < 25) {
+        strip.setBrightness(BRIGHTNESS-50);
+        showPage(i);
+        i++;
+        delay(100);
   }
   //showPage(9);   // change index 0–26 to show any page
 }
