@@ -1,0 +1,66 @@
+"""V4 design estimates. Run with Python 3 and NumPy. No hardware is driven."""
+
+from itertools import product
+from pathlib import Path
+import csv
+
+import numpy as np
+
+
+def check_bom():
+    path = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports/v4-BOM.csv"
+    with path.open(encoding="utf-8-sig") as f:
+        values = {ref.strip(): row["Value"] for row in csv.DictReader(f)
+                  if row["Assembly"] == "Fit" for ref in row["References"].split(",")}
+    for ref, expected in {
+        "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
+        "R12": "4.42k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
+        "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
+    }.items():
+        if values.get(ref) != expected:
+            raise ValueError(f"Recheck assumptions for {ref} before using this calculation")
+
+
+def hotplug(step_ns):
+    # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
+    # shunts the series R16/C17 branch. R13 is fitted. Ignore XIAO, eFuse
+    # turn-on, protection cutoff, contact bounce and capacitor parasitics.
+    # Time in us, L in uH, C in uF, R in ohms and energy in uJ.
+    cases = list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [47, 100]))
+    r, inductance, c16, c17 = np.array(cases).T
+    dt = step_ns / 1000
+
+    def derivative(state):
+        current, bat, reservoir, _ = state
+        branch = (bat - reservoir) / 0.22
+        return np.array([(4.2 - current * r - bat) / inductance,
+                         (current - branch) / c16, branch / c17, branch**2 * 0.22])
+
+    state = np.zeros((4, len(cases)))
+    peak = np.zeros_like(state)
+    for _ in range(round(200 / dt)):
+        k1 = derivative(state)
+        k2 = derivative(state + dt * k1 / 2)
+        k3 = derivative(state + dt * k2 / 2)
+        k4 = derivative(state + dt * k3)
+        state += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        np.maximum(peak, state, out=peak)
+    return peak
+
+
+if __name__ == "__main__":
+    check_bom()
+    for mode, ref in [("PWM", 0.595), ("PFM", 0.601)]:
+        print(f"{mode} typical {ref * 8.32:.3f} V")
+    for label, ratio, tol, low, high in [
+        ("V5 PWM", 7.32, 0.01, 0.580, 0.610),
+        ("U5 OV rising", 3.16, 0.001, 1.13, 1.27),
+    ]:
+        k = (1 + tol) / (1 - tol)
+        print(f"{label} divider only {low*(1+ratio/k):.3f} to {high*(1+ratio*k):.3f} V")
+    for vin in [3.1, 3.7, 4.2]:
+        print(f"{vin} V at converter, 85% efficiency, 0.46 A input: {1000*vin*0.85*0.46/5:.1f} mA at 5 V")
+    peak = hotplug(5)
+    np.testing.assert_allclose(peak, hotplug(10), rtol=0.001)
+    print(f"{peak.shape[1]} hypothetical steps. Peak BAT {peak[1].min():.3f} to {peak[1].max():.3f} V")
+    print(f"Max lead current {peak[0].max():.2f} A, R16 energy {peak[3].max():.1f} uJ over 200 us")

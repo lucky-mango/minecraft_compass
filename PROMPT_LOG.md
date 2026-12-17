@@ -71,3 +71,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Resumed the interrupted review, confirmed the 5 V documentation was already published and included the subsequent local routing edit as requested. Kept the EN reroute, relocated EN via and three relocated ground vias. Updated copper, drills, fabrication ZIP, STEP model and both board previews. Left local export preferences and the separate STEP copy alone.
 
 **Checks.** ERC, DRC and schematic parity passed. Checked track angles and moved via clearances. Verified all 54 fitted placements against the BOM and placement export, all four moved drill coordinates against the STEP model within rounding, and all 11 ZIP members against the generated files. Mask, paste, silkscreen and outline geometry are unchanged. Loaded 5 V operation, hot-plug behavior, indicator brightness and enclosure fit still require physical checks.
+
+## 2026-12-17 · V3 redstone artwork and V4 validation
+
+**Request and work.** Restored the original V3 redstone polygons on both silk layers, preserving the back position and shifting the front graphic 2.15 mm down to avoid U2 and C20. Moved the adjacent labels. Updated previews and fabrication files. Added a repeatable power calculation and hot-plug model. Skipped enclosure fit as requested.
+
+**Checks.** ERC, DRC, schematic parity, a separate 0.10 mm silk clearance check, firmware compilation and host simulations passed. Checked all 25 frames, activity timing, sensor faults, recovery and heading wrap. All 54 placements match. Only the two silk layers changed in the fabrication artwork. The PWM tolerance estimate reaches 4.742 V. The 36 passive input cases predict up to 16.5 A instantaneous lead current. No physical board was detected. Loaded voltage, startup, unplug and reconnect transients, R16 pulse rating, thermal behavior, charging, heading accuracy and LED brightness remain unverified.
