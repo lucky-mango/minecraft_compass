@@ -54,6 +54,8 @@ Orange replaces amber for the magnetometer. These are generic parts. The listing
 
 ## Power path and design limits
 
+**Battery input at J3 is 3.7 V nominal and 4.2 V fully charged. The regulated output at TP4 is 5 V nominal.** V4 keeps the original TPS61023 feedback divider with R1 at 732 kOhm and R2 at 100 kOhm. Using the typical feedback voltages in [TI's electrical characteristics](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=5), the divider gives about 4.95 V in PWM mode and 5.00 V in power-saving mode. The actual voltage varies with load and component tolerances.
+
 The BatteryPower net class defaults to 0.80 mm for BAT, BAT_F and VIN. XiaoBattery defaults to 0.60 mm for CELL. These are routing defaults. Check local widths again after editing.
 
 - BAT runs at 0.80 mm from J3 to R14 and R13. The XIAO feed from R14 to U3 uses 0.60 mm with two 0.30 mm drilled vias at each layer transition. The thinner CELL branch feeds the R7 measurement divider.
@@ -65,12 +67,12 @@ J3 feeds two separate branches. R14 links the XIAO battery pad and charger direc
 
 | Point | Function |
 | --- | --- |
-| TP1 / TP5 | Battery / common ground |
+| TP1 / TP5 | Battery input (4.2 V maximum) / common ground |
 | TP2 | Protected input VIN feeding U1 and L1 |
 | TP3 | U1 enable, released by U7 through R9 after VIN clears ~2.93 V for ~10 ms |
-| TP4 | V5 before R15, nominal 4.992 V |
+| TP4 | Regulated V5 before R15, nominal 5 V |
 | TP6 | XIAO 3.3 V |
-| TP7 | Matrix supply after R15 |
+| TP7 | Matrix supply LED5 after R15, nominal 5 V |
 | L1 pad 2 | SW probe point on the left inductor termination. Use the existing pad to avoid a stub. |
 
 R10 and R11 set nominal overvoltage shutdown near 4.99 V. C15 controls input slew. R12 sets approximately **0.49 A on the converter input**, not on the 5 V output. At 3.1 V, assuming 85% efficiency and 0.46 A input limit, the estimated available 5 V current is 242 mA before margin. The XIAO consumes additional current through R14. Check the total at J3 against the actual wires, contacts and pack. The [JST SH rating](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf) is 1 A with AWG 28. The [matching WLY-103443 sheet](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/03/R177573.pdf) lists 1.5 A maximum discharge. Verify the actual pack and harness.
@@ -101,7 +103,7 @@ A V3 short from BAT to GND with no matrix attached implicates the daughterboard.
 
 1. Inspect the unpowered V4 assembly and measure BAT, VIN and V5 resistance to ground after capacitor settling. Check J3 polarity and the XIAO slot. Start with R14 and R15 open, no USB and no battery. Use a current-limited bench supply, first at 3.7 V with a low current limit. Stop on a persistent current limit or heating. Verify TP2, TP3, TP4 and D1 before connecting loads.
 2. Capture both plug and unplug events using a battery simulator, the actual lead and a short ground spring at U1. Measure VIN, EN, VOUT and SW at the device, including rapid reconnects with residual output charge. Check 3.1, 3.7 and 4.2 V. Target 4.75–5.25 V in regulation. Keep VIN and VOUT inside their operating ranges and check measured peaks and durations against [TI section 6.1](https://www.ti.com/lit/ds/symlink/tps61023.pdf). Do not use absolute maximum ratings as design targets.
-3. With power off between changes, fit R14 and then R15. Test the XIAO and sensors first, then the intended matrix. Check 20 controlled reconnects at each input voltage with and without the matrix. Record overshoot, startup current, voltage droop, thermal rise, eFuse cycling and any unexpected resets. A bench supply can mask battery transients. Repeat with the verified protected pack only once the bench tests pass.
+3. With power off between changes, fit R14 and then R15. Test the XIAO and sensors first, then the intended matrix. With the compass needle running, measure TP4, TP7 and the matrix input relative to their local grounds at 3.1, 3.7 and 4.2 V input. Check for 4.75 to 5.25 V during steady operation and record the lowest voltage during frame changes. Check 20 controlled reconnects at each input voltage with and without the matrix. Record overshoot, startup current, voltage droop, thermal rise, eFuse cycling and any unexpected resets. A bench supply can mask battery transients. Repeat with the verified protected pack only once the bench tests pass.
 4. Verify charging with the correct pack and no bench supply attached. Check USB insertion and removal, charge termination, and operation near low battery. Check the two LEDs separately by disabling each sensor in a test build. Confirm D1, heading stability and the enclosure fit. Record results before releasing a production batch.
 
 References: [TPS61023 layout guide](https://www.ti.com/lit/an/slvaes4/slvaes4.pdf), [TPS259573 eFuse](https://www.ti.com/lit/ds/symlink/tps2595.pdf), [voltage supervisors](https://www.ti.com/lit/ds/symlink/tlv809e.pdf), [hot-plug transients](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf), [XIAO battery charging](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).

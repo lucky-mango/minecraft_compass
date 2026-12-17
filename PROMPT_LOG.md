@@ -59,3 +59,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Sourced D1–D3 from one Indian vendor to reduce part and delivery costs. Recorded RoboticsDNA 0402 SKUs in the schematic and BOM. Changed D3 from amber to orange in the board value, placement list and assembly map. Refreshed the schematic PDF and documented the original alternatives.
 
 **Checks.** ERC, DRC and schematic parity passed with no unconnected pads. No footprint, resistor, copper or stencil changes. Verify sample fit, polarity and brightness before batch assembly. Shipping depends on checkout.
+
+## 2026-12-17 · Retain the original 5 V boost circuit
+
+**Request and work.** Rechecked the Indian LED options and kept the RoboticsDNA indicators. Compared the original and V4 TPS61023 feedback networks. Dropped the proposed 3 A redesign at the user's request. Clarified the 4.2 V fully charged battery input and nominal 5 V output in the schematic and README. Updated the schematic PDF and added loaded matrix voltage checks.
+
+**Checks.** KiCad ERC, DRC and schematic parity passed. Compared schematic records against the previous revision and confirmed only annotations changed. PCB, BOM and Gerbers are unchanged. Physical regulation under load remains unverified.
