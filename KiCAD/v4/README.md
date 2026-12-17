@@ -42,6 +42,13 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 
 ## Power path and design limits
 
+The BatteryPower net class defaults to 0.80 mm for BAT, BAT_F and VIN. XiaoBattery defaults to 0.60 mm for CELL. These are routing defaults. Check local widths again after editing.
+
+- BAT runs at 0.80 mm from J3 to R14 and R13. The XIAO feed from R14 to U3 uses 0.60 mm with two 0.30 mm drilled vias at each layer transition. The thinner CELL branch feeds the R7 measurement divider.
+- BAT_F uses 0.80 mm through C16 with a 0.48 mm approach to U5 and a 0.45 mm link between its input pins. The R10 sense branch is 0.33 mm.
+- VIN leaves U5 through a short 0.33 mm escape. The feed narrows to 0.60 mm around U6 and 0.52 mm for about 5.5 mm past R2, C12 and C6. It returns to 0.60 mm toward C1. The link between the local VIN pours uses 0.40 mm for about 4 mm beside C1 and U2, then 0.80 mm into L1. The IC pin, bypass, supervisor and probe branches use narrower tracks.
+- A 45° routing grid applies to track directions. Three-way branches and multiple connections inside pads can still have perpendicular arms. Verify voltage drop and temperature at the intended load before production.
+
 J3 feeds two separate branches. R14 links the XIAO battery pad and charger directly to the pack. R13 feeds the TPS259573 eFuse, followed by the TPS61023 and R15 to the matrix. The XIAO USB 5 V pin is isolated from V5. Remove links only with all power disconnected. Leave R14 installed for normal charging. The eFuse protects only the boost branch.
 
 | Point | Function |

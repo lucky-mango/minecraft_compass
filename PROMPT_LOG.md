@@ -47,3 +47,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Located the matrix level shifter U2 below L1 and traced the signal to J1. Removed the component key and dividers from beneath the XIAO, keeping the external U3 reference and the separate assembly map.
 
 **Checks.** DRC and schematic parity passed. Only the front silkscreen artwork changed in the fabrication package.
+
+## 2026-12-17 · V4 battery routing and trace angles
+
+**Request and work.** Answered the indicator LED ordering question from the BOM. Widened the battery and protected supply paths, paired the CELL vias, adjusted neighbouring signal routes, cleaned up bends and added power net classes. Kept the local board edits and all component positions. Refilled zones and regenerated the fabrication ZIP, STEP and both previews.
+
+**Checks.** KiCad 9.0.4 reported zero DRC violations, unconnected pads or schematic mismatches. Compared pad nets and placement with the starting board. Checked track directions and bends separately and verified all 11 ZIP members against the exports. The README records the narrower VIN sections and the distinction between bends and branch junctions. Voltage drop and heating still need bench validation.
