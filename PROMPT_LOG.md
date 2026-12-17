@@ -33,3 +33,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work.** Reduced the outline from 41 × 33 mm to 38.65 × 33 mm. Moved TP1–TP7 to the back with their numbers and signal names. Kept the fitted parts on top, shortened the switch route to L1 and added ground stitching. Grouped crowded references in a front assembly key under the XIAO. Updated fabrication files, placement data, STEP, assembly map and previews.
 
 **Checks and open issues.** ERC, DRC and schematic parity passed. Compared placement, mounting circles, slot and non-via drills with the previous revision. Confirmed all seven test openings in the bottom mask only. Check XIAO overhang, the 0.836 mm right mounting-hole margin, case fit and electrical performance on a prototype.
+
+## 2026-12-17 · Single-sided assembly and connected schematic
+
+**Request.** Prefer 0603 passives where placement and routing allow, improve sensor bypass and converter access, preserve hotplate assembly where possible and show the supporting circuits connected to their ICs as in V3.
+
+**Work.** Converted 19 fitted resistors and capacitors plus optional C12 from 0402 to 0603. Kept all fitted parts on top and retained the fixed module, sensor and mounting geometry. Rerouted the sensor area, connected C10 directly to IC1 and moved crossing traces away from the magnetometer center. Corrected C22 to 10 nF and specified 50 V X7R for C7. Redrew the schematic with wired local circuits and updated the assembly and fabrication exports.
+
+**Checks and open issues.** The before and after schematic netlists have identical pin connectivity. KiCad ERC, DRC and schematic parity checks passed. Confirmed that the fitted BOM matches all 54 placement records and checked drill clearance to SMD pads. Single-sided reflow, hot-plug behavior, case fit and magnetic accuracy still need physical validation.

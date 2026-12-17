@@ -10,6 +10,22 @@ All fitted parts and their references are on the front. For dense groups the fro
 
 The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
+## Passive sizes and placement
+
+All 54 fitted components, including the hot-plug protection, are on the front for single-sided reflow. The [BOM](exports/v4-BOM.csv) and [placement file](exports/v4-positions.csv) match this revision. Use the new paste layer when ordering a stencil.
+
+| Fitted resistors and capacitors | Count | Placement |
+| --- | ---: | --- |
+| 0603 | 28 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
+| 0402 | 10 | C5, C11, C14, C15, C19, R3, R9, R10, R11 and R19 retain local clearance at the ICs, converter or LED row |
+| 0805 and 1206 | 2 | R16 and C17 retain their pulse and capacitance requirements |
+
+D1–D3 remain 0402. The optional C12 footprint between R1 and R2 is now 0603. Leave it empty along with R8 and C13 for initial testing.
+
+The [MPU6050 circuit on page 22](../../Datasheets/MPU-6050-QFN-24-3-Axis-GyroAccelerometer-IC-1.pdf#page=22) calls for **10 nF at VLOGIC**. Fit that value at C22 instead of the previous 100 nF. Use 2.2 nF X7R rated for 50 V at C7. C5 filters REGOUT and C6 bypasses VDD.
+
+The magnetometer reservoir C10 connects directly to IC1 pin 10 on the front. The MPU interrupt and 3.3 V feed no longer cross the center of IC1. See the [QMC5883L guidance on page 8](../../Datasheets/C976032_5B9A2F3901E175046CBA037B1F18A1F2.pdf#page=8) for magnetic materials and capacitor ESR. Verify heading with the actual assembled hardware and the matrix running.
+
 ## Harness and assembly
 
 Keep the repinned V3 harness. With the battery and USB removed, check continuity between J3 pin 1 and TP5. Measure the disconnected pack's polarity separately before plugging it in. No reverse-polarity protection is fitted.
