@@ -65,3 +65,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Rechecked the Indian LED options and kept the RoboticsDNA indicators. Compared the original and V4 TPS61023 feedback networks. Dropped the proposed 3 A redesign at the user's request. Clarified the 4.2 V fully charged battery input and nominal 5 V output in the schematic and README. Updated the schematic PDF and added loaded matrix voltage checks.
 
 **Checks.** KiCad ERC, DRC and schematic parity passed. Compared schematic records against the previous revision and confirmed only annotations changed. PCB, BOM and Gerbers are unchanged. Physical regulation under load remains unverified.
+
+## 2026-12-17 · Synchronize the V4 board and fabrication files
+
+**Request and work.** Resumed the interrupted review, confirmed the 5 V documentation was already published and included the subsequent local routing edit as requested. Kept the EN reroute, relocated EN via and three relocated ground vias. Updated copper, drills, fabrication ZIP, STEP model and both board previews. Left local export preferences and the separate STEP copy alone.
+
+**Checks.** ERC, DRC and schematic parity passed. Checked track angles and moved via clearances. Verified all 54 fitted placements against the BOM and placement export, all four moved drill coordinates against the STEP model within rounding, and all 11 ZIP members against the generated files. Mask, paste, silkscreen and outline geometry are unchanged. Loaded 5 V operation, hot-plug behavior, indicator brightness and enclosure fit still require physical checks.
