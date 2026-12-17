@@ -72,14 +72,20 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 
 **Checks.** ERC, DRC and schematic parity passed. Checked track angles and moved via clearances. Verified all 54 fitted placements against the BOM and placement export, all four moved drill coordinates against the STEP model within rounding, and all 11 ZIP members against the generated files. Mask, paste, silkscreen and outline geometry are unchanged. Loaded 5 V operation, hot-plug behavior, indicator brightness and enclosure fit still require physical checks.
 
+## 2026-12-17 · V3 redstone artwork and V4 validation
+
+**Request and work.** Restored the original V3 redstone polygons on both silk layers, preserving the back position and shifting the front graphic 2.15 mm down to avoid U2 and C20. Moved the adjacent labels. Updated previews and fabrication files. Added a repeatable power calculation and hot-plug model. Skipped enclosure fit as requested.
+
+**Checks.** ERC, DRC, schematic parity, a separate 0.10 mm silk clearance check, firmware compilation and host simulations passed. Checked all 25 frames, activity timing, sensor faults, recovery and heading wrap. All 54 placements match. Only the two silk layers changed in the fabrication artwork. The PWM tolerance estimate reaches 4.742 V. The 36 passive input cases predict up to 16.5 A instantaneous lead current. No physical board was detected. Loaded voltage, startup, unplug and reconnect transients, R16 pulse rating, thermal behavior, charging, heading accuracy and LED brightness remain unverified.
+
 ## 2026-12-17 · Front-side connector and indicator legends
 
 **Request and work.** Corrected the remaining bottom-side connector and status legends. Numbered J1 pins, marked J3 polarity, placed 5V, MPU and MAG beside the LEDs and repositioned R12 and R15 text. Kept the rear test labels and both redstone graphics. Updated the previews and Gerber bundle.
 
 **Checks.** Passed ERC, DRC, schematic parity and a separate 0.10 mm silk clearance check. Reviewed the renders and verified 54 placements and 11 archive entries. Only front and back silk artwork changed. Physical print legibility remains to be checked.
 
-## 2026-12-17 · V3 redstone artwork and V4 validation
+## 2026-12-17 · Purchasing BOM and 5 V protection guide
 
-**Request and work.** Restored the original V3 redstone polygons on both silk layers, preserving the back position and shifting the front graphic 2.15 mm down to avoid U2 and C20. Moved the adjacent labels. Updated previews and fabrication files. Added a repeatable power calculation and hot-plug model. Skipped enclosure fit as requested.
+**Request and work.** Combined the full V4 daughterboard shopping list and illustrated power explanation in one PDF. Added an editable CSV with order codes, source links, quantities, minimum packs and estimates. Included the battery and cables for an existing matrix. Covered normal operation, plug-in, overload and low input voltage.
 
-**Checks.** ERC, DRC, schematic parity, a separate 0.10 mm silk clearance check, firmware compilation and host simulations passed. Checked all 25 frames, activity timing, sensor faults, recovery and heading wrap. All 54 placements match. Only the two silk layers changed in the fabrication artwork. The PWM tolerance estimate reaches 4.742 V. The 36 passive input cases predict up to 16.5 A instantaneous lead current. No physical board was detected. Loaded voltage, startup, unplug and reconnect transients, R16 pulse rating, thermal behavior, charging, heading accuracy and LED brightness remain unverified.
+**Checks.** Reconciled all 54 fitted parts with placements and all three tuning options with the design BOM. Reviewed all eight rendered pages and checked the 47 purchasing rows. Prices and availability are snapshots. R16 is a provisional cost only pending pulse qualification. Check battery termination, capacitor bias, actual freight and taxes before ordering.

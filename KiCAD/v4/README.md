@@ -4,6 +4,10 @@
 
 ## Reading the revised layout
 
+Open the [eight-page purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
+
+With USB on the left, the front silk beside J1 lists pins 3, 2 and 1 from top to bottom. DIN identifies the matrix destination of the board's DOUT signal. J3 shows BAT+ above GND−. The 5V, MPU and MAG labels sit beside their respective LEDs.
+
 The V3 redstone graphics are board silkscreen polygons. The back keeps the original centre at (96.4, 46.4) mm. The front keeps the original size and X coordinate, with its centre 2.15 mm lower at (116.5, 69.65) mm to clear U2 and C20. Both are visible in the board previews. The assembly map remains a component locator.
 
 The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
