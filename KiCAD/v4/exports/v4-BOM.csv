@@ -1,0 +1,40 @@
+References,Quantity to fit,Assembly,Value,Part number,Footprint,Notes
+C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,Check effective capacitance under bias
+C10,1,Fit,4.7uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
+C12,0,DNP,220pF,,C_0402_1005Metric,Tuning only
+C13,0,DNP,330pF,,C_0402_1005Metric,Tuning only
+C15,1,Fit,3.3nF,,C_0402_1005Metric,"C0G, 5%, >=10 V"
+C16,1,Fit,1uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
+C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Target >=47 uF effective at 4.2 V. Verify bias curve
+"C2, C3",2,Fit,22uF,CL10A226MO7JZNC,C_0603_1608Metric,Check effective capacitance under bias
+C4,1,Fit,10uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
+"C5, C6, C8, C11, C14, C18, C19, C20, C21, C22",10,Fit,100nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
+C7,1,Fit,2.2nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
+C9,1,Fit,220nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
+D1,1,Fit,Green,APHHS1005LCGCK,LED_0402_1005Metric,"0402 LED. Pad 1 cathode, north edge"
+D2,1,Fit,Blue,APHHS1005LQBC/D-V,LED_0402_1005Metric,"0402 LED. Pad 1 cathode, north edge"
+D3,1,Fit,Amber,150040AS73240,LED_0402_1005Metric,"0402 LED. Pad 1 cathode, north edge"
+IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,
+J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"1 GND, 2 LED5, 3 DOUT"
+J3,1,Fit,BATTERY,SM02B-SRSS-TB(LF)(SN),V3_Battery_SH,"Pad 1 negative, pad 2 positive"
+L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,1 uH shielded. SW on pad 2
+R1,1,Fit,732k,,R_0402_1005Metric,1% unless specified
+R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,0.1%
+R11,1,Fit,10k 0.1%,,R_0402_1005Metric,0.1%
+R12,1,Fit,4.42k,,R_0402_1005Metric,"1%, nominal boost input limit 0.49 A"
+"R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"Isolation jumper, >=1 A"
+R16,1,Fit,0.22R pulse,,R_0805_2012Metric,Pulse rated 0805. Verify energy and peak current before fitting
+R17,1,Fit,100R,,R_0402_1005Metric,1% unless specified
+"R2, R6, R7, R18",4,Fit,100k,,R_0402_1005Metric,1% unless specified
+R20,1,Fit,1k,,R_0402_1005Metric,1% unless specified
+R21,1,Fit,2.7k,,R_0402_1005Metric,1% unless specified
+"R3, R4, R5, R19",4,Fit,4.7k,,R_0402_1005Metric,1% unless specified
+R8,0,DNP,10R,,R_0402_1005Metric,Tuning only
+R9,1,Fit,47k,,R_0402_1005Metric,1% unless specified
+U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,
+U2,1,Fit,SN74LVC1T45DBVR,SN74LVC1T45DBVR,SOT-23-6,
+U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD,"Seeed XIAO ESP32-C3, solder underside BAT contacts"
+U4,1,Fit,MPU-6050,MPU-6050,InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,
+U5,1,Fit,TPS259573DSGR,TPS259573DSGR,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,Ground exposed pad 9
+U6,1,Fit,TLV809EC46DBZR,TLV809EC46DBZR,SOT-23-3,"Push pull, 4.63 V, 10 ms"
+U7,1,Fit,TLV803EC29DBZR,TLV803EC29DBZR,SOT-23-3,"Open drain, 2.93 V, 10 ms"

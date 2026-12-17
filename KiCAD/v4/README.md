@@ -1,0 +1,70 @@
+# Compass daughterboard V4
+
+**Prototype for bench validation.** Open [v4.kicad_pro](v4.kicad_pro) in KiCad 9. Use the [schematic](exports/v4-schematic.pdf), [component map](exports/v4-assembly.svg) and [top view](exports/v4-top.png) together. The project includes local symbols and footprints. For 3D models keep the repository's `3D_models` directory in place and use the KiCad 9 model library.
+
+## Reading the revised layout
+
+The [bottom view](exports/v4-bottom.png) shows C1–C22, U1–U7 and IC1 near their corresponding positions on the opposite face. All parts mount on the front. Use the [assembly map](exports/v4-assembly.svg) for exact placement and unpopulated parts. The rear markings are static text and must be checked again if parts move.
+
+The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. The revised copper adds local VIN and V5 pours and two ground vias. The optional snubber branch and the smaller ground via count differ from TI's example. The existing STEP is the mechanical fit reference from before the two via additions.
+
+## Harness and assembly
+
+Keep the repinned V3 harness. With the battery and USB removed, check continuity between J3 pin 1 and TP5. Measure the disconnected pack's polarity separately before plugging it in. No reverse-polarity protection is fitted.
+
+| Connector | Pin 1 | Pin 2 | Pin 3 |
+| --- | --- | --- | --- |
+| J3 battery, SH 1.0 mm | GND | BAT+, 1S 4.2 V max | — |
+| J1 matrix, SH 1.0 mm | GND | LED5 | DOUT to DIN |
+
+- [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
+- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 54 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
+- V3 and V4 have identical Gerber profile movements, connector locations, sensor pad locations and battery slot drill centers. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. Check paste coverage and inspect for bridges at the slot.
+- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green lights when V5 exceeds about 4.63 V for 10 ms. D2 blue indicates an MPU6050 sample and D3 amber indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
+
+## Power path and design limits
+
+J3 feeds two separate branches. R14 links the XIAO battery pad and charger directly to the pack. R13 feeds the TPS259573 eFuse, followed by the TPS61023 and R15 to the matrix. The XIAO USB 5 V pin is isolated from V5. Remove links only with all power disconnected. Leave R14 installed for normal charging. The eFuse protects only the boost branch.
+
+| Point | Function |
+| --- | --- |
+| TP1 / TP5 | Battery / common ground |
+| TP2 | Protected input VIN feeding U1 and L1 |
+| TP3 | U1 enable, released by U7 through R9 after VIN clears ~2.93 V for ~10 ms |
+| TP4 | V5 before R15, nominal 4.992 V |
+| TP6 | XIAO 3.3 V |
+| TP7 | Matrix supply after R15 |
+| L1 pad 2 | SW probe point on the left inductor termination. Use the existing pad to avoid a stub. |
+
+R10 and R11 set nominal overvoltage shutdown near 4.99 V. C15 controls input slew. R12 sets approximately **0.49 A on the converter input**, not on the 5 V output. At 3.1 V, assuming 85% efficiency and 0.46 A input limit, the estimated available 5 V current is 242 mA before margin. The XIAO consumes additional current through R14. Check the total at J3 against the actual wires, contacts and pack. The [JST SH rating](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf) is 1 A with AWG 28. The [matching WLY-103443 sheet](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/03/R177573.pdf) lists 1.5 A maximum discharge. Verify the actual pack and harness.
+
+The 25 needle frames at brightness 50/255 have a maximum summed RGB value of 4600 before global brightness. At an assumed 20 mA per channel, that gives about 71 mA average LED emission current plus idle consumption of all 56 devices. PWM peaks, capacitor charging and actual LED variants need measurement. Avoid full-white test patterns. A matrix with large bulk capacitance may require separate startup and compensation changes.
+
+R16 and C17 form a series damping branch across BAT. C17 is 100 µF nominal to allow for DC bias. Confirm at least 47 µF effective at 4.2 V using supplier curves or measurement. Qualify R16 for the actual plug-in pulse. Charging an ideal 100 µF from 0 to 4.2 V stores 0.882 mJ and can dissipate comparable energy in the series path. Verify C2 and C3 together at 5 V against TI's effective capacitance requirements. Leave the feedback and snubber tuning parts off until measurements justify them.
+
+## Firmware
+
+Open [firmware_v4.ino](../../firmware_v4/firmware_v4.ino) with ESP32 Arduino 3.3.12 and Adafruit NeoPixel 1.15.5. Keep USB CDC enabled and use USB serial at 115200. GPIO20 drives D3, so do not use it for an external UART receiver.
+
+```sh
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware_v4
+```
+
+GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful ready checks and full I²C reads produce 50 ms pulses on GPIO5 and GPIO20, at most four per second. A failed sensor retries independently. Missing samples blank the needle. GPIO3 drives the 56-pixel matrix through U2. Recalibrate after assembly, particularly the magnetic offsets, and compare readings with the converter loaded and unloaded.
+
+## Verification record
+
+KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. A host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
+
+The [V4 STEP](exports/v4.step) was placed at the V3 transform in the saved FreeCAD case. The outline occupies 41 × 33 mm. Maximum installed height is 8.365 mm in the assembly coordinates, matching V3. No surface crossings were found against the two case meshes at 0.02 mm tessellation deflection. Per-solid bounds cleared the modeled matrix and battery. This is a geometry check only. The case uses cached shapes, FreeCAD could not load the Fasteners addon, and KiCad reported unresolved references while rendering imported models. Verify real screws, cables, module tolerances and solder height. The render uses generic component appearances.
+
+## Bench tests still required
+
+A V3 short from BAT to GND with no matrix attached implicates the daughterboard. The inductor makes a failed SW-to-GND switch look like an input short. Other candidates include C1, the XIAO battery circuit and solder bridges. With all power removed and the rails discharged, isolate the inductor and compare resistance on each side to ground. Check again after isolating U1 if needed. Do not reconnect the LiPo to a shorted board. A resistance reading cannot identify the transient that caused a failure.
+
+1. Inspect the unpowered V4 assembly and measure BAT, VIN and V5 resistance to ground after capacitor settling. Check J3 polarity and the XIAO slot. Start with R14 and R15 open, no USB and no battery. Use a current-limited bench supply, first at 3.7 V with a low current limit. Stop on a persistent current limit or heating. Verify TP2, TP3, TP4 and D1 before connecting loads.
+2. Capture both plug and unplug events using a battery simulator, the actual lead and a short ground spring at U1. Measure VIN, EN, VOUT and SW at the device, including rapid reconnects with residual output charge. Check 3.1, 3.7 and 4.2 V. Target 4.75–5.25 V in regulation. Keep VIN and VOUT inside their operating ranges and check measured peaks and durations against [TI section 6.1](https://www.ti.com/lit/ds/symlink/tps61023.pdf). Do not use absolute maximum ratings as design targets.
+3. With power off between changes, fit R14 and then R15. Test the XIAO and sensors first, then the intended matrix. Check 20 controlled reconnects at each input voltage with and without the matrix. Record overshoot, startup current, voltage droop, thermal rise, eFuse cycling and any unexpected resets. A bench supply can mask battery transients. Repeat with the verified protected pack only once the bench tests pass.
+4. Verify charging with the correct pack and no bench supply attached. Check USB insertion and removal, charge termination, and operation near low battery. Check the two LEDs separately by disabling each sensor in a test build. Confirm D1, heading stability and the enclosure fit. Record results before releasing a production batch.
+
+References: [TPS61023 layout guide](https://www.ti.com/lit/an/slvaes4/slvaes4.pdf), [TPS259573 eFuse](https://www.ti.com/lit/ds/symlink/tps2595.pdf), [voltage supervisors](https://www.ti.com/lit/ds/symlink/tlv809e.pdf), [hot-plug transients](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf), [XIAO battery charging](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
