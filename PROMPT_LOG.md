@@ -53,3 +53,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Answered the indicator LED ordering question from the BOM. Widened the battery and protected supply paths, paired the CELL vias, adjusted neighbouring signal routes, cleaned up bends and added power net classes. Kept the local board edits and all component positions. Refilled zones and regenerated the fabrication ZIP, STEP and both previews.
 
 **Checks.** KiCad 9.0.4 reported zero DRC violations, unconnected pads or schematic mismatches. Compared pad nets and placement with the starting board. Checked track directions and bends separately and verified all 11 ZIP members against the exports. The README records the narrower VIN sections and the distinction between bends and branch junctions. Voltage drop and heating still need bench validation.
+
+## 2026-12-17 · Lower-cost Indian indicator LEDs
+
+**Request and work.** Sourced D1–D3 from one Indian vendor to reduce part and delivery costs. Recorded RoboticsDNA 0402 SKUs in the schematic and BOM. Changed D3 from amber to orange in the board value, placement list and assembly map. Refreshed the schematic PDF and documented the original alternatives.
+
+**Checks.** ERC, DRC and schematic parity passed with no unconnected pads. No footprint, resistor, copper or stencil changes. Verify sample fit, polarity and brightness before batch assembly. Shipping depends on checkout.

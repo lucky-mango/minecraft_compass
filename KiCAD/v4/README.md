@@ -38,7 +38,19 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
 - [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 54 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
 - Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. Check paste coverage and inspect for bridges at the slot.
-- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green lights when V5 exceeds about 4.63 V for 10 ms. D2 blue indicates an MPU6050 sample and D3 amber indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
+- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green lights when V5 exceeds about 4.63 V for 10 ms. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
+
+## Ordering the indicators in India
+
+Order one pack of each from the [RoboticsDNA SMD LED catalogue](https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product). Each pack contains 100 LEDs. The BOM lists the seller's SKU for these three rows. Each board uses one LED of each colour.
+
+| LED | 0402 colour | RoboticsDNA SKU | Series resistor |
+| --- | --- | --- | --- |
+| D1 | Green | RDNA-B34.4 | R19, 4.7 kΩ |
+| D2 | Blue | RDNA-C40.3 | R20, 1 kΩ |
+| D3 | Orange | RDNA-B34.2 | R21, 2.7 kΩ |
+
+Orange replaces amber for the magnetometer. These are generic parts. The listing does not specify forward voltage, polarity markings or light output at the board's low drive currents. Test one of each with a meter for polarity and check the lands against a sample before reflow. Pad 1 is the cathode toward the top edge with USB on the left. Confirm visibility on one powered board before assembling a batch, especially blue on the 3.3 V GPIO. The original options remain D1 APHHS1005LCGCK, D2 APHHS1005LQBC/D-V and D3 150040AS73240 (amber).
 
 ## Power path and design limits
 

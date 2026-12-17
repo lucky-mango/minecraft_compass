@@ -7983,7 +7983,7 @@
 				)
 			)
 		)
-		(property "Value" "Amber"
+		(property "Value" "Orange"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
