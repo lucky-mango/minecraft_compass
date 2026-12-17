@@ -6,7 +6,7 @@
 
 The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
 
-All fitted parts and their references are on the front. For dense groups the front silkscreen includes an assembly key beneath the XIAO. Fit U3 last to keep that key visible during hand assembly. Use the [assembly map](exports/v4-assembly.svg) to identify parts after U3 is fitted. Check the key if you change placement or reference numbers.
+All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The six-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
 
 The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 

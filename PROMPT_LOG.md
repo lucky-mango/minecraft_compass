@@ -41,3 +41,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work.** Converted 19 fitted resistors and capacitors plus optional C12 from 0402 to 0603. Kept all fitted parts on top and retained the fixed module, sensor and mounting geometry. Rerouted the sensor area, connected C10 directly to IC1 and moved crossing traces away from the magnetometer center. Corrected C22 to 10 nF and specified 50 V X7R for C7. Redrew the schematic with wired local circuits and updated the assembly and fabrication exports.
 
 **Checks and open issues.** The before and after schematic netlists have identical pin connectivity. KiCad ERC, DRC and schematic parity checks passed. Confirmed that the fitted BOM matches all 54 placement records and checked drill clearance to SMD pads. Single-sided reflow, hot-plug behavior, case fit and magnetic accuracy still need physical validation.
+
+## 2026-12-17 · XIAO silkscreen cleanup
+
+**Request and work.** Located the matrix level shifter U2 below L1 and traced the signal to J1. Removed the component key and dividers from beneath the XIAO, keeping the external U3 reference and the separate assembly map.
+
+**Checks.** DRC and schematic parity passed. Only the front silkscreen artwork changed in the fabrication package.
