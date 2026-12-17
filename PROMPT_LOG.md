@@ -25,3 +25,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work.** Configured the global Codex instructions, started this log and excluded V4 editor backups, locks and caches from version control.
 
 **Checks.** Confirmed the global instructions were loaded and reviewed the V4 files selected for the initial commit.
+
+## 2026-12-17 · Compact V4 and bottom probing
+
+**Request.** Narrow the PCB while retaining the XIAO, MPU6050, QMC5883L and hole locations. Keep L1 on top and follow the TPS61023 page 18 layout. Move every test pad and its name to the bottom and correct component silkscreen layers.
+
+**Work.** Reduced the outline from 41 × 33 mm to 38.65 × 33 mm. Moved TP1–TP7 to the back with their numbers and signal names. Kept the fitted parts on top, shortened the switch route to L1 and added ground stitching. Grouped crowded references in a front assembly key under the XIAO. Updated fabrication files, placement data, STEP, assembly map and previews.
+
+**Checks and open issues.** ERC, DRC and schematic parity passed. Compared placement, mounting circles, slot and non-via drills with the previous revision. Confirmed all seven test openings in the bottom mask only. Check XIAO overhang, the 0.836 mm right mounting-hole margin, case fit and electrical performance on a prototype.

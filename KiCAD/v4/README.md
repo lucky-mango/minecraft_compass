@@ -4,9 +4,11 @@
 
 ## Reading the revised layout
 
-The [bottom view](exports/v4-bottom.png) shows C1–C22, U1–U7 and IC1 near their corresponding positions on the opposite face. All parts mount on the front. Use the [assembly map](exports/v4-assembly.svg) for exact placement and unpopulated parts. The rear markings are static text and must be checked again if parts move.
+The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
 
-The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. The revised copper adds local VIN and V5 pours and two ground vias. The optional snubber branch and the smaller ground via count differ from TI's example. The existing STEP is the mechanical fit reference from before the two via additions.
+All fitted parts and their references are on the front. For dense groups the front silkscreen includes an assembly key beneath the XIAO. Fit U3 last to keep that key visible during hand assembly. Use the [assembly map](exports/v4-assembly.svg) to identify parts after U3 is fitted. Check the key if you change placement or reference numbers.
+
+The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
 ## Harness and assembly
 
@@ -19,7 +21,7 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
 - [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 54 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
-- V3 and V4 have identical Gerber profile movements, connector locations, sensor pad locations and battery slot drill centers. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. Check paste coverage and inspect for bridges at the slot.
+- Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. Check paste coverage and inspect for bridges at the slot.
 - The three 0402 LEDs run left to right in the top view with USB on the left. D1 green lights when V5 exceeds about 4.63 V for 10 ms. D2 blue indicates an MPU6050 sample and D3 amber indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
 
 ## Power path and design limits
@@ -56,7 +58,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. A host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
 
-The [V4 STEP](exports/v4.step) was placed at the V3 transform in the saved FreeCAD case. The outline occupies 41 × 33 mm. Maximum installed height is 8.365 mm in the assembly coordinates, matching V3. No surface crossings were found against the two case meshes at 0.02 mm tessellation deflection. Per-solid bounds cleared the modeled matrix and battery. This is a geometry check only. The case uses cached shapes, FreeCAD could not load the Fasteners addon, and KiCad reported unresolved references while rendering imported models. Verify real screws, cables, module tolerances and solder height. The render uses generic component appearances.
+The [compact STEP](exports/v4.step) has a 38.65 x 33 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch.
 
 ## Bench tests still required
 
