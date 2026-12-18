@@ -135,3 +135,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** KiCad 9 ERC, DRC, schematic parity and 0.10 mm silk checks passed. All 61 footprint placements and 196 retained pads matched the previous board. The converter tracks and vias matched and a 0.05 mm grid comparison found no change to the local filled copper. Verified Gerber outline, 72 drill locations, both legends, two omitted mask and paste openings, all 11 ZIP members and STEP geometry. Reviewed both PDFs. Repeated 36 input cases, 75 matrix load cases and the ngspice input and DIN simulation.
 
 **Open checks.** Confirm the plated battery slot with the fabricator and the external matrix DIN resistor (420 Ω schematic versus 470 kΩ layout). R16 pulse qualification and physical 5 V load and startup tests remain open. Enclosure fit was excluded as requested.
+
+## 2026-12-19 · Match matrix R1 to the tested 470 Ω part
+
+**Request and work.** The user confirmed that the working physical matrix has 470 Ω at R1. Set R1 to 470R in both primary new_ledMatrix files. Updated the V4 schematic note, README, BOM, purchasing CSV and both PDFs. The two alternate matrix layouts still specify 420 Ω. No copper, footprint, V4 component or fabrication geometry changed.
+
+**Checks.** The corrected ngspice model with 100 Ω at R17, 470 Ω at matrix R1 and a 15 pF load reached 5.00 V on both test pulses and crossed 3.5 V after 10.3 ns. This is an idealised calculation. The physical result comes from the user. Compared both matrix files with the preceding revision and confirmed only the R1 values changed. Matrix DRC found zero violations and no unconnected pads. V4 ERC, DRC and schematic parity passed. Reviewed the changed PDF pages and checked guide links.
+
+**Open checks.** Matrix parity warnings fell from 58 to 57. All remaining entries predate this edit and concern pad assignments on 28 capacitors and the extra G5D footprint. Left them unchanged.

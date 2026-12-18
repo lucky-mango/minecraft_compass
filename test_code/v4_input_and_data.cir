@@ -14,16 +14,17 @@ R17a data a 100
 R1a a din420 420
 Ca din420 0 15p
 R17b data b 100
-R1b b din470k 470k
-Cb din470k 0 15p
+R1b b din470 470
+Cb din470 0 15p
 .tran 2n 200u 0 2n
 .meas tran bat_max max v(bat)
 .meas tran lead_max max i(Llead)
 .meas tran r16_peak max par('(v(bat)-v(damp))/0.22')
 .meas tran r16_joules integ par('(v(bat)-v(damp))^2/0.22')
-.meas tran fast_0 max v(din420) from=1u to=1.301u
-.meas tran slow_0 max v(din470k) from=1u to=1.301u
-.meas tran fast_1 max v(din420) from=2.25u to=3.151u
-.meas tran slow_1 max v(din470k) from=2.25u to=3.151u
+.meas tran peak420_0 max v(din420) from=1u to=1.301u
+.meas tran peak470_0 max v(din470) from=1u to=1.301u
+.meas tran peak420_1 max v(din420) from=2.25u to=3.151u
+.meas tran peak470_1 max v(din470) from=2.25u to=3.151u
 .meas tran delay420 trig v(data) val=2.5 rise=1 targ v(din420) val=3.5 rise=1
+.meas tran delay470 trig v(data) val=2.5 rise=1 targ v(din470) val=3.5 rise=1
 .end

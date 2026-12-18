@@ -144,11 +144,11 @@ The V4 daughterboard and the external 56-pixel matrix are separate designs. Keep
 
 | Matrix PCB under KiCAD | Series R1 on matrix | Nominal matrix capacitors | Action |
 | --- | --- | --- | --- |
-| `new_ledMatrix/new_ledMatrix.kicad_pcb` | 470 kΩ | 56 × 100 nF | **Hold.** The paired schematic calls for 420 Ω. Check the fitted resistor and reconcile the matrix files before ordering this board. |
+| `new_ledMatrix/new_ledMatrix.kicad_pcb` | 470 Ω | 56 × 100 nF | The tested matrix worked with 470 Ω at R1. The PCB and schematic now match. |
 | `ledMatrix/new_ledMatrix.kicad_pcb` | 420 Ω | 1000 µF | Check start-up and loop stability with the actual capacitance. |
 | `new_ledMatrix/new_ledMatrix.kicad_pcb(2).kicad_pcb` | 420 Ω | 1000 µF plus 12 × 100 nF | Same bulk-capacitor check. |
 
-The ngspice input test drives 300 ns and 900 ns high pulses through V4 R17 and the matrix resistor into 15 pF. With 470 kΩ the first two peaks reach only 0.21 V and 0.76 V against a 3.5 V high threshold. With 420 Ω both reach 5 V and the first 3.5 V crossing takes about 9.4 ns from the source midpoint. This ideal source omits wiring and buffer impedance. Check the waveform at the first pixel. The [TPS61023 recommended effective output capacitance](../../Datasheets/tps61023.pdf#page=4) extends to 1000 µF. A 1000 µF matrix plus the daughterboard exceeds that figure by nominal sum. Check actual effective values, startup and [feedback compensation](../../Datasheets/tps61023.pdf#page=15) before relying on that combination. Do not fit C12 solely from the nominal sum.
+The ngspice input test drives 300 ns and 900 ns high pulses through V4 R17 and the matrix resistor into 15 pF. With the tested 470 Ω matrix resistor and 100 Ω at R17, both simulated pulses reach 5 V. The first 3.5 V crossing occurs 10.3 ns after the source midpoint. The alternate 420 Ω versions reach 5 V with a 9.4 ns delay. This ideal source omits wiring and buffer impedance. Check the waveform at the first pixel. The [TPS61023 recommended effective output capacitance](../../Datasheets/tps61023.pdf#page=4) extends to 1000 µF. A 1000 µF matrix plus the daughterboard exceeds that figure by nominal sum. Check actual effective values, startup and [feedback compensation](../../Datasheets/tps61023.pdf#page=15) before relying on that combination. Do not fit C12 solely from the nominal sum.
 
 ## Bench tests still required
 

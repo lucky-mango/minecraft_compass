@@ -44,7 +44,7 @@
 (rectangle(start 160.02 191.77)(end 298.45 275.59)(stroke(width 0.23)(type default)(color 55 103 125 1))(fill(type none))(uuid "d9007aed-a227-58fd-8491-71d49c14067c"))
 (text "08    Matrix interface"(exclude_from_sim no)(at 163.83 198.12 0)(effects(font(size 1.72 1.72)) (justify left bottom))(uuid "326fdecb-ecc4-586a-ae1c-90e754937697"))
 (text "GPIO3 drives U2. Fit DBVR, SOT-23-5. DCKR pads differ."(exclude_from_sim no)(at 163.83 262.89 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "b601873b-b27d-5cf3-a452-55b64d14de91"))
-(text "R15 feeds U2 and J1. Check external DIN resistor against 420 ohm schematic."(exclude_from_sim no)(at 163.83 270.51 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "4b9d322f-08ee-5d09-829c-96605d259018"))
+(text "R15 feeds U2 and J1. Main matrix R1 is 470 ohms on DIN."(exclude_from_sim no)(at 163.83 270.51 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "4b9d322f-08ee-5d09-829c-96605d259018"))
 (rectangle(start 302.26 191.77)(end 403.86 243.84)(stroke(width 0.23)(type default)(color 55 103 125 1))(fill(type none))(uuid "a8b84687-2021-558d-9a62-dc6f7a3f3f4f"))
 (text "09    Activity LEDs"(exclude_from_sim no)(at 306.07 198.12 0)(effects(font(size 1.72 1.72)) (justify left bottom))(uuid "0d5635cd-76f2-5d37-b854-8d973e13a564"))
 (text "D2 blue MPU / GPIO5     D3 orange QMC / GPIO20     50 ms pulses"(exclude_from_sim no)(at 306.07 240.03 0)(effects(font(size 1.15 1.15)) (justify left bottom))(uuid "1bca5233-cd50-5e3b-a930-d744ecfaa9bd"))

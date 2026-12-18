@@ -19,7 +19,7 @@ D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"V5 threshold indicator. RoboticsD
 D2,1,Fit,Blue,RDNA-C40.3,LED_0402_1005Metric,"Blue pulse on a complete MPU6050 sample. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
 D3,1,Fit,Orange,RDNA-B34.2,LED_0402_1005Metric,"Orange pulse on a complete QMC5883L sample without overflow. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
 IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,Magnetic field sensor for heading. I2C address 0x0D.
-J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"Matrix output. Check external DIN resistor value and bulk capacitance before connecting. 1 GND, 2 LED5, 3 DOUT"
+J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"Matrix output. Main matrix R1 is 470 ohms on DIN. Check bulk capacitance. 1 GND, 2 LED5, 3 DOUT"
 J3,1,Fit,BATTERY,SM02B-SRSS-TB(LF)(SN),V3_Battery_SH,"Protected 1S battery input. Check polarity. Pad 1 negative, pad 2 positive"
 L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,Energy storage for U1. 1 uH shielded. SW on pad 2
 R1,1,Fit,732k,,R_0603_1608Metric,Upper feedback resistor for nominal 5 V. 1% unless specified

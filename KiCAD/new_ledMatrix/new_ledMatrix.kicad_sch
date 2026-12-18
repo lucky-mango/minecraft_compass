@@ -11594,7 +11594,7 @@
 				)
 			)
 		)
-		(property "Value" "420R"
+		(property "Value" "470R"
 			(at 97.79 73.66 90)
 			(effects
 				(font

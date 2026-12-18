@@ -7,7 +7,7 @@ IC1,1,Design,QST,QMC5883L,Magnetometer,16-pin LGA · 3 × 3 mm · 3.3 V,Probots,
 U5,1,Design,Texas Instruments,TPS259573DSGR,Boost input eFuse,WSON-8 · 2 × 2 mm · pad 9 GND,Mouser IN,Listed,,,,,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR
 U6,1,Design,Microchip,TCM809LENB713,5 V rail detector,SOT-23B · 4.63 V · active low,element14 IN,Stock,1,1,44.59,44.59,https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744
 L1,1,Design,Coilcraft,XEL4030-102MEC,1 µH shielded · ±20%,XEL4030 · 10.7 A · 9.78 mΩ max,Mouser IN,Recheck,1,1,329.86,329.86,https://www.mouser.in/en/ProductDetail/Coilcraft/XEL4030-102MEC?qs=chTDxNqvsynxP6L4IWrGOQ%3D%3D
-J1,1,Design,JST,SM03B-SRSS-TB(LF)(SN),Matrix · check DIN resistor,SH · 3 pins · 1 mm · right angle,Robu,Recheck,1,1,35,35,https://robu.in/product-category/male-pin-connector/
+J1,1,Design,JST,SM03B-SRSS-TB(LF)(SN),Matrix · 470 Ω at R1,SH · 3 pins · 1 mm · right angle,Robu,Recheck,1,1,35,35,https://robu.in/product-category/male-pin-connector/
 J3,1,Design,JST,SM02B-SRSS-TB(LF)(SN),Battery header,SH · 2 pins · 1 mm · right angle,Robu,Recheck,1,1,18,18,https://robu.in/product-category/male-pin-connector/
 D1,1,Design,Seller SKU,RDNA-B34.4,Green · V5 above threshold,0402 · R19 from U6,RoboticsDNA,Recheck,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 D2,1,Design,Seller SKU,RDNA-C40.3,Blue · motion sample,0402 · R20 from GPIO5,RoboticsDNA,Stock,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
