@@ -1,48 +1,49 @@
 ﻿References,Fit or use,Selection,Manufacturer or type,Part number or SKU,Value and role,Package and rating,Vendor,Listing status,Min or pack,Buy,INR each (est.),INR line (est.),Product link
 U1,1,Design,Texas Instruments,TPS61023DRLR,Boost regulator,SOT-563 · 1 MHz · 5 V rail,Robu,Stock,1,1,43,43,https://robu.in/product/tps61023drlr-texas-instruments-boost-type-adjustable-2-2v5-5v-3a-500mv5-5v-sot-563-dc-dc-converters-rohs/
-U2,1,Design,Texas Instruments,SN74LVC1T45DBVR,Matrix data level shift,SOT-23-6 · 3.3 V to LED5,DigiKey IN,Stock,1,1,59.24,59.24,https://www.digikey.in/en/products/detail/texas-instruments/SN74LVC1T45DBVR/639459
-U3,1,Design,Seeed Studio,113991054,XIAO ESP32C3,SMD module · 3.3 V logic,DigiKey IN,Stock,1,1,501.64,501.64,https://www.digikey.in/en/products/detail/seeed-technology-co-ltd/113991054/16652880
+U2,1,Design,Texas Instruments,SN74LVC1T45DBVR,Matrix data level shift,SOT-23-6 · 3.3 V to LED5,element14 IN,Listed,5,5,37.17,185.85,https://in.element14.com/texas-instruments/sn74lvc1t45dbvr/transceiver-non-invert-sot-23/dp/3119618
+U3,1,Design,Seeed Studio,113991054,XIAO ESP32C3,SMD module · 3.3 V logic,Robu,Listed,,,,,https://robu.in/product/seeed-studio-xiao-esp32c3-tiny-mcu-board-with-wi-fi-and-ble-battery-charge-supported-power-efficiency-and-rich-interface/
 U4,1,Design,TDK InvenSense,MPU-6050,Accelerometer + gyro,QFN-24 · 4 × 4 mm · 3.3 V,Microplacer,Limited,1,1,2513.95,2513.95,https://lcscindia.com/part/MPU-6050
 IC1,1,Design,QST,QMC5883L,Magnetometer,16-pin LGA · 3 × 3 mm · 3.3 V,Probots,Stock,1,1,249,249,https://probots.co.in/qmc5883l-ic.html
-U5,1,Design,Texas Instruments,TPS259573DSGR,Input eFuse,WSON-8 · 2 × 2 mm · pad 9 GND,DigiKey IN,Stock,1,1,99.37,99.37,https://www.digikey.in/en/products/detail/texas-instruments/TPS259573DSGR/8597486
-U6,1,Design,Texas Instruments,TLV809EC46DBZR,Power-good detector,SOT-23-3 · 4.63 V · 10 ms,Mouser IN,Stock,1,1,27.71,27.71,https://www.mouser.in/en/c/semiconductors/power-management-ics/?package+%2F+case=SOT-23-3&threshold+voltage=4.63+V
-U7,1,Design,Texas Instruments,TLV803EC29DBZR,Boost enable supervisor,SOT-23-3 · 2.93 V · 10 ms,DigiKey IN,Stock,1,1,47.56,47.56,https://www.digikey.in/en/products/detail/texas-instruments/TLV803EC29DBZR/12352362
+U5,1,Design,Texas Instruments,TPS259573DSGR,Input eFuse,WSON-8 · 2 × 2 mm · pad 9 GND,Mouser IN,Listed,,,,,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR
+U6,0,Optional,Texas Instruments,TLV809EC46DBZR,Power-good detector,SOT-23-3 · 4.63 V · 10 ms,Optional,Skip,,0,,0,
+U7,1,Design,Texas Instruments,TLV803EC29DBZR,Boost enable supervisor,SOT-23-3 · 2.93 V · 10 ms,TI / India RFQ,Stock unverified,,,,,https://www.ti.com/product/TLV803E/part-details/TLV803EC29DBZR
 L1,1,Design,Coilcraft,XEL4030-102MEC,1 µH shielded · ±20%,XEL4030 · 10.7 A · 9.78 mΩ max,Mouser IN,Recheck,1,1,329.86,329.86,https://www.mouser.in/en/ProductDetail/Coilcraft/XEL4030-102MEC?qs=chTDxNqvsynxP6L4IWrGOQ%3D%3D
 J1,1,Design,JST,SM03B-SRSS-TB(LF)(SN),Matrix header,SH · 3 pins · 1 mm · right angle,Robu,Recheck,1,1,35,35,https://robu.in/product-category/male-pin-connector/
 J3,1,Design,JST,SM02B-SRSS-TB(LF)(SN),Battery header,SH · 2 pins · 1 mm · right angle,Robu,Recheck,1,1,18,18,https://robu.in/product-category/male-pin-connector/
-D1,1,Design,Seller SKU,RDNA-B34.4,Green · power good,0402 · R19 from U6,RoboticsDNA,Stock,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
+D1,0,Optional,Seller SKU,RDNA-B34.4,Green · power good,0402 · R19 from U6,Optional,Skip,,0,,0,
 D2,1,Design,Seller SKU,RDNA-C40.3,Blue · motion sample,0402 · R20 from GPIO5,RoboticsDNA,Stock,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 D3,1,Design,Seller SKU,RDNA-B34.2,Orange · field sample,0402 · R21 from GPIO20,RoboticsDNA,Stock,100,100,0.38,38.0,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 C1,1,Design,FH,0603X106K160NT,10 µF · VIN reservoir,0603 · 16 V X5R · 10%,Unikey,Stock,10,10,5.634,56.34,https://www.unikeyic.com/products/ceramic-capacitors/0603x106k160nt/8296583.html
-C2 C3,2,Design,Samsung,CL10A226MO7JZNC,22 µF each · 5 V output,0603 · 16 V X5R · 20%,DigiKey IN,Stock,1,2,71.33,142.66,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL10A226MO7JZNC/7320581
-C4,1,Suggested,Cal-Chip,GMC10X5R106K16NT,10 µF · 3.3 V reservoir,0603 · 16 V X5R · 10%,DigiKey IN,Stock,1,1,37.09,37.09,https://www.digikey.in/en/products/detail/cal-chip-electronics-inc/GMC10X5R106K16NT/24883196
-C5,1,Suggested,Samsung,CL05B104KO5NNNC,100 nF · MPU REGOUT,0402 · 16 V X7R · 10%,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL05B104KO5NNNC/3886659
+C2 C3,2,Design,Samsung,CL10A226MO7JZNC,22 µF each · 5 V output,0603 · 16 V X5R · 20%,element14 IN,Listed,1,2,59.19,118.38,https://in.element14.com/samsung-electro-mechanics/cl10a226mo7jznc/cap-mlcc-22uf-16v-0603-x5r/dp/4539179
+C4,1,Suggested,Cal-Chip,GMC10X5R106K16NT,10 µF · 3.3 V reservoir,0603 · 16 V X5R · 10%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+C5,1,Suggested,Samsung,CL05B104KO5NNNC,100 nF · MPU REGOUT,0402 · 16 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl05b104ko5nnnc/cap-0-1uf-16v-mlcc-0402/dp/3013349
 C6 C8 C18 C20 C21,5,Suggested,Murata,GRM188R71H104KA93D,100 nF · local bypass,0603 · 50 V X7R · 10%,Robu,Stock,1,5,1.88,9.4,https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%25c2%25b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/
-C7,1,Suggested,Samsung,CL10B222KB8NNNC,2.2 nF · MPU charge pump,0603 · 50 V X7R · 10%,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL10B222KB8NNNC/3889196
-C9,1,Suggested,Murata,GRM188R71C224KA01D,220 nF · SETP to SETC,0603 · 16 V X7R · 10%,DigiKey IN,Stock,1,1,18.15,18.15,https://www.digikey.in/en/products/detail/murata-electronics/GRM188R71C224KA01D/702557
-C10,1,Suggested,Samsung,CL10A475MO8NNNC,4.7 µF · QMC reservoir,0603 · 16 V X5R · 20%,DigiKey IN,Stock,1,1,16.17,16.17,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL10A475MO8NNNC/3887562
-C11 C14 C19,3,Suggested,Samsung,CL05B104KO5NNNC,100 nF · local bypass,0402 · 16 V X7R · 10%,DigiKey IN,Stock,1,3,9.56,28.68,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL05B104KO5NNNC/3886659
-C15,1,Suggested,Murata,GRM1555C1H332JE01D,3.3 nF · U5 ramp timing,0402 · 50 V C0G · 5%,DigiKey IN,Stock,1,1,10.51,10.51,https://www.digikey.in/en/products/detail/murata-electronics/GRM1555C1H332JE01D/13531991
-C16,1,Suggested,Samsung,CL10A105KO8NNNC,1 µF · eFuse input,0603 · 16 V X5R · 10%,DigiKey IN,Stock,1,1,10.51,10.51,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL10A105KO8NNNC/3886692
+C7,1,Suggested,Samsung,CL10B222KB8NNNC,2.2 nF · MPU charge pump,0603 · 50 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b222kb8nnnc/cap-2200pf-50v-mlcc-0603/dp/3013424
+C9,1,Suggested,Murata,GRM188R71C224KA01D,220 nF · SETP to SETC,0603 · 16 V X7R · 10%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+C10,1,Suggested,Samsung,CL10A475MO8NNNC,4.7 µF · QMC reservoir,0603 · 16 V X5R · 20%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+C11 C14 C19,3,Suggested,Samsung,CL05B104KO5NNNC,100 nF · local bypass,0402 · 16 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl05b104ko5nnnc/cap-0-1uf-16v-mlcc-0402/dp/3013349
+C15,1,Suggested,Murata,GRM1555C1H332JE01D,3.3 nF · U5 ramp timing,0402 · 50 V C0G · 5%,element14 IN,Listed,,,,,https://in.element14.com/murata/grm1555c1h332je01d/cap-mlcc-3300pf-c0g-np0-50v-0402/dp/4792140
+C16,1,Suggested,Samsung,CL10A105KO8NNNC,1 µF · eFuse input,0603 · 16 V X5R · 10%,Evelta,Listed,,,,,https://evelta.com/1uf-16v-10-x5r-0603-capacitor/
 C17,1,Design,Murata,GRM31CR61A107ME05L,100 µF · damping branch,1206 · 10 V X5R · 20%,LCSC,Recheck,5,5,31.662,158.31,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html
-C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 10%,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL10B103KB8NNNC/3886667
-R1,1,Suggested,Yageo,RC0603FR-07732KL,732 kΩ · upper feedback,0603 · 1% · 100 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RC0603FR-07732KL/730323
-R2 R6 R7 R18,4,Suggested,Yageo,RC0603FR-07100KL,"100 kΩ · FB, ADC, data bias",0603 · 1% · 100 mW,DigiKey IN,Stock,1,4,9.56,38.24,https://www.digikey.in/en/products/detail/yageo/RC0603FR-07100KL/726889
-R3 R19,2,Suggested,Yageo,RC0402FR-074K7L,4.7 kΩ · AD0 and D1,0402 · 1% · 62.5 mW,DigiKey IN,Stock,1,2,9.56,19.12,https://www.digikey.in/en/products/detail/yageo/RC0402FR-074K7L/2827563
-R4 R5,2,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · I²C pull-ups,0603 · 1% · 100 mW,DigiKey IN,Stock,1,2,9.56,19.12,https://www.digikey.in/en/products/detail/yageo/RC0603FR-074K7L/727212
-R9,1,Suggested,Yageo,RC0402FR-0747KL,47 kΩ · enable pull-up,0402 · 1% · 62.5 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RC0402FR-0747KL/726616
-R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% · 62.5 mW,DigiKey IN,Stock,1,1,10.46,10.46,https://www.digikey.in/en/products/detail/yageo/RT0402BRD0731K6L/1069209
-R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RT0402BRD0710KL/5138794
-R12,1,Suggested,Panasonic,ERJ-3EKF4421V,4.42 kΩ · U5 current limit,0603 · 1% · 100 mW,DigiKey IN,Stock,1,1,10.51,10.51,https://www.digikey.in/en/products/detail/panasonic-industry/ERJ-3EKF4421V/198368
-R13 R14 R15,3,Suggested,Yageo,RC0603JR-070RL,0 Ω · isolation links,0603 · jumper · require ≥1 A,DigiKey IN,Stock,1,3,9.56,28.68,https://www.digikey.in/en/products/detail/yageo/RC0603JR-070RL/729622
-R16,1,Hold,Panasonic · candidate,ERJ6BQFR22V,0.22 Ω · damping,0805 · 1% · 250 mW · HOLD,element14 IN,Hold,10,10,14.27,142.7,https://in.element14.com/panasonic/erj6bqfr22v/current-sense-res-0r22-1-250-mw/dp/1717816
-R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · data series,0603 · 1% · 100 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RC0603FR-07100RL/729835
-R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RC0603FR-071KL/729790
-R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/yageo/RC0603FR-072K7L/729979
-C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · feedback tuning,0603 · 50 V C0G · 5%,DigiKey IN,Stock,1,0,11.47,0.0,https://www.digikey.in/en/products/detail/murata-electronics/GRM1885C1H221JA01D/586961
-C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,DigiKey IN,Stock,1,0,9.56,0.0,https://www.digikey.in/en/products/detail/murata-electronics/GRM1555C1H331JA01D/587917
-R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,DigiKey IN,Stock,1,0,9.56,0.0,https://www.digikey.in/en/products/detail/yageo/RC0402FR-0710RL/726524
+C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408
+R1,1,Suggested,Yageo,RC0603FR-07732KL,732 kΩ · upper feedback,0603 · 1% · 100 mW,element14 IN,Listed,,,,,https://in.element14.com/yageo/rc0603fr-07732kl/res-732k-1-0-1w-thick-film-0603/dp/3951271RL
+R2 R6 R7 R18,4,Suggested,Yageo,RC0603FR-07100KL,"100 kΩ · FB, ADC, data bias",0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/100k-1-0603-100mw-thick-film-chip-resistor/
+R3,1,Suggested,Yageo,RC0402FR-074K7L,4.7 k? ? MPU AD0,0402 · 1% · 62.5 mW,Evelta,Listed,,,,,https://evelta.com/4-7k-1-0402-0-063w-chip-resistor/
+R4 R5,2,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · I²C pull-ups,0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/4-7k-1-0603-chip-resistor/
+R9,1,Suggested,Yageo,RC0402FR-0747KL,47 kΩ · enable pull-up,0402 · 1% · 62.5 mW,Evelta,Listed,,,,,https://evelta.com/47k-1-0402-0-063w-thick-film-chip-resistor-rc0402fr-0747kl/
+R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% · 62.5 mW,Evelta,Request quote,,,,,https://evelta.com/passive-components/resistors/chip-smd-resistors/
+R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,element14 IN,Listed,,,,,https://in.element14.com/yageo/rt0402brd0710kl/res-10k-0-1-1-16w-0402-thin-film/dp/3496450
+R12,1,Suggested,Panasonic,ERJ-3EKF4421V,4.42 kΩ · U5 current limit,0603 · 1% · 100 mW,Evelta,Request quote,,,,,https://evelta.com/passive-components/resistors/chip-smd-resistors/
+R13 R14 R15,3,Suggested,Yageo,RC0603JR-070RL,0 Ω · isolation links,0603 · jumper · require ≥1 A,element14 IN,Listed,,,,,https://in.element14.com/yageo/rc0603jr-070rl/res-0r0-5-0-1w-0603-thick-film/dp/9233130
+R16,1,Hold,Panasonic · candidate,ERJ6BQFR22V,0.22 Ω · damping,0805 ? 1% ? pulse rating pending,element14 IN,Hold,10,10,14.27,142.7,https://in.element14.com/panasonic/erj6bqfr22v/current-sense-res-0r22-1-250-mw/dp/1717816
+R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · data series,0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/100r-1-100mw-0603-chip-resistor/
+R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/1k-1-100mw-0603-chip-resistor/
+R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Listed,,,,,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
+C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · feedback tuning,0603 · 50 V C0G · 5%,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/resistors/chip-smd-resistors/
 Pack,1,Accessory,WLY · verify plug,WLY103443,1S protected battery,1500 mAh · 3.7 V · 4.2 V full,Robu,Recheck,1,1,469,469,https://robu.in/product-category/single-cell-micro-lipo-battery/
-J3 mate,1,Accessory,JST,SHR-02V-S-B,Battery-side housing,SH · 2 ways · 1 mm,DigiKey IN,Stock,1,1,9.56,9.56,https://www.digikey.in/en/products/detail/jst-sales-america-inc/SHR-02V-S-B/759866
-J1 mates,2,Accessory,JST,SHR-03V-S-B,One housing at each end,SH · 3 ways · 1 mm,DigiKey IN,Stock,1,2,10.51,21.02,https://www.digikey.in/en/products/detail/jst-sales-america-inc/SHR-03V-S-B/759867
-Leads,3,Accessory,JST,ASSHSSH28K152,Double-crimp leads,28 AWG · black · 152 mm,DigiKey IN,Stock,1,3,49.46,148.38,https://www.digikey.in/en/products/detail/jst-sales-america-inc/ASSHSSH28K152/6009452
+J3 mate,1,Accessory,JST,SHR-02V-S-B,Battery-side housing,SH · 2 ways · 1 mm,element14 IN,Listed,100,100,5.47,547.0,https://in.element14.com/jst-japan-solderless-terminals/shr-02v-s-b/connector-housing-2way/dp/1679108
+J1 mates,2,Accessory,JST,SHR-03V-S-B,One housing at each end,SH · 3 ways · 1 mm,element14 IN,Listed,,,,,https://in.element14.com/jst-japan-solderless-terminals/shr-03v-s-b/housing-crimp-receptacle-1mm-3way/dp/1679109
+Leads,3,Accessory,JST,ASSHSSH28K152,Double-crimp leads,28 AWG · black · 152 mm,element14 IN,Listed,,,,,https://in.element14.com/jst-japan-solderless-terminals/asshssh28k152/cable-assy-crimp-socket-crimp/dp/5110499
+R19,0,Optional,Yageo,RC0402FR-074K7L,4.7 k? ? optional D1,0402 ? 1%,Optional,Skip,,0,,0,

@@ -95,3 +95,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Reviewed the user's routing, via and legend edits. With approval, removed a redundant 0.05 mm SCL segment sitting on a longer track and matched the TP6 schematic value to the 3V3 legend. Kept the V3V3 net, six-pin U2 and revised artwork. Updated the layout notes, assembly map, both PDFs, renders, STEP exports and fabrication bundle. Added a rear probe page for the relocated TP1. Kept the separate local mechanical export and project export preference outside the commit.
 
 **Checks.** KiCad 9.0.4 ERC, DRC and schematic parity passed with zero unconnected pads. Checked track directions, moved via gaps, 73 drill positions, three moved via centres and TP1 in both models, 54 fitted placements and all 11 ZIP entries. Reviewed the rendered PDFs. The assembled J1 covers its pin legends. An extra 0.10 mm silk test found 0.0992 mm between 5V and GND there. Review the longer C16 path and narrower BAT_F, VIN and SW sections under load. Hardware transients, heating, R16 pulse capability and print quality remain unverified. Enclosure fit excluded as requested.
+
+## 2026-12-18 · India purchasing sources
+
+**Request and work.** Replaced DigiKey recommendations in the purchasing guide and CSV with Robu, Evelta, element14 India, Mouser India and a TI sourcing reference for U7. Marked U6, D1 and R19 optional for the first build. Used supplier catalogue or quote links where a direct listing was unavailable and removed the old full-order estimate.
+
+**Checks.** Reviewed the nine-page PDF and verified that its text, links and CSV contain no DigiKey entries. The build list calls for 51 fitted parts with the optional indicator omitted. Exact Indian retail stock for U7 remains unconfirmed. Check prices, minimums, dispatch location and availability before ordering.
