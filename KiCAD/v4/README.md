@@ -4,7 +4,7 @@
 
 ## Reading the revised layout
 
-Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the revised rear probe map. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
+Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
 
 With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 
@@ -12,7 +12,7 @@ With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The 
 
 U6 pin 1 is ground, pin 2 drives R19 and pin 3 senses V5 with C18 nearby. [element14 India lists U6](https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744) as order code 9762744, supplied from the UK. The detector does not control the converter. R9 pulls EN directly to VIN. There is no separate 2.93 V boost cutoff. Use a protected 1S pack and test low-charge startup and recovery.
 
-The original [SN74AHCT1G125DBVR](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) accepts a logic high from 2 V and runs from LED5 (4.5–5.5 V). U2 pins 1 and 3 go to ground, 2 to DATA, 4 to R17 and 5 to LED5. C20 bypasses pin 5. Use the new five-pad board and matching stencil. TI also lists [TPS61023DRLT](https://www.ti.com/product/TPS61023/part-details/TPS61023DRLT) as a carrier option for U1.
+The original [SN74AHCT1G125DBVR](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) accepts a logic high from 2 V and runs from LED5 (4.5–5.5 V). U2 pins 1 and 3 go to ground, 2 to DATA, 4 to R17 and 5 to LED5. C20 bypasses pin 5. Order the DBV package with 0.95 mm pitch. The [DCKR variant](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf#page=23) uses 0.65 mm pitch and will not fit. [element14 India](https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389) listed a five-piece minimum at ₹68.25 before shipping. Recheck price and UK dispatch. TI also lists [TPS61023DRLT](https://www.ti.com/product/TPS61023/part-details/TPS61023DRLT) as a carrier option for U1.
 
 The GND legend at J1 moved down 0.03 mm for silk clearance. TP1 remains at (103.80, 42.85) mm and TP6 reads 3V3 on the V3V3 net.
 
@@ -91,7 +91,7 @@ J3 feeds two separate branches. R14 links the XIAO battery pad and charger direc
 
 R10 and R11 set nominal overvoltage shutdown near 4.99 V. C15 controls input slew. R12 sets approximately **0.49 A on the converter input**, not on the 5 V output. At 3.1 V, assuming 85% efficiency and 0.46 A input limit, the estimated available 5 V current is 242 mA before margin. The XIAO consumes additional current through R14. Check the total at J3 against the actual wires, contacts and pack. The [JST SH rating](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf) is 1 A with AWG 28. The [matching WLY-103443 sheet](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/03/R177573.pdf) lists 1.5 A maximum discharge. Verify the actual pack and harness.
 
-The 25 needle frames at brightness 50/255 have a maximum summed RGB value of 4600 before global brightness. At an assumed 20 mA per channel, that gives about 71 mA average LED emission current plus idle consumption of all 56 devices. PWM peaks, capacitor charging and actual LED variants need measurement. Avoid full-white test patterns. A matrix with large bulk capacitance may require separate startup and compensation changes.
+The [WS2812B-Mini sheet](../../Datasheets/WS2812B-MINI.pdf#page=3) gives 16 mA per channel and 0.7 mA idle per pixel as reference figures. At brightness 50 the heaviest frame averages about 96 mA including idle. The instantaneous load depends on PWM phase. Avoid full-white patterns. The XIAO runs from a separate branch and the estimate excludes buffer, indicator and cable losses.
 
 R16 and C17 form a series damping branch across BAT. C17 is 100 µF nominal to allow for DC bias. Confirm at least 47 µF effective at 4.2 V using supplier curves or measurement. Qualify R16 for the actual plug-in pulse. Charging an ideal 100 µF from 0 to 4.2 V stores 0.882 mJ and can dissipate comparable energy in the series path. Verify C2 and C3 together at 5 V against TI's effective capacitance requirements. Leave the feedback and snubber tuning parts off until measurements justify them.
 
@@ -111,16 +111,36 @@ KiCad 9 ERC, DRC and schematic parity checks passed for this revision. The proje
 
 ### Calculations and simulations
 
-Run `python test_code/v4_power_check.py` from the repository root with NumPy installed. The script checks its component assumptions against the V4 BOM. The following estimates apply before physical qualification.
+The board has 51 fitted parts, 3 tuning positions and 7 probe pads. The XIAO firmware compiled and simulated reads exercised independent MPU and QMC activity, missing samples, invalid status, short transfers, overflow and timeout. These checks exercise software logic only.
+
+Run from the repository root using Python 3 with NumPy and ngspice. The scripts check key BOM values. The first repeats the passive plug-in simulation at 5 and 10 ns. The second writes the [75-case load table](exports/v4-matrix-load.csv) from the actual sketch. The SPICE deck independently tests one battery step and the data input.
+
+```sh
+python test_code/v4_power_check.py
+python test_code/v4_matrix_load.py
+ngspice -b test_code/v4_input_and_data.cir
+```
 
 - **Regulation needs measurement.** Combining [U1's PWM reference limits](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=5) with opposite 1% R1/R2 tolerances gives 4.742–5.165 V before loop error, ripple, feedback leakage or cable drop. The low corner falls below the 4.75 V test target. Keep the original nominal 5 V circuit for prototype tests. Do not assume every unit meets the target.
-- **Matrix current.** With 85% assumed efficiency and the [U5 input limit](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=7) at 0.46 A, 3.1, 3.7 and 4.2 V at the converter correspond to about 242, 289 and 328 mA at 5 V before margin. The firmware simulation found at most 10 active pixels and 22 active channels across the 25 frames. At an assumed 20 mA per channel, simultaneous PWM pulses could draw 440 mA plus idle current, even with much lower average demand. Check TP7 droop and eFuse cycling on the actual matrix.
-- **Plug-in model.** A 4.2 V step into the passive input network gave peak BAT readings of 4.15–4.49 V across 36 assumed combinations of lead resistance (0.05–0.30 ohm), inductance (0.1–1 µH), effective C16 (0.5–1 µF) and C17 (47–100 µF). The highest predicted lead current was 16.5 A transient and the largest R16 energy was 0.723 mJ in 200 µs. Halving the time step from 10 to 5 ns changed peak results by less than 0.1%. See [AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) for the lead-inductance effect.
+- **Matrix current.** A 0.46 A input limit and 85% assumed efficiency give estimated 5 V budgets of 242, 289 and 328 mA at 3.1, 3.7 and 4.2 V respectively. All 25 frames fit on average. If all PWM edges align at the 2 kHz boundary, page15 briefly reaches 391 mA. The largest charge deficit at 3.1 V occurs on page6 (8.34 µC). Limiting a 4.95 V rail to 0.20 V droop in that idealised case needs 41.7 µF effective. C2 and C3 sum to 44 µF nominal. Check DC bias and TP7 under load. The screen uses a fixed available current and omits ESR, converter dynamics, input storage, wire impedance and shutdown. It cannot establish stability or predict actual droop.
+- **Plug-in model.** A 4.2 V step into the passive input network gave peak BAT readings of 4.15–4.49 V across 36 assumed combinations of lead resistance (0.05–0.30 ohm), inductance (0.1–1 µH), effective C16 (0.5–1 µF) and C17 (47–100 µF). The highest predicted lead current was 16.50 A transient. R16 peaked at 15.85 A with up to 0.723 mJ in 200 µs. An independent ngspice 44 run at 50 mΩ, 0.1 µH, 1 µF and 100 µF gave 16.50 A in the lead, 15.85 A through R16 and 0.7226 mJ dissipated. These are ideal-source transient estimates. Halving the time step from 10 to 5 ns changed peak results by less than 0.1%. See [AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) for the lead-inductance effect.
 - **Limits of the model.** The model omits contact bounce, disconnects, residual charge, the XIAO, battery protection and the active converter. BAT is upstream of U5. The eFuse does not limit the initial R16/C17 pulse. The calculated [U5 rising OV threshold](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=8) is 4.69–5.29 V including divider tolerance and excluding pin leakage. Confirm the actual R16 pulse curve and capacitor bias curves before relying on the design. These calculations cannot establish hot-plug safety.
 
 KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. A host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
 
 The [compact STEP](exports/v4.step) has a 38.65 x 33 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch.
+
+### Check the external matrix before assembly
+
+The V4 daughterboard and the external 56-pixel matrix are separate designs. Keep V4 R1 at 732 kΩ and R17 at 100 Ω. Confirm the fitted matrix before energising J1.
+
+| Matrix PCB under KiCAD | Series R1 on matrix | Nominal matrix capacitors | Action |
+| --- | --- | --- | --- |
+| `new_ledMatrix/new_ledMatrix.kicad_pcb` | 470 kΩ | 56 × 100 nF | **Hold.** The paired schematic calls for 420 Ω. Check the fitted resistor and reconcile the matrix files before ordering this board. |
+| `ledMatrix/new_ledMatrix.kicad_pcb` | 420 Ω | 1000 µF | Check start-up and loop stability with the actual capacitance. |
+| `new_ledMatrix/new_ledMatrix.kicad_pcb(2).kicad_pcb` | 420 Ω | 1000 µF plus 12 × 100 nF | Same bulk-capacitor check. |
+
+The ngspice input test drives 300 ns and 900 ns high pulses through V4 R17 and the matrix resistor into 15 pF. With 470 kΩ the first two peaks reach only 0.21 V and 0.76 V against a 3.5 V high threshold. With 420 Ω both reach 5 V and the first 3.5 V crossing takes about 9.4 ns from the source midpoint. This ideal source omits wiring and buffer impedance. Check the waveform at the first pixel. The [TPS61023 recommended effective output capacitance](../../Datasheets/tps61023.pdf#page=4) extends to 1000 µF. A 1000 µF matrix plus the daughterboard exceeds that figure by nominal sum. Check actual effective values, startup and [feedback compensation](../../Datasheets/tps61023.pdf#page=15) before relying on that combination. Do not fit C12 solely from the nominal sum.
 
 ## Bench tests still required
 

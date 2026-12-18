@@ -1,44 +1,44 @@
 References,Quantity to fit,Assembly,Value,Part number,Footprint,Notes
-C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,Check effective capacitance under bias
-C10,1,Fit,4.7uF,,C_0603_1608Metric,"Ceramic, low ESR below 200 mOhm recommended, >=10 V"
-C12,0,DNP,220pF,,C_0603_1608Metric_DNP,Tuning only
-C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Tuning only
-C15,1,Fit,3.3nF,,C_0402_1005Metric,"C0G, 5%, >=10 V"
-C16,1,Fit,1uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Target >=47 uF effective at 4.2 V. Verify bias curve
-"C2, C3",2,Fit,22uF,CL10A226MO7JZNC,C_0603_1608Metric,Check effective capacitance under bias
-C4,1,Fit,10uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-C5,1,Fit,100nF,,C_0402_1005Metric,"X7R, >=2 V, 10%, MPU REGOUT"
-C6,1,Fit,100nF,,C_0603_1608Metric,"X7R, >=4 V, 10%, MPU VDD"
-"C8, C18, C20, C21",4,Fit,100nF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-C11,1,Fit,100nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
-C22,1,Fit,10nF,,C_0603_1608Metric,"X7R, >=4 V, 10% or better, MPU VLOGIC pin 8"
-C7,1,Fit,2.2nF,,C_0603_1608Metric,"X7R, 50 V, 10% or better, MPU charge pump"
-C9,1,Fit,220nF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample. U6 senses V5 before R15 at 4.63 V nominal."
-D2,1,Fit,Blue,RDNA-C40.3,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
-D3,1,Fit,Orange,RDNA-B34.2,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
-IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,
-J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"1 GND, 2 LED5, 3 DOUT"
-J3,1,Fit,BATTERY,SM02B-SRSS-TB(LF)(SN),V3_Battery_SH,"Pad 1 negative, pad 2 positive"
-L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,1 uH shielded. SW on pad 2
-R1,1,Fit,732k,,R_0603_1608Metric,1% unless specified
-R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,0.1%
-R11,1,Fit,10k 0.1%,,R_0402_1005Metric,0.1%
-R12,1,Fit,4.42k,,R_0603_1608Metric,"1%, nominal boost input limit 0.49 A"
-"R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"Isolation jumper, >=1 A"
-R16,1,Fit,0.22R pulse,,R_0805_2012Metric,Pulse rated 0805. Verify energy and peak current before fitting
-R17,1,Fit,100R,,R_0603_1608Metric,1% unless specified
-"R2, R6, R7, R18",4,Fit,100k,,R_0603_1608Metric,1% unless specified
-R20,1,Fit,1k,,R_0603_1608Metric,1% unless specified
-R21,1,Fit,2.7k,,R_0603_1608Metric,1% unless specified
-"R3, R19",2,Fit,4.7k,,R_0402_1005Metric,1% unless specified
-"R4, R5",2,Fit,4.7k,,R_0603_1608Metric,1% unless specified
-R8,0,DNP,10R,,R_0402_1005Metric_DNP,Tuning only
-R9,1,Fit,47k,,R_0402_1005Metric,1% unless specified
-U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,TPS61023DRLT also fits the DRL footprint
-U2,1,Fit,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,SOT-23-5,Pin 1 OE grounded. Pin 5 powered from LED5
-U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD,"Seeed XIAO ESP32-C3, solder underside BAT contacts"
-U4,1,Fit,MPU-6050,MPU-6050,InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,
-U5,1,Fit,TPS259573DSGR,TPS259573DSGR,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,Ground exposed pad 9
-U6,1,Fit,TCM809LENB713,TCM809LENB713,SOT-23-3,Microchip SOT-23B. Pin 2 drives R19 after 140-560 ms above threshold.
+C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,U1 input reservoir. Check effective capacitance under bias
+C10,1,Fit,4.7uF,,C_0603_1608Metric,"IC1 pin 10 reservoir. Ceramic, low ESR below 200 mOhm recommended, >=10 V"
+C12,0,DNP,220pF,,C_0603_1608Metric_DNP,Optional feedback compensation across R1. Tuning only
+C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Optional switch-node snubber with R8. Tuning only
+C15,1,Fit,3.3nF,,C_0402_1005Metric,"Sets how fast U5 ramps its output to the boost converter. C0G, 5%, >=10 V"
+C16,1,Fit,1uF,,C_0603_1608Metric,"U5 input bypass. X5R or X7R, >=10 V, 10%"
+C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Series damping with R16 across the battery. Target >=47 uF effective at 4.2 V. Verify bias curve
+"C2, C3",2,Fit,22uF,CL10A226MO7JZNC,C_0603_1608Metric,U1 output smoothing. Check the combined effective value at 5 V and include the external matrix in the load test. Check effective capacitance under bias
+C4,1,Fit,10uF,,C_0603_1608Metric,"3.3 V reservoir near U4. X5R or X7R, >=10 V, 10%"
+C5,1,Fit,100nF,,C_0402_1005Metric,"U4 regulator bypass. X7R, >=2 V, 10%, MPU REGOUT"
+C6,1,Fit,100nF,,C_0603_1608Metric,"U4 supply bypass. X7R, >=4 V, 10%, MPU VDD"
+"C8, C18, C20, C21",4,Fit,100nF,,C_0603_1608Metric,"C8 and C21 bypass IC1, C18 bypasses U6 and C20 bypasses U2. X5R or X7R, >=10 V, 10%"
+C11,1,Fit,100nF,,C_0402_1005Metric,"U1 high-frequency input bypass. X5R or X7R, >=10 V, 10%"
+C22,1,Fit,10nF,,C_0603_1608Metric,"U4 logic supply bypass. X7R, >=4 V, 10% or better, MPU VLOGIC pin 8"
+C7,1,Fit,2.2nF,,C_0603_1608Metric,"U4 charge pump. X7R, 50 V, 10% or better, MPU charge pump"
+C9,1,Fit,220nF,,C_0603_1608Metric,"IC1 set/reset capacitor between SETP and SETC. X5R or X7R, >=10 V, 10%"
+D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"V5 threshold indicator. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample. U6 senses V5 before R15 at 4.63 V nominal."
+D2,1,Fit,Blue,RDNA-C40.3,LED_0402_1005Metric,"Blue pulse on a complete MPU6050 sample. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
+D3,1,Fit,Orange,RDNA-B34.2,LED_0402_1005Metric,"Orange pulse on a complete QMC5883L sample without overflow. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
+IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,Magnetic field sensor for heading. I2C address 0x0D.
+J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"Matrix output. Check external DIN resistor value and bulk capacitance before connecting. 1 GND, 2 LED5, 3 DOUT"
+J3,1,Fit,BATTERY,SM02B-SRSS-TB(LF)(SN),V3_Battery_SH,"Protected 1S battery input. Check polarity. Pad 1 negative, pad 2 positive"
+L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,Energy storage for U1. 1 uH shielded. SW on pad 2
+R1,1,Fit,732k,,R_0603_1608Metric,Upper feedback resistor for nominal 5 V. 1% unless specified
+R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,U5 upper overvoltage divider. 0.1%
+R11,1,Fit,10k 0.1%,,R_0402_1005Metric,U5 lower overvoltage divider. 0.1%
+R12,1,Fit,4.42k,,R_0603_1608Metric,"U5 current-limit setting. 1%, nominal boost input limit 0.49 A"
+"R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"R13 boost input, R14 XIAO battery and charger, R15 U2 and matrix supply. Isolation jumper, >=1 A"
+R16,1,Fit,0.22R pulse,,R_0805_2012Metric,Damps plug-in ringing with C17. HOLD for pulse qualification. Pulse rated 0805. Verify energy and peak current before fitting
+R17,1,Fit,100R,,R_0603_1608Metric,Matrix data series resistor on V4. 1% unless specified
+"R2, R6, R7, R18",4,Fit,100k,,R_0603_1608Metric,"R2 lower feedback, R6 and R7 battery divider, R18 data pull-down. 1% unless specified"
+R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified
+R21,1,Fit,2.7k,,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified
+"R3, R19",2,Fit,4.7k,,R_0402_1005Metric,R3 sets MPU address and R19 limits D1 current. 1% unless specified
+"R4, R5",2,Fit,4.7k,,R_0603_1608Metric,R4 SDA and R5 SCL pull-ups to 3.3 V. 1% unless specified
+R8,0,DNP,10R,,R_0402_1005Metric_DNP,Optional switch-node snubber with C13. Tuning only
+R9,1,Fit,47k,,R_0402_1005Metric,Pulls U1 enable up to VIN. 1% unless specified
+U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,Boost converter for nominal 5 V at TP4. TPS61023DRLT also fits the DRL footprint
+U2,1,Fit,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,SOT-23-5,3.3 V to 5 V data buffer. DBV pitch 0.95 mm. DCKR is incompatible. Pin 1 OE grounded. Pin 5 powered from LED5
+U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD,"Controller, sensor polling, matrix data and cell charging. Seeed XIAO ESP32-C3, solder underside BAT contacts"
+U4,1,Fit,MPU-6050,MPU-6050,InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,Accelerometer and gyro for tilt and motion. I2C address 0x68.
+U5,1,Fit,TPS259573DSGR,TPS259573DSGR,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,"Boost input eFuse, controlled ramp, overvoltage cutoff and current limit. Ground exposed pad 9"
+U6,1,Fit,TCM809LENB713,TCM809LENB713,SOT-23-3,D1 monitor at TP4 before R15. Nominal threshold 4.63 V. Microchip SOT-23B. Pin 2 drives R19 after 140-560 ms above threshold.

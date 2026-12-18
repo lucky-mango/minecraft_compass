@@ -16,6 +16,9 @@ def check_bom():
         "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
         "R12": "4.42k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
         "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
+        "U2": "SN74AHCT1G125DBVR", "U6": "TCM809LENB713",
+        "C2": "22uF", "C3": "22uF", "C18": "100nF", "C20": "100nF",
+        "R17": "100R", "R19": "4.7k", "R9": "47k", "R15": "0R",
     }.items():
         if values.get(ref) != expected:
             raise ValueError(f"Recheck assumptions for {ref} before using this calculation")
@@ -37,14 +40,15 @@ def hotplug(step_ns):
                          (current - branch) / c16, branch / c17, branch**2 * 0.22])
 
     state = np.zeros((4, len(cases)))
-    peak = np.zeros_like(state)
+    peak = np.zeros((5, len(cases)))
     for _ in range(round(200 / dt)):
         k1 = derivative(state)
         k2 = derivative(state + dt * k1 / 2)
         k3 = derivative(state + dt * k2 / 2)
         k4 = derivative(state + dt * k3)
         state += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
-        np.maximum(peak, state, out=peak)
+        np.maximum(peak[:4], state, out=peak[:4])
+        np.maximum(peak[4], (state[1] - state[2]) / 0.22, out=peak[4])
     return peak
 
 
@@ -64,3 +68,4 @@ if __name__ == "__main__":
     np.testing.assert_allclose(peak, hotplug(10), rtol=0.001)
     print(f"{peak.shape[1]} hypothetical steps. Peak BAT {peak[1].min():.3f} to {peak[1].max():.3f} V")
     print(f"Max lead current {peak[0].max():.2f} A, R16 energy {peak[3].max():.1f} uJ over 200 us")
+    print(f"Max R16 branch current {peak[4].max():.2f} A during the simulated edge")

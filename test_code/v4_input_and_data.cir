@@ -1,0 +1,29 @@
+V4 battery input step and WS2812B-Mini DIN timing, independent circuits
+* Hypothetical high-current corner from v4_power_check.py.
+* All caps initially discharged. R13 fitted. No XIAO or active boost.
+Vpack src 0 PWL(0 0 1n 4.2)
+Rlead src cable 50m
+Llead cable bat 0.1u
+C16 bat 0 1u
+R16 bat damp 0.22
+C17 damp 0 100u
+* Ideal 5 V U2 outputs, R17 on the daughterboard, R1 on the matrix.
+* 300 ns and 900 ns test highs. CI = 15 pF, no cable capacitance.
+Vdata data 0 PWL(0 0 1u 0 1.001u 5 1.301u 5 1.302u 0 2.25u 0 2.251u 5 3.151u 5 3.152u 0)
+R17a data a 100
+R1a a din420 420
+Ca din420 0 15p
+R17b data b 100
+R1b b din470k 470k
+Cb din470k 0 15p
+.tran 2n 200u 0 2n
+.meas tran bat_max max v(bat)
+.meas tran lead_max max i(Llead)
+.meas tran r16_peak max par('(v(bat)-v(damp))/0.22')
+.meas tran r16_joules integ par('(v(bat)-v(damp))^2/0.22')
+.meas tran fast_0 max v(din420) from=1u to=1.301u
+.meas tran slow_0 max v(din470k) from=1u to=1.301u
+.meas tran fast_1 max v(din420) from=2.25u to=3.151u
+.meas tran slow_1 max v(din470k) from=2.25u to=3.151u
+.meas tran delay420 trig v(data) val=2.5 rise=1 targ v(din420) val=3.5 rise=1
+.end
