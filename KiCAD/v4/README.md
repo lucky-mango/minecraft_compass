@@ -12,7 +12,7 @@ The 0.24 mm 3.3 V feed passes behind U3 between two new 0.30 mm drilled vias. No
 
 ## Reading the revised layout
 
-Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
+Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. [Page 12](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=12) explains U5 and U6 side by side and lists the roles of all 51 fitted parts and three unpopulated positions. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
 
 With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 

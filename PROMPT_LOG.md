@@ -143,3 +143,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** The corrected ngspice model with 100 Ω at R17, 470 Ω at matrix R1 and a 15 pF load reached 5.00 V on both test pulses and crossed 3.5 V after 10.3 ns. This is an idealised calculation. The physical result comes from the user. Compared both matrix files with the preceding revision and confirmed only the R1 values changed. Matrix DRC found zero violations and no unconnected pads. V4 ERC, DRC and schematic parity passed. Reviewed the changed PDF pages and checked guide links.
 
 **Open checks.** Matrix parity warnings fell from 58 to 57. All remaining entries predate this edit and concern pad assignments on 28 capacitors and the extra G5D footprint. Left them unchanged.
+
+## 2026-12-19 · Add a V4 component guide
+
+**Request and work.** Explain U5 and U6 and make the major component functions easy to find in the existing PDF. Kept the power map on page 2 and the purchasing table on page 4. Added a linked page 12 comparing the boost input eFuse with the green LED voltage monitor, followed by the controller, sensors, connectors, LEDs and supporting components. Updated the guide bookmarks, cover index, page counts and README link.
+
+**Checks.** Matched all 54 reference designators to the BOM, including the three optional tuning parts. Checked both changed layouts visually. All 68 existing links retained their destinations and all five new navigation links target the intended pages. Render comparisons of the first 11 pages showed changes only in the cover index and page counts.
+
+**Scope.** Documentation only. Local board and project edits remain separate. No new hardware tests were performed.
