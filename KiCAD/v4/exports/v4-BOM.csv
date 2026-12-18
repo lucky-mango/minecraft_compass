@@ -1,8 +1,8 @@
 References,Quantity to fit,Assembly,Value,Part number,Footprint,Notes
 C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,Check effective capacitance under bias
 C10,1,Fit,4.7uF,,C_0603_1608Metric,"Ceramic, low ESR below 200 mOhm recommended, >=10 V"
-C12,0,DNP,220pF,,C_0603_1608Metric,Tuning only
-C13,0,DNP,330pF,,C_0402_1005Metric,Tuning only
+C12,0,DNP,220pF,,C_0603_1608Metric_DNP,Tuning only
+C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Tuning only
 C15,1,Fit,3.3nF,,C_0402_1005Metric,"C0G, 5%, >=10 V"
 C16,1,Fit,1uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
 C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Target >=47 uF effective at 4.2 V. Verify bias curve
@@ -10,12 +10,12 @@ C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Target >=47 uF effectiv
 C4,1,Fit,10uF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
 C5,1,Fit,100nF,,C_0402_1005Metric,"X7R, >=2 V, 10%, MPU REGOUT"
 C6,1,Fit,100nF,,C_0603_1608Metric,"X7R, >=4 V, 10%, MPU VDD"
-"C8, C18, C20, C21",4,Fit,100nF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-"C11, C14, C19",3,Fit,100nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
+"C8, C20, C21",3,Fit,100nF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
+C11,1,Fit,100nF,,C_0402_1005Metric,"X5R or X7R, >=10 V, 10%"
 C22,1,Fit,10nF,,C_0603_1608Metric,"X7R, >=4 V, 10% or better, MPU VLOGIC pin 8"
 C7,1,Fit,2.2nF,,C_0603_1608Metric,"X7R, 50 V, 10% or better, MPU charge pump"
 C9,1,Fit,220nF,,C_0603_1608Metric,"X5R or X7R, >=10 V, 10%"
-D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
+D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample. Indicates V5 presence only."
 D2,1,Fit,Blue,RDNA-C40.3,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
 D3,1,Fit,Orange,RDNA-B34.2,LED_0402_1005Metric,"RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample."
 IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,
@@ -34,12 +34,10 @@ R20,1,Fit,1k,,R_0603_1608Metric,1% unless specified
 R21,1,Fit,2.7k,,R_0603_1608Metric,1% unless specified
 "R3, R19",2,Fit,4.7k,,R_0402_1005Metric,1% unless specified
 "R4, R5",2,Fit,4.7k,,R_0603_1608Metric,1% unless specified
-R8,0,DNP,10R,,R_0402_1005Metric,Tuning only
+R8,0,DNP,10R,,R_0402_1005Metric_DNP,Tuning only
 R9,1,Fit,47k,,R_0402_1005Metric,1% unless specified
-U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,
-U2,1,Fit,SN74LVC1T45DBVR,SN74LVC1T45DBVR,SOT-23-6,
+U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,TPS61023DRLT also fits the DRL footprint
+U2,1,Fit,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,SOT-23-5,Pin 1 OE grounded. Pin 5 powered from LED5
 U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD,"Seeed XIAO ESP32-C3, solder underside BAT contacts"
 U4,1,Fit,MPU-6050,MPU-6050,InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,
 U5,1,Fit,TPS259573DSGR,TPS259573DSGR,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,Ground exposed pad 9
-U6,1,Fit,TLV809EC46DBZR,TLV809EC46DBZR,SOT-23-3,"Push pull, 4.63 V, 10 ms"
-U7,1,Fit,TLV803EC29DBZR,TLV803EC29DBZR,SOT-23-3,"Open drain, 2.93 V, 10 ms"

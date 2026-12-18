@@ -8,26 +8,28 @@ Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) 
 
 With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 
-**18 December 2026 revision.** TP1 moved to (103.80, 42.85) mm. TP6 reads 3V3 on the V3V3 net. Three of the 73 vias moved. Their new KiCad coordinates in mm are MAG_LED (112.1925, 43.0425), GND (116.40, 57.40) and V3V3 (91.80, 60.40). Use the updated rear mask, drills and copper together.
+**18 December 2026 simplified V4.** The two voltage supervisors and their bypass capacitors are gone. R9 pulls EN directly to VIN. There is no separate 2.93 V boost cutoff or timed start. Use a protected 1S pack and test startup, shutdown and recovery at low charge. The green indicator can light below regulation. Measure TP4 against TP5 and check TP7 under load.
 
-The project DRC passes. An additional 0.10 mm silk check found one 0.0992 mm gap between 5V and GND beneath J1. Confirm the printer's spacing requirement before fabrication.
+The original [SN74AHCT1G125DBVR](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) accepts a logic high from 2 V and runs from LED5 (4.5–5.5 V). U2 pins 1 and 3 go to ground, 2 to DATA, 4 to R17 and 5 to LED5. C20 bypasses pin 5. Use the new five-pad board and matching stencil. TI also lists [TPS61023DRLT](https://www.ti.com/product/TPS61023/part-details/TPS61023DRLT) as a carrier option for U1.
+
+The GND legend at J1 moved down 0.03 mm for silk clearance. TP1 remains at (103.80, 42.85) mm and TP6 reads 3V3 on the V3V3 net.
 
 The V3 redstone graphics are board silkscreen polygons. The back keeps the original centre at (96.4, 46.4) mm. The front keeps the original size and X coordinate, with its centre 2.15 mm lower at (116.5, 69.65) mm to clear U2 and C20. Both are visible in the board previews. The assembly map remains a component locator.
 
 The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
 
-All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The six-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
+All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
 
 The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
 ## Passive sizes and placement
 
-All 54 fitted components, including the hot-plug protection, are on the front for single-sided reflow. The [BOM](exports/v4-BOM.csv) and [placement file](exports/v4-positions.csv) match this revision. Use the new paste layer when ordering a stencil.
+All 49 fitted components, including the hot-plug protection, are on the front for single-sided reflow. The [BOM](exports/v4-BOM.csv) and [placement file](exports/v4-positions.csv) match this revision. Use the new paste layer when ordering a stencil.
 
 | Fitted resistors and capacitors | Count | Placement |
 | --- | ---: | --- |
-| 0603 | 28 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
-| 0402 | 10 | C5, C11, C14, C15, C19, R3, R9, R10, R11 and R19 retain local clearance at the ICs, converter or LED row |
+| 0603 | 27 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
+| 0402 | 8 | C5, C11, C15, R3, R9, R10, R11 and R19 retain local clearance at the ICs, converter or LED row |
 | 0805 and 1206 | 2 | R16 and C17 retain their pulse and capacitance requirements |
 
 D1–D3 remain 0402. The optional C12 footprint between R1 and R2 is now 0603. Leave it empty along with R8 and C13 for initial testing.
@@ -46,9 +48,9 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 | J1 matrix, SH 1.0 mm | GND | LED5 | DOUT to DIN |
 
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
-- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 54 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
-- Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. Check paste coverage and inspect for bridges at the slot.
-- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green lights when V5 exceeds about 4.63 V for 10 ms. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
+- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 49 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
+- Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8, C12 and C13 have no stencil openings.
+- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green connects to V5 through R19. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
 
 ## Ordering the indicators in India
 
@@ -69,8 +71,8 @@ Orange replaces amber for the magnetometer. These are generic parts. The listing
 The BatteryPower net class defaults to 0.80 mm for BAT, BAT_F and VIN. XiaoBattery defaults to 0.60 mm for CELL. These are routing defaults. Check local widths again after editing.
 
 - BAT runs at 0.80 mm from J3 to R14 and R13. The XIAO feed from R14 to U3 uses 0.60 mm with two 0.30 mm drilled vias at each layer transition. The thinner CELL branch feeds the R7 measurement divider.
-- BAT_F uses 0.80 mm from R13 to C16. The feed from R13 to U5 now uses a shared 0.20 mm section and two 0.20 mm branches to pins 3 and 4. C16 reaches U5 through the junction at R13. This lengthens the bypass path compared with the previous direct connection. Review this route against [TI's eFuse layout guidance](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=34) and measure plug-in transients at U5.
-- VIN leaves U5 at 0.25 mm for about 2.71 mm, widens to 0.80 mm and runs at 0.60 mm around U6. The 0.52 mm section past the feedback network is about 7.07 mm long. The local VIN pours link through 0.40 mm copper beside C1 and U2, then 0.80 mm into L1. The SW connection uses 0.32 and 0.50 mm sections. Check the narrower sections under load.
+- BAT_F uses 0.80 mm from R13 toward C16, with a 0.55 mm branch into U5 pin 4 and a 0.40 mm connection to pin 3. The narrow R10 trace is a sense connection. Check transients at U5.
+- VIN leaves U5 on a short 0.35 mm escape and expands to 0.65 mm and then 0.80 mm. Check voltage drop under load, including the 0.52 mm run near the feedback network and the 0.32 and 0.50 mm SW sections.
 - A 45° routing grid applies to track directions. Three-way branches and multiple connections inside pads can still have perpendicular arms. Verify voltage drop and temperature at the intended load before production.
 
 J3 feeds two separate branches. R14 links the XIAO battery pad and charger directly to the pack. R13 feeds the TPS259573 eFuse, followed by the TPS61023 and R15 to the matrix. The XIAO USB 5 V pin is isolated from V5. Remove links only with all power disconnected. Leave R14 installed for normal charging. The eFuse protects only the boost branch.
@@ -79,7 +81,7 @@ J3 feeds two separate branches. R14 links the XIAO battery pad and charger direc
 | --- | --- |
 | TP1 / TP5 | Battery input (4.2 V maximum) / common ground |
 | TP2 | Protected input VIN feeding U1 and L1 |
-| TP3 | U1 enable, released by U7 through R9 after VIN clears ~2.93 V for ~10 ms |
+| TP3 | Boost enable pulled up to VIN through R9 (47 kΩ) |
 | TP4 | Regulated V5 before R15, nominal 5 V |
 | TP6 | XIAO 3.3 V |
 | TP7 | Matrix supply LED5 after R15, nominal 5 V |
@@ -103,7 +105,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 ## Verification record
 
-The redstone revision passed ERC, DRC and schematic parity, including a second DRC on a temporary copy with 0.10 mm minimum silk clearance. Both silk layers changed. Copper, mask, paste, drills, board outline and all 54 fitted placements match the preceding revision.
+KiCad 9 ERC, DRC and schematic parity checks passed for this revision. The project checks do not qualify the battery slot, hot-plug response, output stability or battery protection. Use the schematic, placement, drill, stencil and copper files from the same revision.
 
 ### Calculations and simulations
 
@@ -127,4 +129,4 @@ A V3 short from BAT to GND with no matrix attached implicates the daughterboard.
 3. With power off between changes, fit R14 and then R15. Test the XIAO and sensors first, then the intended matrix. With the compass needle running, measure TP4, TP7 and the matrix input relative to their local grounds at 3.1, 3.7 and 4.2 V input. Check for 4.75 to 5.25 V during steady operation and record the lowest voltage during frame changes. Check 20 controlled reconnects at each input voltage with and without the matrix. Record overshoot, startup current, voltage droop, thermal rise, eFuse cycling and any unexpected resets. A bench supply can mask battery transients. Repeat with the verified protected pack only once the bench tests pass.
 4. Verify charging with the correct pack and no bench supply attached. Check USB insertion and removal, charge termination, and operation near low battery. Check the two activity LEDs separately by disabling each sensor in a test build. Confirm D1, indicator visibility and heading stability with the matrix off and running. Record results before releasing a production batch.
 
-References: [TPS61023 layout guide](https://www.ti.com/lit/an/slvaes4/slvaes4.pdf), [TPS259573 eFuse](https://www.ti.com/lit/ds/symlink/tps2595.pdf), [voltage supervisors](https://www.ti.com/lit/ds/symlink/tlv809e.pdf), [hot-plug transients](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf), [XIAO battery charging](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
+References: [TPS61023 layout guide](https://www.ti.com/lit/an/slvaes4/slvaes4.pdf), [TPS259573 eFuse](https://www.ti.com/lit/ds/symlink/tps2595.pdf), [hot-plug transients](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf), [XIAO battery charging](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
