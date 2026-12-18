@@ -2,6 +2,14 @@
 
 **Prototype for bench validation.** Open [v4.kicad_pro](v4.kicad_pro) in KiCad 9. Use the [schematic](exports/v4-schematic.pdf), [component map](exports/v4-assembly.svg) and [top view](exports/v4-top.png) together. The project includes local symbols and footprints. For 3D models keep the repository's `3D_models` directory in place and use the KiCad 9 model library.
 
+## Compact V4 · 19 December 2026
+
+**37.90 × 33.00 mm bare PCB.** The USB edge moved from X = 83.65 to 84.40 mm. The matrix edge stays at X = 122.30 mm. The XIAO remains in place, so it overhangs the carrier by another 0.75 mm. The assembled USB-to-matrix span is unchanged. Use the current Gerber ZIP, stencil, positions and STEP together. The 0.05 mm Edge.Cuts stroke gives a 37.95 × 33.05 mm bounding box in KiCad’s job metadata. The routed contour follows the stroke centreline.
+
+The compact U3 footprint omits the two unused carrier lands for MTDI and MTDO (17 and 18). The Seeed module needs no modification. A front copper keepout leaves the board clear beneath those contacts. Pads 1–16 and 19–22 retain their positions. Keep the compact footprint when updating from the library. The original full footprint extends past the new edge.
+
+The 0.24 mm 3.3 V feed passes behind U3 between two new 0.30 mm drilled vias. No other net was rerouted. The front assembly remains single-sided. Both redstone graphics, seven labelled rear probes, all three mounting holes and the internal battery slot retain their coordinates.
+
 ## Reading the revised layout
 
 Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
@@ -51,7 +59,7 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
 - [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 51 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
-- Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8, C12 and C13 have no stencil openings.
+- Relative to the 41 mm board, compact V4 trims 1.40 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8, C12 and C13 have no stencil openings.
 - The three 0402 LEDs run left to right in the top view with USB on the left. D1 green shows that V5 has cleared the U6 threshold. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
 
 ## Ordering the indicators in India
@@ -107,7 +115,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 ## Verification record
 
-KiCad 9 ERC, DRC and schematic parity checks passed for this revision. The project checks do not qualify the battery slot, hot-plug response, output stability or battery protection. Use the schematic, placement, drill, stencil and copper files from the same revision.
+KiCad 9 ERC, DRC, schematic parity and an additional 0.10 mm silk clearance check passed. Compared with the preceding board, all 61 footprint positions and orientations and 196 retained pad geometries match. Tracks, vias and component placement at the TPS61023 are unchanged. A 0.05 mm grid comparison of the filled zones around the converter found no differences on either copper layer. The project checks do not qualify the battery slot, hot-plug response, output stability or battery protection. Use the schematic, placement, drill, stencil and copper files from the same revision.
 
 ### Calculations and simulations
 
@@ -128,7 +136,7 @@ ngspice -b test_code/v4_input_and_data.cir
 
 KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. A host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
 
-The [compact STEP](exports/v4.step) has a 38.65 x 33 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch.
+The [compact STEP](exports/v4.step) has a 37.90 x 33.00 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch.
 
 ### Check the external matrix before assembly
 

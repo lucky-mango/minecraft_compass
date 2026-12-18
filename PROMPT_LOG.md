@@ -125,3 +125,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** KiCad 9 ERC, DRC and schematic parity passed. The placement, 51 fitted parts, three tuning positions, 70 drill locations and 11 ZIP entries matched. Fresh fabrication plots matched after excluding timestamps. Reviewed the schematic and all 11 guide pages. XIAO compilation and mock sensor reads passed. All 25 frames fit the estimated average budget at three voltages. The worst aligned PWM stress case needed 41.7 µF effective for a 0.20 V droop target. Simulated 36 passive input cases and checked one with ngspice 44. The example gave 15.85 A peak and 0.723 mJ in R16.
 
 **Open checks.** The primary new_ledMatrix layout lists 470 kΩ in series with DIN, while its schematic specifies 420 Ω. The simulated first long pulse reached only 0.76 V with 470 kΩ. Confirm the actual matrix and input resistance. Other versions with 1000 µF need startup and stability checks. These are partial electrical models. R16 qualification, capacitor bias, converter response, LED visibility, charging and physical testing remain open.
+
+## 2026-12-19 · Narrow V4 to 37.90 mm
+
+**Request.** Revisit the width constraints and the TPS61023 layout on page 18, then implement the approved USB-side trim while keeping the modules, holes and battery slot fixed. Omit only the unused MTDI and MTDO carrier lands.
+
+**Work.** Trimmed 0.75 mm from the left edge for a 37.90 × 33.00 mm bare board. The XIAO overhang increases by 0.75 mm and the assembled span stays the same. Added matching compact U3 library parts and a front copper keepout under the two unused contacts. Rerouted only the 3.3 V feed using two vias. Retained the front inductor, converter layout, indicator circuits, both logos and seven labelled rear probes. Updated the README, assembly map, BOM and purchasing files, both PDFs, renders, positions, STEP and fabrication package.
+
+**Checks.** KiCad 9 ERC, DRC, schematic parity and 0.10 mm silk checks passed. All 61 footprint placements and 196 retained pads matched the previous board. The converter tracks and vias matched and a 0.05 mm grid comparison found no change to the local filled copper. Verified Gerber outline, 72 drill locations, both legends, two omitted mask and paste openings, all 11 ZIP members and STEP geometry. Reviewed both PDFs. Repeated 36 input cases, 75 matrix load cases and the ngspice input and DIN simulation.
+
+**Open checks.** Confirm the plated battery slot with the fabricator and the external matrix DIN resistor (420 Ω schematic versus 470 kΩ layout). R16 pulse qualification and physical 5 V load and startup tests remain open. Enclosure fit was excluded as requested.

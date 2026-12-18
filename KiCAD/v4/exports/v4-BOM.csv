@@ -38,7 +38,7 @@ R8,0,DNP,10R,,R_0402_1005Metric_DNP,Optional switch-node snubber with C13. Tunin
 R9,1,Fit,47k,,R_0402_1005Metric,Pulls U1 enable up to VIN. 1% unless specified
 U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,Boost converter for nominal 5 V at TP4. TPS61023DRLT also fits the DRL footprint
 U2,1,Fit,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,SOT-23-5,3.3 V to 5 V data buffer. DBV pitch 0.95 mm. DCKR is incompatible. Pin 1 OE grounded. Pin 5 powered from LED5
-U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD,"Controller, sensor polling, matrix data and cell charging. Seeed XIAO ESP32-C3, solder underside BAT contacts"
+U3,1,Fit,XIAO-ESP32-C3,XIAO-ESP32-C3,XIAO-ESP32C3-SMD-Compact,"Controller, sensors, LED data and charging. Solder both BAT contacts. Compact carrier omits unused MTDI/MTDO lands 17 and 18. Use the matching stencil."
 U4,1,Fit,MPU-6050,MPU-6050,InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,Accelerometer and gyro for tilt and motion. I2C address 0x68.
 U5,1,Fit,TPS259573DSGR,TPS259573DSGR,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,"Boost input eFuse, controlled ramp, overvoltage cutoff and current limit. Ground exposed pad 9"
 U6,1,Fit,TCM809LENB713,TCM809LENB713,SOT-23-3,D1 monitor at TP4 before R15. Nominal threshold 4.63 V. Microchip SOT-23B. Pin 2 drives R19 after 140-560 ms above threshold.

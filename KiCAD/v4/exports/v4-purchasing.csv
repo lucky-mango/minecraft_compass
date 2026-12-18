@@ -1,7 +1,7 @@
 ﻿References,Fit or use,Selection,Manufacturer or type,Part number or SKU,Value and role,Package and rating,Vendor,Listing status,Min or pack,Buy,INR each (est.),INR line (est.),Product link
 U1,1,Design,Texas Instruments,TPS61023DRLR,Boost regulator,SOT-563 · 1 MHz · 5 V rail,Robu,Stock,1,1,43,43,https://robu.in/product/tps61023drlr-texas-instruments-boost-type-adjustable-2-2v5-5v-3a-500mv5-5v-sot-563-dc-dc-converters-rohs/
 U2,1,Design,Texas Instruments,SN74AHCT1G125DBVR,Matrix data buffer,SOT-23-5 · DBV · 0.95 mm,element14 IN,Stock,5,5,13.65,68.25,https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389
-U3,1,Design,Seeed Studio,113991054,XIAO ESP32C3,SMD module · 3.3 V logic,Robu,Listed,,,,,https://robu.in/product/seeed-studio-xiao-esp32c3-tiny-mcu-board-with-wi-fi-and-ble-battery-charge-supported-power-efficiency-and-rich-interface/
+U3,1,Design,Seeed Studio,113991054,XIAO ESP32C3,Stock module · compact carrier,Robu,Listed,,,,,https://robu.in/product/seeed-studio-xiao-esp32c3-tiny-mcu-board-with-wi-fi-and-ble-battery-charge-supported-power-efficiency-and-rich-interface/
 U4,1,Design,TDK InvenSense,MPU-6050,Accelerometer + gyro,QFN-24 · 4 × 4 mm · 3.3 V,Microplacer,Limited,1,1,2513.95,2513.95,https://lcscindia.com/part/MPU-6050
 IC1,1,Design,QST,QMC5883L,Magnetometer,16-pin LGA · 3 × 3 mm · 3.3 V,Probots,Stock,1,1,249,249,https://probots.co.in/qmc5883l-ic.html
 U5,1,Design,Texas Instruments,TPS259573DSGR,Boost input eFuse,WSON-8 · 2 × 2 mm · pad 9 GND,Mouser IN,Listed,,,,,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR
