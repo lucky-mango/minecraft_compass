@@ -5,17 +5,18 @@ U3,1,Design,Seeed Studio,113991054,XIAO ESP32C3,SMD module · 3.3 V logic,Robu,L
 U4,1,Design,TDK InvenSense,MPU-6050,Accelerometer + gyro,QFN-24 · 4 × 4 mm · 3.3 V,Microplacer,Limited,1,1,2513.95,2513.95,https://lcscindia.com/part/MPU-6050
 IC1,1,Design,QST,QMC5883L,Magnetometer,16-pin LGA · 3 × 3 mm · 3.3 V,Probots,Stock,1,1,249,249,https://probots.co.in/qmc5883l-ic.html
 U5,1,Design,Texas Instruments,TPS259573DSGR,Input eFuse,WSON-8 · 2 × 2 mm · pad 9 GND,Mouser IN,Listed,,,,,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR
+U6,1,Design,Microchip,TCM809LENB713,5 V rail detector,SOT-23B · 4.63 V · active low,element14 IN,Stock,1,1,44.59,44.59,https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744
 L1,1,Design,Coilcraft,XEL4030-102MEC,1 µH shielded · ±20%,XEL4030 · 10.7 A · 9.78 mΩ max,Mouser IN,Recheck,1,1,329.86,329.86,https://www.mouser.in/en/ProductDetail/Coilcraft/XEL4030-102MEC?qs=chTDxNqvsynxP6L4IWrGOQ%3D%3D
 J1,1,Design,JST,SM03B-SRSS-TB(LF)(SN),Matrix header,SH · 3 pins · 1 mm · right angle,Robu,Recheck,1,1,35,35,https://robu.in/product-category/male-pin-connector/
 J3,1,Design,JST,SM02B-SRSS-TB(LF)(SN),Battery header,SH · 2 pins · 1 mm · right angle,Robu,Recheck,1,1,18,18,https://robu.in/product-category/male-pin-connector/
-D1,1,Design,Seller SKU,RDNA-B34.4,Green · V5 present,0402 · R19 from V5,RoboticsDNA,Recheck,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
+D1,1,Design,Seller SKU,RDNA-B34.4,Green · V5 above threshold,0402 · R19 from U6,RoboticsDNA,Recheck,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 D2,1,Design,Seller SKU,RDNA-C40.3,Blue · motion sample,0402 · R20 from GPIO5,RoboticsDNA,Stock,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 D3,1,Design,Seller SKU,RDNA-B34.2,Orange · field sample,0402 · R21 from GPIO20,RoboticsDNA,Stock,100,100,0.38,38.0,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
 C1,1,Design,FH,0603X106K160NT,10 µF · VIN reservoir,0603 · 16 V X5R · 10%,Unikey,Stock,10,10,5.634,56.34,https://www.unikeyic.com/products/ceramic-capacitors/0603x106k160nt/8296583.html
 C2 C3,2,Design,Samsung,CL10A226MO7JZNC,22 µF each · 5 V output,0603 · 16 V X5R · 20%,element14 IN,Listed,1,2,59.19,118.38,https://in.element14.com/samsung-electro-mechanics/cl10a226mo7jznc/cap-mlcc-22uf-16v-0603-x5r/dp/4539179
 C4,1,Suggested,Cal-Chip,GMC10X5R106K16NT,10 µF · 3.3 V reservoir,0603 · 16 V X5R · 10%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
 C5,1,Suggested,Samsung,CL05B104KO5NNNC,100 nF · MPU REGOUT,0402 · 16 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl05b104ko5nnnc/cap-0-1uf-16v-mlcc-0402/dp/3013349
-C6 C8 C20 C21,4,Suggested,Murata,GRM188R71H104KA93D,100 nF · local bypass,0603 · 50 V X7R · 10%,Robu,Stock,1,5,1.88,9.4,https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%25c2%25b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/
+C6 C8 C18 C20 C21,5,Suggested,Murata,GRM188R71H104KA93D,100 nF · local bypass,0603 · 50 V X7R · 10%,Robu,Stock,1,5,1.88,9.4,https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%25c2%25b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/
 C7,1,Suggested,Samsung,CL10B222KB8NNNC,2.2 nF · MPU charge pump,0603 · 50 V X7R · 10%,element14 IN,Listed,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b222kb8nnnc/cap-2200pf-50v-mlcc-0603/dp/3013424
 C9,1,Suggested,Murata,GRM188R71C224KA01D,220 nF · SETP to SETC,0603 · 16 V X7R · 10%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
 C10,1,Suggested,Samsung,CL10A475MO8NNNC,4.7 µF · QMC reservoir,0603 · 16 V X5R · 20%,Evelta,Request quote,,,,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/

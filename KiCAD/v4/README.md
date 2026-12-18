@@ -8,7 +8,9 @@ Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) 
 
 With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 
-**18 December 2026 simplified V4.** The two voltage supervisors and their bypass capacitors are gone. R9 pulls EN directly to VIN. There is no separate 2.93 V boost cutoff or timed start. Use a protected 1S pack and test startup, shutdown and recovery at low charge. The green indicator can light below regulation. Measure TP4 against TP5 and check TP7 under load.
+**18 December 2026 indicator revision.** D1 monitors the boost output at TP4, before R15. U6 is the [Microchip TCM809LENB713](https://ww1.microchip.com/downloads/en/devicedoc/21661e.pdf). Its active-low reset output goes high after V5 stays above the threshold for 140–560 ms. The threshold is 4.63 V nominal, 4.56–4.70 V at 25 °C and 4.50–4.75 V over temperature. A sustained undervoltage turns D1 off. Very brief dips can be filtered. Check TP4 and TP7 against TP5 for voltage accuracy and load droop. This detector cannot indicate overvoltage or an open R15.
+
+U6 pin 1 is ground, pin 2 drives R19 and pin 3 senses V5 with C18 nearby. [element14 India lists U6](https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744) as order code 9762744, supplied from the UK. The detector does not control the converter. R9 pulls EN directly to VIN. There is no separate 2.93 V boost cutoff. Use a protected 1S pack and test low-charge startup and recovery.
 
 The original [SN74AHCT1G125DBVR](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) accepts a logic high from 2 V and runs from LED5 (4.5–5.5 V). U2 pins 1 and 3 go to ground, 2 to DATA, 4 to R17 and 5 to LED5. C20 bypasses pin 5. Use the new five-pad board and matching stencil. TI also lists [TPS61023DRLT](https://www.ti.com/product/TPS61023/part-details/TPS61023DRLT) as a carrier option for U1.
 
@@ -24,11 +26,11 @@ The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../..
 
 ## Passive sizes and placement
 
-All 49 fitted components, including the hot-plug protection, are on the front for single-sided reflow. The [BOM](exports/v4-BOM.csv) and [placement file](exports/v4-positions.csv) match this revision. Use the new paste layer when ordering a stencil.
+All 51 fitted components, including the hot-plug protection, are on the front for single-sided reflow. The [BOM](exports/v4-BOM.csv) and [placement file](exports/v4-positions.csv) match this revision. Use the new paste layer when ordering a stencil.
 
 | Fitted resistors and capacitors | Count | Placement |
 | --- | ---: | --- |
-| 0603 | 27 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
+| 0603 | 28 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
 | 0402 | 8 | C5, C11, C15, R3, R9, R10, R11 and R19 retain local clearance at the ICs, converter or LED row |
 | 0805 and 1206 | 2 | R16 and C17 retain their pulse and capacitance requirements |
 
@@ -48,9 +50,9 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 | J1 matrix, SH 1.0 mm | GND | LED5 | DOUT to DIN |
 
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
-- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 49 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
+- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 51 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Select unnumbered passives by the listed package, value and ratings. U5 pad 9 must be soldered to ground.
 - Compact V4 trims 0.65 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8, C12 and C13 have no stencil openings.
-- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green connects to V5 through R19. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
+- The three 0402 LEDs run left to right in the top view with USB on the left. D1 green shows that V5 has cleared the U6 threshold. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
 
 ## Ordering the indicators in India
 
@@ -124,9 +126,9 @@ The [compact STEP](exports/v4.step) has a 38.65 x 33 mm PCB profile. The XIAO ov
 
 A V3 short from BAT to GND with no matrix attached implicates the daughterboard. The inductor makes a failed SW-to-GND switch look like an input short. Other candidates include C1, the XIAO battery circuit and solder bridges. With all power removed and the rails discharged, isolate the inductor and compare resistance on each side to ground. Check again after isolating U1 if needed. Do not reconnect the LiPo to a shorted board. A resistance reading cannot identify the transient that caused a failure.
 
-1. Inspect the unpowered V4 assembly and measure BAT, VIN and V5 resistance to ground after capacitor settling. Check J3 polarity and the XIAO slot. Start with R14 and R15 open, no USB and no battery. Use a current-limited bench supply, first at 3.7 V with a low current limit. Stop on a persistent current limit or heating. Verify TP2, TP3, TP4 and D1 before connecting loads.
+1. Inspect the unpowered V4 assembly and measure BAT, VIN and V5 resistance to ground after capacitor settling. Check J3 polarity and the XIAO slot. Start with R14 and R15 open, no USB and no battery. Use a current-limited bench supply, first at 3.7 V with a low current limit. Stop on a persistent current limit or heating. Verify TP2, TP3 and TP4 before connecting loads. At a steady 5 V on TP4, allow 560 ms for D1. It should work even with R14 and R15 open.
 2. Capture both plug and unplug events using a battery simulator, the actual lead and a short ground spring at U1. Measure VIN, EN, VOUT and SW at the device, including rapid reconnects with residual output charge. Check 3.1, 3.7 and 4.2 V. Target 4.75–5.25 V in regulation. Keep VIN and VOUT inside their operating ranges and check measured peaks and durations against [TI section 6.1](https://www.ti.com/lit/ds/symlink/tps61023.pdf). Do not use absolute maximum ratings as design targets.
 3. With power off between changes, fit R14 and then R15. Test the XIAO and sensors first, then the intended matrix. With the compass needle running, measure TP4, TP7 and the matrix input relative to their local grounds at 3.1, 3.7 and 4.2 V input. Check for 4.75 to 5.25 V during steady operation and record the lowest voltage during frame changes. Check 20 controlled reconnects at each input voltage with and without the matrix. Record overshoot, startup current, voltage droop, thermal rise, eFuse cycling and any unexpected resets. A bench supply can mask battery transients. Repeat with the verified protected pack only once the bench tests pass.
-4. Verify charging with the correct pack and no bench supply attached. Check USB insertion and removal, charge termination, and operation near low battery. Check the two activity LEDs separately by disabling each sensor in a test build. Confirm D1, indicator visibility and heading stability with the matrix off and running. Record results before releasing a production batch.
+4. Verify charging with the correct pack and no bench supply attached. Check USB insertion and removal, charge termination, and operation near low battery. Use test firmware to suppress one sensor read at a time. Only its activity light should stop. Check D1 independently of the firmware. Confirm D1, indicator visibility and heading stability with the matrix off and running. Record results before releasing a production batch.
 
 References: [TPS61023 layout guide](https://www.ti.com/lit/an/slvaes4/slvaes4.pdf), [TPS259573 eFuse](https://www.ti.com/lit/ds/symlink/tps2595.pdf), [hot-plug transients](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf), [XIAO battery charging](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
