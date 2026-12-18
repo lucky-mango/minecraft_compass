@@ -4,9 +4,13 @@
 
 ## Reading the revised layout
 
-Open the [eight-page purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
+Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the revised rear probe map. The [purchasing CSV](exports/v4-purchasing.csv) lists candidate order codes separately from the design BOM. Check stock and pack sizes before ordering. R16 remains on hold until its pulse rating is verified.
 
-With USB on the left, the front silk beside J1 lists pins 3, 2 and 1 from top to bottom. DIN identifies the matrix destination of the board's DOUT signal. J3 shows BAT+ above GND−. The 5V, MPU and MAG labels sit beside their respective LEDs.
+With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
+
+**18 December 2026 revision.** TP1 moved to (103.80, 42.85) mm. TP6 reads 3V3 on the V3V3 net. Three of the 73 vias moved. Their new KiCad coordinates in mm are MAG_LED (112.1925, 43.0425), GND (116.40, 57.40) and V3V3 (91.80, 60.40). Use the updated rear mask, drills and copper together.
+
+The project DRC passes. An additional 0.10 mm silk check found one 0.0992 mm gap between 5V and GND beneath J1. Confirm the printer's spacing requirement before fabrication.
 
 The V3 redstone graphics are board silkscreen polygons. The back keeps the original centre at (96.4, 46.4) mm. The front keeps the original size and X coordinate, with its centre 2.15 mm lower at (116.5, 69.65) mm to clear U2 and C20. Both are visible in the board previews. The assembly map remains a component locator.
 
@@ -65,8 +69,8 @@ Orange replaces amber for the magnetometer. These are generic parts. The listing
 The BatteryPower net class defaults to 0.80 mm for BAT, BAT_F and VIN. XiaoBattery defaults to 0.60 mm for CELL. These are routing defaults. Check local widths again after editing.
 
 - BAT runs at 0.80 mm from J3 to R14 and R13. The XIAO feed from R14 to U3 uses 0.60 mm with two 0.30 mm drilled vias at each layer transition. The thinner CELL branch feeds the R7 measurement divider.
-- BAT_F uses 0.80 mm through C16 with a 0.48 mm approach to U5 and a 0.45 mm link between its input pins. The R10 sense branch is 0.33 mm.
-- VIN leaves U5 through a short 0.33 mm escape. The feed narrows to 0.60 mm around U6 and 0.52 mm for about 5.5 mm past R2, C12 and C6. It returns to 0.60 mm toward C1. The link between the local VIN pours uses 0.40 mm for about 4 mm beside C1 and U2, then 0.80 mm into L1. The IC pin, bypass, supervisor and probe branches use narrower tracks.
+- BAT_F uses 0.80 mm from R13 to C16. The feed from R13 to U5 now uses a shared 0.20 mm section and two 0.20 mm branches to pins 3 and 4. C16 reaches U5 through the junction at R13. This lengthens the bypass path compared with the previous direct connection. Review this route against [TI's eFuse layout guidance](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=34) and measure plug-in transients at U5.
+- VIN leaves U5 at 0.25 mm for about 2.71 mm, widens to 0.80 mm and runs at 0.60 mm around U6. The 0.52 mm section past the feedback network is about 7.07 mm long. The local VIN pours link through 0.40 mm copper beside C1 and U2, then 0.80 mm into L1. The SW connection uses 0.32 and 0.50 mm sections. Check the narrower sections under load.
 - A 45° routing grid applies to track directions. Three-way branches and multiple connections inside pads can still have perpendicular arms. Verify voltage drop and temperature at the intended load before production.
 
 J3 feeds two separate branches. R14 links the XIAO battery pad and charger directly to the pack. R13 feeds the TPS259573 eFuse, followed by the TPS61023 and R15 to the matrix. The XIAO USB 5 V pin is isolated from V5. Remove links only with all power disconnected. Leave R14 installed for normal charging. The eFuse protects only the boost branch.

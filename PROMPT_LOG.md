@@ -89,3 +89,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Combined the full V4 daughterboard shopping list and illustrated power explanation in one PDF. Added an editable CSV with order codes, source links, quantities, minimum packs and estimates. Included the battery and cables for an existing matrix. Covered normal operation, plug-in, overload and low input voltage.
 
 **Checks.** Reconciled all 54 fitted parts with placements and all three tuning options with the design BOM. Reviewed all eight rendered pages and checked the 47 purchasing rows. Prices and availability are snapshots. R16 is a provisional cost only pending pulse qualification. Check battery termination, capacitor bias, actual freight and taxes before ordering.
+
+## 2026-12-18 · Review and publish the revised V4 routing
+
+**Request and work.** Reviewed the user's routing, via and legend edits. With approval, removed a redundant 0.05 mm SCL segment sitting on a longer track and matched the TP6 schematic value to the 3V3 legend. Kept the V3V3 net, six-pin U2 and revised artwork. Updated the layout notes, assembly map, both PDFs, renders, STEP exports and fabrication bundle. Added a rear probe page for the relocated TP1. Kept the separate local mechanical export and project export preference outside the commit.
+
+**Checks.** KiCad 9.0.4 ERC, DRC and schematic parity passed with zero unconnected pads. Checked track directions, moved via gaps, 73 drill positions, three moved via centres and TP1 in both models, 54 fitted placements and all 11 ZIP entries. Reviewed the rendered PDFs. The assembled J1 covers its pin legends. An extra 0.10 mm silk test found 0.0992 mm between 5V and GND there. Review the longer C16 path and narrower BAT_F, VIN and SW sections under load. Hardware transients, heating, R16 pulse capability and print quality remain unverified. Enclosure fit excluded as requested.
