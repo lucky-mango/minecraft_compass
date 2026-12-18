@@ -25,13 +25,13 @@ L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,Energy storage for U1. 1 uH shiel
 R1,1,Fit,732k,,R_0603_1608Metric,Upper feedback resistor for nominal 5 V. 1% unless specified
 R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,U5 upper overvoltage divider. 0.1%
 R11,1,Fit,10k 0.1%,,R_0402_1005Metric,U5 lower overvoltage divider. 0.1%
-R12,1,Fit,4.42k,,R_0603_1608Metric,"U5 current-limit setting. 1%, nominal boost input limit 0.49 A"
+R12,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,"U5 boost input current limit. 1%, 0.78 A nominal for full-brightness compass frames"
 "R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"R13 boost input, R14 XIAO battery and charger, R15 U2 and matrix supply. Isolation jumper, >=1 A"
 R16,1,Fit,0.22R pulse,,R_0805_2012Metric,Damps plug-in ringing with C17. HOLD for pulse qualification. Pulse rated 0805. Verify energy and peak current before fitting
 R17,1,Fit,100R,,R_0603_1608Metric,Matrix data series resistor on V4. 1% unless specified
 "R2, R6, R7, R18",4,Fit,100k,,R_0603_1608Metric,"R2 lower feedback, R6 and R7 battery divider, R18 data pull-down. 1% unless specified"
 R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified
-R21,1,Fit,2.7k,,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified
+R21,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified
 "R3, R19",2,Fit,4.7k,,R_0402_1005Metric,R3 sets MPU address and R19 limits D1 current. 1% unless specified
 "R4, R5",2,Fit,4.7k,,R_0603_1608Metric,R4 SDA and R5 SCL pull-ups to 3.3 V. 1% unless specified
 R8,0,DNP,10R,,R_0402_1005Metric_DNP,Optional switch-node snubber with C13. Tuning only

@@ -7,6 +7,25 @@ import csv
 import numpy as np
 
 
+R12_OHMS = 2700
+EFFICIENCY = 0.85
+AUX_MA = 5.0  # U2, U6, D1 and the feedback network. XIAO is on R14.
+J3_AMPS = 1.0  # JST SH with 28 AWG. Verify the actual pack and harness.
+
+
+def input_limits():
+    """TPS2595 equation 4. Estimated corners, not characterised 1S limits."""
+    def limit(tolerance):
+        return 2000 / (R12_OHMS * (1 + tolerance)) + 0.04
+
+    return limit(0.01) * 0.925, limit(0), limit(-0.01) * 1.075
+
+
+def matrix_budget_ma(vin, vout=5.0):
+    """VIN at TP2 under load, after battery, harness and eFuse drops."""
+    return 1000 * vin * input_limits()[0] * EFFICIENCY / vout - AUX_MA
+
+
 def check_bom():
     path = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports/v4-BOM.csv"
     with path.open(encoding="utf-8-sig") as f:
@@ -14,7 +33,7 @@ def check_bom():
                   if row["Assembly"] == "Fit" for ref in row["References"].split(",")}
     for ref, expected in {
         "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
-        "R12": "4.42k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
+        "R12": f"{R12_OHMS / 1000:g}k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
         "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
         "U2": "SN74AHCT1G125DBVR", "U6": "TCM809LENB713",
         "C2": "22uF", "C3": "22uF", "C18": "100nF", "C20": "100nF",
@@ -62,8 +81,11 @@ if __name__ == "__main__":
     ]:
         k = (1 + tol) / (1 - tol)
         print(f"{label} divider only {low*(1+ratio/k):.3f} to {high*(1+ratio*k):.3f} V")
+    low, nominal, high = input_limits()
+    print(f"U5 estimated min/typ/max {low:.4f}/{nominal:.4f}/{high:.4f} A")
+    print(f"At upper limit, J3 remaining for R14 and other loads: {1000*(J3_AMPS-high):.1f} mA")
     for vin in [3.1, 3.7, 4.2]:
-        print(f"{vin} V at converter, 85% efficiency, 0.46 A input: {1000*vin*0.85*0.46/5:.1f} mA at 5 V")
+        print(f"{vin} V at TP2: {matrix_budget_ma(vin):.1f} mA for matrix at 5 V")
     peak = hotplug(5)
     np.testing.assert_allclose(peak, hotplug(10), rtol=0.001)
     print(f"{peak.shape[1]} hypothetical steps. Peak BAT {peak[1].min():.3f} to {peak[1].max():.3f} V")

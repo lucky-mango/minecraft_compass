@@ -4,7 +4,9 @@
 
 constexpr int LED_PIN = 3;
 constexpr int LED_COUNT = 56;
-constexpr int BRIGHTNESS = 50;
+// V4 with 2.7 kOhm at R12. Budgeted for the compass frames below only.
+// Keep 50 on earlier boards with the 4.42 kOhm current-limit resistor.
+constexpr int BRIGHTNESS = 255;
 // Display orientation relative to the calibrated sensor axes.
 constexpr bool INVERT_ROTATION = true;
 constexpr float NORTH_OFFSET_DEG = 0.0f;

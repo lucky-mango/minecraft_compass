@@ -32,12 +32,12 @@ R4 R5,2,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · I²C pull-ups,0603 · 1% · 1
 R9,1,Suggested,Yageo,RC0402FR-0747KL,47 kΩ · enable pull-up,0402 · 1% · 62.5 mW,Evelta,Listed,,,,,https://evelta.com/47k-1-0402-0-063w-thick-film-chip-resistor-rc0402fr-0747kl/
 R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% · 62.5 mW,Evelta,Request quote,,,,,https://evelta.com/passive-components/resistors/chip-smd-resistors/
 R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,element14 IN,Listed,,,,,https://in.element14.com/yageo/rt0402brd0710kl/res-10k-0-1-1-16w-0402-thin-film/dp/3496450
-R12,1,Suggested,Panasonic,ERJ-3EKF4421V,4.42 kΩ · U5 current limit,0603 · 1% · 100 mW,Evelta,Request quote,,,,,https://evelta.com/passive-components/resistors/chip-smd-resistors/
+R12,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · U5 current limit,0603 · 1% · 100 mW,element14 IN,Recheck,10,10,1.34,13.40,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
 R13 R14 R15,3,Suggested,Yageo,RC0603JR-070RL,0 Ω · isolation links,0603 · jumper · require ≥1 A,element14 IN,Listed,,,,,https://in.element14.com/yageo/rc0603jr-070rl/res-0r0-5-0-1w-0603-thick-film/dp/9233130
 R16,1,Hold,Panasonic · candidate,ERJ6BQFR22V,0.22 Ω · damping,0805 · 1% · pulse check pending,element14 IN,Hold,10,10,14.27,142.7,https://in.element14.com/panasonic/erj6bqfr22v/current-sense-res-0r22-1-250-mw/dp/1717816
 R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · V4 data output,0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/100r-1-100mw-0603-chip-resistor/
 R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,Evelta,Listed,,,,,https://evelta.com/1k-1-100mw-0603-chip-resistor/
-R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Listed,,,,,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
+R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Use R12 pack,10,0,1.34,0.00,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
 C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · feedback tuning,0603 · 50 V C0G · 5%,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
 C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
 R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,Evelta,Request quote,,0,,0,https://evelta.com/passive-components/resistors/chip-smd-resistors/

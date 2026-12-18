@@ -151,3 +151,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** Matched all 54 reference designators to the BOM, including the three optional tuning parts. Checked both changed layouts visually. All 68 existing links retained their destinations and all five new navigation links target the intended pages. Render comparisons of the first 11 pages showed changes only in the cover index and page counts.
 
 **Scope.** Documentation only. Local board and project edits remain separate. No new hardware tests were performed.
+
+## 2026-12-19 · Full-brightness V4 compass needle
+
+**Request.** Increase the available current for the 25 existing needle frames, start at 255/255 brightness and include the checked local VIN and silkscreen edits. Defer a general high-current supply and full-matrix illumination.
+
+**Work.** Changed R12 from 4.42 kΩ to 2.7 kΩ, 0603 1%, giving an estimated 0.781 A U5 input limit. R12 and R21 share a Yageo RC0603FR-072K7L pack. Preserved the four VIN width edits, relocated ground via and silkscreen adjustments. Changed the firmware brightness default without changing frame definitions or sensor logic. Updated the budget calculations, guide, README, schematic, order and placement files, artwork, renders, STEP models and fabrication ZIP. Backed up the untracked local STEP model before refreshing it. Left local project preferences out of the commit.
+
+**Checks.** KiCad 9 ERC, DRC, schematic parity and 0.10 mm silk checks passed. Verified the 37.90 × 33.00 mm profile, all placements, 51 fitted parts, 364 trace directions, 72 drill locations in both models and all 11 ZIP entries. Inspected both PDFs and checked the guide links. The XIAO sketch compiled. Ran 36 passive plug-in cases, the ngspice input and DIN deck and 75 matrix cases. An independent PWM calculation confirmed the frame averages, peaks and charge deficits at 5 V and 5.165 V. The highest mean was 327.8 mA against a 372.0 mA matrix budget with 3.1 V at TP2 and 85% assumed efficiency. Frame 15 briefly reaches 391.2 mA with aligned PWM, requiring an estimated 4.51 µF effective for 0.20 V droop in the nominal charge model.
+
+**Open checks.** This is a prototype calculation. Measure J3 current including the XIAO, U5 trip behaviour, effective capacitance, droop, startup and temperature on hardware. About 153 mA remains against the 1 A AWG 28 connector rating at the estimated upper limit of U5. R16 pulse qualification and fabrication of the plated battery slot remain open. Keep brightness at 50 with the older 4.42 kΩ assembly.
