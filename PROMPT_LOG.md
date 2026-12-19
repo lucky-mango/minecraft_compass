@@ -179,3 +179,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** Ran the 36-case power check and 324-case sweep at 5 and 10 ns. All 324 equivalent pulses were below the supplied single-pulse power curve. The smallest curve-to-model ratio was 2.24. Checked the CSV against the chart vertices and voltage equation. All 15 original columns matched the previous export. Reviewed page 13 visually and verified the remaining 13 renders, bookmarks and 90 link destinations were unchanged.
 
 **Open checks.** Confirm with Vishay that RCWE0805R220FKEA permits the modelled 3.91 V pulse at an equivalent 13.92 µs. Verify contact bounce, temperature, resistance drift and solder joints on hardware. No hardware testing or supplier contact took place.
+
+## 2026-12-19 · Review V4 and check R16 drift sensitivity
+
+**Request.** Investigate remaining checks including resistance drift and review all V4 files before fabrication.
+
+**Work.** Added a 756-case resistance sensitivity model and a KiCad release check. Synced R12, R16 and R21 schematic order numbers, updated both PDFs, assembly map, BOM, purchasing data, ERC/DRC reports and README. Guide page 15 separates pulse, overload, solder and operating life criteria and explains four-wire measurement. Preserved matching artwork, drill, ZIP, placements, STEP, renders and firmware. No electrical or mechanical design changes.
+
+**Checks.** Passed KiCad 9.0.4 ERC, DRC, parity and 0.10 mm silk checks. Compared 61 footprints, 196 pads, 364 trace directions, 72 drill hits, all 11 fabrication files, 51 placements, 54 assembly references and fresh STEP geometry. Checked the TI page 18 layout, schematic netlist, both PDF renders, 97 guide link destinations, 46 order rows and local README links. The XIAO sketch compiled. Repeated the 36 input, 324 pulse, 756 resistance and 75 matrix cases and ngspice input and data checks. The minimum single-pulse curve-to-model ratio was 2.24. The highest modelled R16 voltage including drift was 3.9424 V for an equivalent 14.03 µs.
+
+**Open checks.** Verify permitted pulse voltage with Vishay. Actual drift, bounce, capacitance under bias, current, heat, startup, loaded rail voltage and compass accuracy require a prototype. Confirm the plated battery slot with the fabricator. Supplier prices and stock are prior snapshots. Enclosure checks excluded as requested. Local preferences, models and supplier PDFs left unstaged.
