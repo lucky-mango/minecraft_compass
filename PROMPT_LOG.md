@@ -161,3 +161,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** KiCad 9 ERC, DRC, schematic parity and 0.10 mm silk checks passed. Verified the 37.90 × 33.00 mm profile, all placements, 51 fitted parts, 364 trace directions, 72 drill locations in both models and all 11 ZIP entries. Inspected both PDFs and checked the guide links. The XIAO sketch compiled. Ran 36 passive plug-in cases, the ngspice input and DIN deck and 75 matrix cases. An independent PWM calculation confirmed the frame averages, peaks and charge deficits at 5 V and 5.165 V. The highest mean was 327.8 mA against a 372.0 mA matrix budget with 3.1 V at TP2 and 85% assumed efficiency. Frame 15 briefly reaches 391.2 mA with aligned PWM, requiring an estimated 4.51 µF effective for 0.20 V droop in the nominal charge model.
 
 **Open checks.** This is a prototype calculation. Measure J3 current including the XIAO, U5 trip behaviour, effective capacitance, droop, startup and temperature on hardware. About 153 mA remains against the 1 A AWG 28 connector rating at the estimated upper limit of U5. R16 pulse qualification and fabrication of the plated battery slot remain open. Keep brightness at 50 with the older 4.42 kΩ assembly.
+
+## 2026-12-19 · Evaluate a documented R16 alternative and explain V4 limits
+
+**Request.** Find a replacement for the hard-to-qualify Panasonic resistor and explain the board capabilities in the power guide.
+
+**Work.** Listed Vishay Dale RCWE0805R220FKEA as the prototype candidate for R16 in the purchasing list, BOM and guide. Linked element14 India 1838638, the manufacturer's single and repeated pulse graphs and the equal-energy pulse method. Page 13 compares R16 stress and page 14 explains the current available for the needle and the shared battery connection. Added a repeatable 324-case sensitivity analysis. Resistance, package, PCB, fabrication files and firmware are unchanged.
+
+**Checks.** The original 36 cases and expanded 324-case sweep agreed to within 0.1% at 5 and 10 ns steps. ngspice reproduced the example peak of 15.85 A and 0.723 mJ. All 324 cases were below the estimated single-pulse power curve. At a hypothetical 1% duty cycle only 135 met both pulse and continuous power screens. The 75 matrix cases were unchanged. Checked all guide page numbers, bookmarks, new layouts, vendor link, pulse data and purchase cost. The BOM still specifies 51 fitted parts.
+
+**Open checks.** Verify actual pulse voltage limits with Vishay, battery contact bounce, temperature and resistance drift before relying on repeated hot plugging. Check sample solder joints because the existing 0805 lands are longer than the recommended pattern. Recheck stock, shipping and price. No hardware measurements were made.

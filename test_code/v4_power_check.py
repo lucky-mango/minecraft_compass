@@ -43,31 +43,34 @@ def check_bom():
             raise ValueError(f"Recheck assumptions for {ref} before using this calculation")
 
 
-def hotplug(step_ns):
+def plug_cases():
+    return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [47, 100], [0.22]))
+
+
+def hotplug(step_ns, cases=None, duration_us=200):
     # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
     # shunts the series R16/C17 branch. R13 is fitted. Ignore XIAO, eFuse
     # turn-on, protection cutoff, contact bounce and capacitor parasitics.
     # Time in us, L in uH, C in uF, R in ohms and energy in uJ.
-    cases = list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [47, 100]))
-    r, inductance, c16, c17 = np.array(cases).T
+    r, inductance, c16, c17, r16 = np.array(plug_cases() if cases is None else cases).T
     dt = step_ns / 1000
 
     def derivative(state):
         current, bat, reservoir, _ = state
-        branch = (bat - reservoir) / 0.22
+        branch = (bat - reservoir) / r16
         return np.array([(4.2 - current * r - bat) / inductance,
-                         (current - branch) / c16, branch / c17, branch**2 * 0.22])
+                         (current - branch) / c16, branch / c17, branch**2 * r16])
 
-    state = np.zeros((4, len(cases)))
-    peak = np.zeros((5, len(cases)))
-    for _ in range(round(200 / dt)):
+    state = np.zeros((4, len(r)))
+    peak = np.zeros((5, len(r)))
+    for _ in range(round(duration_us / dt)):
         k1 = derivative(state)
         k2 = derivative(state + dt * k1 / 2)
         k3 = derivative(state + dt * k2 / 2)
         k4 = derivative(state + dt * k3)
         state += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
         np.maximum(peak[:4], state, out=peak[:4])
-        np.maximum(peak[4], (state[1] - state[2]) / 0.22, out=peak[4])
+        np.maximum(peak[4], np.abs(state[1] - state[2]) / r16, out=peak[4])
     return peak
 
 
