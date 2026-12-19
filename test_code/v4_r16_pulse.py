@@ -21,6 +21,11 @@ CURVES = {
     "1:1000": [336, 124, 80, 60, 49, 36, 25, 17],
     "1:10000": [720, 215, 128, 94, 74, 53, 36, 24],
 }
+# Supplier copy of Vishay 20019 (24 Oct 2023), p. 3, lower orange
+# RCWE0805 line. These are the first three vertices on log-log axes.
+# This revision has no repetitive-pulse plots.
+SUPPLIER_US = [1, 10, 100]
+SUPPLIER_W = [1440, 190.9, 43.82]
 
 
 def compare(cases, step_ns):
@@ -33,12 +38,22 @@ def compare(cases, step_ns):
         raise ValueError("Equivalent pulse outside digitised range")
     curves = [np.exp(np.interp(np.log(width), np.log(WIDTH_US), np.log(w)))
               for w in CURVES.values()]
-    return np.column_stack((cases, peak[4], peak[4] * resistance,
-                            watts, peak[3] / 1000, width, *curves))
+    supplier = np.exp(np.interp(np.log(width), np.log(SUPPLIER_US), np.log(SUPPLIER_W)))
+    voltage = peak[4] * resistance
+    # Invert the p. 3 pulse-voltage equation with duration in seconds.
+    # Required Umax is a question for Vishay, not an assigned part rating.
+    required_umax = voltage / (1 + 2.5 / (1 + 100 * width * 1e-6))
+    return np.column_stack((cases, peak[4], voltage, watts, peak[3] / 1000,
+                            width, *curves, supplier, required_umax))
 
 
 def main():
     check_bom()
+    exports = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports"
+    with (exports / "v4-BOM.csv").open(encoding="utf-8-sig") as f:
+        r16 = [r["Part number"] for r in csv.DictReader(f) if r["References"] == "R16"]
+    if r16 != ["RCWE0805R220FKEA"]:
+        raise ValueError("Recheck pulse curves for the fitted R16 part number")
     base = plug_cases()
     # Sensitivity only: 25 mOhm lead, larger C16/C17 and +/-1% R16.
     cases = list(product([0.025, 0.05, 0.15, 0.30], [0.1, 0.5, 1.0],
@@ -50,6 +65,12 @@ def main():
     print("Curve ratios do not verify voltage, temperature or contact bounce.")
     for label, rows in [("Original", data[baseline]), ("Extended", data)]:
         print(label, len(rows), "cases. Peak A, V, W and energy mJ", rows[:, 5:9].max(axis=0))
+        ratio = rows[:, -2] / rows[:, 7]
+        worst = rows[ratio.argmin()]
+        print(f"2023 single pulse: {sum(ratio > 1)}/{len(rows)} below curve. "
+              f"Lowest ratio {ratio.min():.2f} ({worst[-2]:.1f} W vs "
+              f"{worst[7]:.1f} W at {worst[9]:.2f} us)")
+        print(f"Required Umax across this set: {rows[:, -1].max():.4f} V")
         for i, name in enumerate(CURVES):
             ratios = rows[:, 10+i] / rows[:, 7]
             print(name, "minimum ratio", round(min(ratios), 2),
@@ -59,13 +80,13 @@ def main():
                 average = rows[:, 7] / period_ratio
                 print("  Also within 0.25 W at 70 C:",
                       sum((ratios > 1) & (average <= 0.25)), "of", len(rows))
-    path = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports/v4-r16-pulse.csv"
+    path = exports / "v4-r16-pulse.csv"
     with path.open("w", encoding="utf8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["baseline", "lead_ohm", "lead_uH", "C16_uF", "C17_uF", "R16_ohm",
                          "peak_A", "peak_V", "peak_W", "energy_mJ", "equiv_us",
                          "approx_single_W", "approx_1_in_100_W", "approx_1_in_1000_W",
-                         "approx_1_in_10000_W"])
+                         "approx_1_in_10000_W", "approx_2023_single_W", "required_Umax_V"])
         for original, row in zip(baseline, data):
             writer.writerow([int(original), *np.round(row, 6)])
 

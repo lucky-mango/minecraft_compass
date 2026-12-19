@@ -171,3 +171,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** The original 36 cases and expanded 324-case sweep agreed to within 0.1% at 5 and 10 ns steps. ngspice reproduced the example peak of 15.85 A and 0.723 mJ. All 324 cases were below the estimated single-pulse power curve. At a hypothetical 1% duty cycle only 135 met both pulse and continuous power screens. The 75 matrix cases were unchanged. Checked all guide page numbers, bookmarks, new layouts, vendor link, pulse data and purchase cost. The BOM still specifies 51 fitted parts.
 
 **Open checks.** Verify actual pulse voltage limits with Vishay, battery contact bounce, temperature and resistance drift before relying on repeated hot plugging. Check sample solder joints because the existing 0805 lands are longer than the recommended pattern. Recheck stock, shipping and price. No hardware measurements were made.
+
+## 2026-12-19 · Check R16 against the supplied Vishay sheet
+
+**Request and work.** Check the supplied R16 datasheet and finish the pending analysis. Added the 24 Oct 2023 RCWE0805 single-pulse curve and the required Umax calculation to the simulation and CSV. Updated guide page 13 and the README. The repeated-pulse comparisons use the 16 Dec 2026 edition of Vishay 20019. The PCB, BOM and fabrication files are unchanged.
+
+**Checks.** Ran the 36-case power check and 324-case sweep at 5 and 10 ns. All 324 equivalent pulses were below the supplied single-pulse power curve. The smallest curve-to-model ratio was 2.24. Checked the CSV against the chart vertices and voltage equation. All 15 original columns matched the previous export. Reviewed page 13 visually and verified the remaining 13 renders, bookmarks and 90 link destinations were unchanged.
+
+**Open checks.** Confirm with Vishay that RCWE0805R220FKEA permits the modelled 3.91 V pulse at an equivalent 13.92 µs. Verify contact bounce, temperature, resistance drift and solder joints on hardware. No hardware testing or supplier contact took place.
