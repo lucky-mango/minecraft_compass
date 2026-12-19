@@ -189,3 +189,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** Passed KiCad 9.0.4 ERC, DRC, parity and 0.10 mm silk checks. Compared 61 footprints, 196 pads, 364 trace directions, 72 drill hits, all 11 fabrication files, 51 placements, 54 assembly references and fresh STEP geometry. Checked the TI page 18 layout, schematic netlist, both PDF renders, 97 guide link destinations, 46 order rows and local README links. The XIAO sketch compiled. Repeated the 36 input, 324 pulse, 756 resistance and 75 matrix cases and ngspice input and data checks. The minimum single-pulse curve-to-model ratio was 2.24. The highest modelled R16 voltage including drift was 3.9424 V for an equivalent 14.03 µs.
 
 **Open checks.** Verify permitted pulse voltage with Vishay. Actual drift, bounce, capacitance under bias, current, heat, startup, loaded rail voltage and compass accuracy require a prototype. Confirm the plated battery slot with the fabricator. Supplier prices and stock are prior snapshots. Enclosure checks excluded as requested. Local preferences, models and supplier PDFs left unstaged.
+
+## 2026-12-20 · V4 Excel purchasing checklist
+
+**Request and work.** Create an Excel workbook for the V4 BOM with Found and Purchased tick boxes and a Comment field for each item. Added a single-sheet tracker from the 46 purchasing entries, including optional parts and accessories. It includes supplier links, quantity and price estimates, filters and frozen headers.
+
+**Checks.** Verified the saved workbook contains all source references and part codes, 92 unchecked Excel checkbox controls, 46 supplier links and a blank comment field on every row. Reviewed the rendered worksheet. Native checkbox metadata was verified in the file. Excel click interaction was not tested.
