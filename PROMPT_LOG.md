@@ -195,3 +195,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** Create an Excel workbook for the V4 BOM with Found and Purchased tick boxes and a Comment field for each item. Added a single-sheet tracker from the 46 purchasing entries, including optional parts and accessories. It includes supplier links, quantity and price estimates, filters and frozen headers.
 
 **Checks.** Verified the saved workbook contains all source references and part codes, 92 unchecked Excel checkbox controls, 46 supplier links and a blank comment field on every row. Reviewed the rendered worksheet. Native checkbox metadata was verified in the file. Excel click interaction was not tested.
+
+## 2026-12-20 · Replace BOM TRUE/FALSE cells with Excel checkboxes
+
+**Request and work.** The Found and Purchased cells displayed TRUE/FALSE in the user's viewer. Replaced them with 92 Excel Form Control checkboxes, initially unchecked. Preserved the BOM, vendor links, filter, frozen rows and blank Comment cells.
+
+**Checks.** Reopened the saved file in Excel, verified every checkbox location and initial state, and toggled one control in each column. Compared all remaining cell values and hyperlinks to the previous workbook.
