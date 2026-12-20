@@ -201,3 +201,9 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Request and work.** The Found and Purchased cells displayed TRUE/FALSE in the user's viewer. Replaced them with 92 Excel Form Control checkboxes, initially unchecked. Preserved the BOM, vendor links, filter, frozen rows and blank Comment cells.
 
 **Checks.** Reopened the saved file in Excel, verified every checkbox location and initial state, and toggled one control in each column. Compared all remaining cell values and hyperlinks to the previous workbook.
+
+## 2026-12-20 · Organize V4 purchasing notes and substitutes
+
+**Request and work.** Review the user-edited Excel checklist row by row and clean up headings and formatting. Split sourcing entries into supplier, part number, listing details, recorded value and comment fields. Standardized vendor spellings. Extended filters to the full rows and froze the reference column. Retained the C9 entry and noted its value mismatch, and identified listings with matching BOM codes.
+
+**Checks.** Reviewed all 46 entries and rendered the revised headings and listings. Reopened in desktop Excel. All 92 controls retained their states including 49 ticks. The 47 links, original BOM fields and six numeric entries match the source. The unlabeled numbers retain their original values without assumed units. Substitute qualification was outside this formatting pass.
