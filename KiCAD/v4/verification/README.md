@@ -1,0 +1,117 @@
+# Compact V4 verification · 20 December 2026
+
+**Board tested · 938a0d1 · 37.85 × 33 mm.** The release checks passed. Hold production sign-off. C17 misses the design target on its published typical curve. The switching model flags possible high voltage at light load. The MPU6050 ground return deserves a layout revision. The fabrication files, PCB, firmware and BOM are unchanged.
+
+| Priority | Evidence | Next action |
+|---|---|---|
+| Battery input | C17 is about 30 µF at 4.2 V against a 47 µF target. The revised plug-in model reaches 4.80 V on the typical curve. | Requalify the damping network or select a capacitor with verified bias margin. Repeat R16 checks after any change. |
+| 5 V output | The 220 pF C12 model reached 5.41 V at TP4 with only local capacitance. A wired matrix case reached 5.306 V at the load. | Start with R14 and R15 isolated, use a dummy load and compare C12 fitted and open. Keep the actual matrix disconnected until the rail is verified. |
+| Sensor noise | C6 to VDD is about 1.6 mm. The estimated ground route to MPU pin 18 is about 18.2 mm. | Prioritize a continuous ground return near U4. Check heading and sensor noise with changing LED loads. |
+
+## TPS61023 placement and bypass paths
+
+The [TI example on page 18](../../../Datasheets/tps61023.pdf#page=18) gives layout priorities without a maximum length in mm. V4 follows the orientation of Figure 10-1 rotated 90° counterclockwise. L1 is on the front to the right, feedback is on the left away from SW, C1/C11 sit below VIN and C2/C3 bridge VOUT and ground above U1.
+
+- **Critical output loop looks good.** C2 reaches both pins directly on the front. C3 is beside it. The back layer directly under the regulator is ground. The V5 and VIN pours provide local copper. Via density, SW geometry and thermal performance differ from TI's example.
+- **Input return could improve.** C11 is very close to VIN. Both input capacitors use two ground transitions to get around the SW copper. Preserve the output loop and look for a shorter ground connection at the input. The SW path to L1 is about 4.4 mm including part of the large inductor pad. The R8 pad adds switch-node copper even with the snubber unpopulated. Minimize that area and check ringing on the prototype.
+- **Supply-side proximity alone misses return detours.** Most local bypass pins are within 2.3 mm along copper. The long U4 and U6 returns below are the exceptions to a generally compact layout. None is a connectivity error.
+
+![Actual V4 pours, traces and vias, with selected ground paths drawn in navy](copper.png)
+
+The navy lines trace C2 and C11 to U1.4, C6 to U4.18 and C8 to IC1.9. Back views use the same coordinates as the front. Lengths below are approximate pad-centre paths in mm. A return marked with two vias includes 3.2 mm of vertical travel. For two-terminal signal capacitors the second column of lengths goes to the indicated second pin.
+
+| Part | First pin | mm | Second pin | mm | Vias first / second |
+|---|---|---:|---|---:|---|
+| C11 | U1.3 VIN | 0.65 | U1.4 GND | 7.49 | 0 / 2 |
+| C1 | U1.3 VIN | 1.77 | U1.4 GND | 8.49 | 0 / 2 |
+| C2 | U1.6 VOUT | 1.44 | U1.4 GND | 1.21 | 0 / 0 |
+| C3 | U1.6 VOUT | 2.99 | U1.4 GND | 2.76 | 0 / 0 |
+| C12 | U1.6 VOUT | 3.73 | U1.1 FB | 3.71 | 0 / 0 |
+| C15 | U5.1 dV/dt | 1.55 | U5.9 ground pad | 2.54 | 0 / 0 |
+| C16 | U5.4 BAT_F | 1.63 | U5.9 ground pad | 2.36 | 0 / 0 |
+| C5 | U4.10 REGOUT | 1.59 | U4.18 GND | 14.74 | 0 / 2 |
+| C6 | U4.13 VDD | 1.55 | U4.18 GND | 18.20 | 0 / 2 |
+| C7 | U4.20 CPOUT | 1.61 | U4.18 GND | 2.43 | 0 / 0 |
+| C22 | U4.8 VLOGIC | 2.00 | U4.18 GND | 15.53 | 0 / 2 |
+| C4 | U4.13 VDD, bulk | 12.22 | U4.18 GND | 18.87 | 2 / 2 |
+| C8 | IC1.2 VDD | 2.06 | IC1.9 GND | 8.91 | 0 / 0 |
+| C21 | IC1.13 VDDIO | 2.23 | IC1.11 GND | 4.26 | 0 / 0 |
+| C9 | IC1.8 SETP | 2.02 | IC1.12 SETC | 8.57 | 0 / 2 |
+| C10 | IC1.10 | 2.29 | IC1.11 GND | 2.29 | 0 / 0 |
+| C18 | U6.3 V5 | 1.95 | U6.1 GND | 15.63 | 0 / 0 |
+| C20 | U2.5 LED5 | 2.07 | U2.3 GND | 4.52 | 0 / 0 |
+
+**MPU6050.** C5/C6 at 100 nF, C22 at 10 nF and C7 at 2.2 nF match the [MPU circuit on page 22](../../../Datasheets/MPU-6050-QFN-24-3-Axis-GyroAccelerometer-IC-1.pdf#page=22). C4 provides bulk storage. The grounded AD0 and FSYNC pins cannot count as the package's ground pin. Rear routing cuts across the direct return between the C6 via and pin 18. The sampled path goes through vias near (109.20, 67.45) and (103.20, 64.43). A nearby via by itself cannot bridge that cut. Reroute the obstructing tracks to leave a continuous ground corridor before moving C6.
+
+**QMC5883L.** The return around C9 makes C8 less local than its supply distance suggests. C9 is the 220 nF set/reset capacitor, with the longer SETC leg on two layers. Both ground pins were checked for C8, C21 and C10. The central 1.7 × 1.7 mm under IC1 is ground on both layers. Nearby signal and supply escapes still warrant care under [QST section 4.4](../../../Datasheets/C976032_5B9A2F3901E175046CBA037B1F18A1F2.pdf#page=7). Avoid running load current near the sensor and check magnetic error with the boost and matrix operating.
+
+**Method.** KiCad 9 exported filled polygons, tracks, pads and vias from the saved board. An eight-direction shortest-path search used a 25 µm grid and an 8 mm margin around each pair, clipped to the board area. A 12.5 µm spot check on eight returns including C6 agreed within 0.02 mm. The grid approximates curves, pads, via centres and diagonal distances. Real current spreads across copper and takes frequency-dependent paths. These lengths cannot determine impedance, loop inductance, EMI or sensor noise.
+
+## 5 V switching model
+
+[Samsung's CL10A226MO7JZN curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do) gives about −68.9% at 5 V under its 120 Hz, 0.5 V test. Two 22 µF capacitors then give **13.68 µF typical**. A further 20% reduction gives 10.95 µF as a sensitivity. The two values exceed [TI's 4 µF effective minimum](../../../Datasheets/tps61023.pdf#page=14), without a guaranteed margin across temperature, tolerance, frequency and age. Even treating all 56 remote 100 nF capacitors as local gives only about 19.28 µF. The 49.6 µF nameplate total is a poor basis for choosing C12.
+
+[TI section 8.2.2.4](../../../Datasheets/tps61023.pdf#page=15) recommends a 1 kHz zero above 40 µF. R1 and C12 give 988 Hz nominal. TI's large-capacitance recommendation does not settle the choice here. The current BOM fits C12 for prototyping. Check both configurations with the actual load before freezing the build.
+
+![3.7 V startup and switched load, with enlarged regulation-band view](rail.png)
+
+[All 30 cases](transients.csv) include **20 completed and 10 stopped**. Complete means the solver reached 3.45 ms. The table gives the highest output across startup, load and release. A source voltage in this table is upstream of U5. The earlier frame budget instead fixes TP2.
+
+| Output model | C12 | Peak at 3.1 V | Peak at 3.7 V | Peak at 4.2 V |
+|---|---|---:|---:|---:|
+| Local 13.68 µF, TP4 | 220 pF | 5.379 | 5.413 | 5.331 |
+| Local 13.68 µF, TP4 | open | 5.157 | 5.154 | 5.140 |
+| Lumped 19.28 µF, TP4 | 220 pF | 5.279 | 5.289 | 5.260 |
+| Local 13.68 µF plus wired 5.6 µF, remote end | 220 pF | 5.292 | 5.306 | 5.270 |
+| Lumped 25 µF, TP4 | 220 pF | 5.226 | 5.229 | 5.217 |
+
+The [WS2812B-MINI sheet, page 2](../../../Datasheets/WS2812B-MINI.pdf#page=2) gives 5.3 V as the upper supply limit, despite a 5.5 V test condition elsewhere. Use the lower figure for screening. The modeled 6 mV excess at the remote end is within numerical and model uncertainty. The local-only cases have no LED matrix attached. Their peaks flag a regulation concern when effective capacitance is low. The lowest loaded TP4 in the completed cases was 4.950 V. Static component corners still allow about 4.742 V.
+
+- A 10 µF output sensitivity at 3.1 V peaked at 5.511 V and 5.503 V with 40 and 25 ns maximum steps. With input capacitance reduced from 10.1 to 5.1 µF, TP2 dipped to 2.63 V after the step in one case. Verify C1 under bias. The model assumes fixed capacitances for each run.
+- The 49.6 µF cases, the 19.28 µF and wired cases with C12 open, and one reduced-input case stopped during startup. These are unresolved numerical failures. Alternate solver settings did not reliably resolve them. An independent rerun of the 3.7 V local fitted case reproduced 5.4129 V. A repeatable model result cannot establish hardware behavior or phase margin.
+- The transient uses the [TPS61023](https://www.ti.com/lit/zip/slvmd68a) and [TPS259573](https://www.ti.com/lit/zip/slvmcb2a) TI PSpice models in KiCad 9 ngspice. Compatibility edits rename duplicate blocks, disambiguate the 10 A source suffix, specify zero diode series resistance and insert 50 ps in an algebraic one-shot loop. No native PSpice correlation was available. Gear integration at 1% relative tolerance is a screening setup.
+- The source ramps in 100 µs. U5 uses 2.7 kΩ and 3.3 nF. L1 is 1 µH with 15 mΩ assumed total series resistance. Output ESR is 5 mΩ. A 113 Ω load draws about 44 mA at 5 V. A 289 mA step from 2.0 to 2.8 ms has 1 µs edges. The wired case puts the load and 5.6 µF behind an assumed 100 mΩ and 200 nH. Wiring, inductor resistance and ESR are estimates. This tests a load comparable to the highest mean frame. Individual pixel PWM, XIAO current, hot-plug damping, PCB parasitics, temperature and cell impedance are outside this transient.
+
+## Battery input and R16
+
+[C17, Murata GRM31CR61A107ME05L, chart page 2](https://datasheet.octopart.com/GRM31CR61A107ME05L-Murata-datasheet-138746337.pdf#page=2) shows about **30 µF at 4.2 V**, 25 °C and 0.5 Vrms. This falls below the project's 47 µF target. The new simulation approximates differential capacitance from this typical curve throughout charging. Multipliers are sensitivity cases only.
+
+| Curve scale | C at 4.2 V | Peak BAT | Cases exceeding 4.694 V |
+|---|---:|---:|---:|
+| 80% | 24 µF | 5.007 V | 16 / 108 |
+| 100% | 30 µF | 4.800 V | 9 / 108 |
+| 120% | 36 µF | 4.658 V | 0 / 108 |
+
+The highest peaks use 25 mΩ, 1 µH leads, 1.1 µF C16 and 217.8 mΩ R16. A 4.2 V ideal step drives the passive network for 400 µs. Repeating at 5 and 10 ns agreed within 0.1%. The equivalent older 324 fixed-capacitance cases peaked at 4.761 V. The original narrower 36 cases still give 4.148–4.494 V. In the new sweep R16 peaked at 17.79 A, 68.94 W and 0.684 mJ across cases. These are short branch pulses. U5 is downstream. Crossing the estimated low overvoltage threshold does not predict whether U5 trips. The model omits its response, battery protection, contact bounce, capacitor ESR/ESL, residual charge and XIAO load.
+
+The [original R16 pulse screen](../exports/v4-r16-pulse.csv) still clears the single-pulse power curve in 324/324 cases. Including the average-power check, 135/324 cleared 1:100 repetition, 315/324 cleared 1:1000 and 324/324 cleared 1:10000. The [756 resistance sensitivities](../exports/v4-r16-drift.csv) require up to 1.128 V for the Umax parameter in the [Vishay curve check](https://www.vishay.com/docs/20019/rcwe.pdf). Verify the applicable pulse voltage, repetition and temperature limits. Real resistance drift needs four-wire measurements before and after representative pulses at a common temperature.
+
+## Regression record
+
+| Check | Result |
+|---|---|
+| KiCad 9.0.4 | ERC, DRC and schematic parity clean. Zero unconnected pads. Extra 0.10 mm silk-clearance run and main matrix DRC clean. |
+| Release contents | 51 fitted placements, C12 paste present, R8/C13 paste omitted, 73 drill hits. All 11 ZIP members matched fresh exports after metadata normalization. |
+| Geometry | 60 footprints, 194 pads, 71 vias. Relative to the previous revision only C5/C9/C12/C15/C22/R19 changed pose or footprint and R3 was removed. Anchors, slot, rear probes and artwork retained. 128 segments across BAT, BAT_F, CELL, VIN, EN, FB, SW, V5 and LED5 unchanged. All 360 segments are axial or diagonal within 1 nm. Two perpendicular joins are inside U5.3 and C4.1. |
+| Export integrity | FreeCAD read 336 valid solids and a 37.85 × 33 mm board body. Prior U2/U6 STEP source warnings remain documented. Rendered 15 guide pages and the schematic. Three workbook sheets, 92 checkbox controls and 49 ticks. Supplier stock and enclosure fit excluded. |
+| Firmware | XIAO ESP32C3 build passed. Host tests passed for 50 ms activity pulses, independent data readiness, overflow, short transfers, timeout, recovery, heading wrap and all 25 frames at brightness 255. At most 10 pixels and 22 active channels. |
+| Matrix | All 75 mean-load cases passed the assumed budget. Independent 255-phase replay agreed. Worst mean 327.827 mA, aligned peak 391.2 mA. At TP2 = 3.1 V the charge-only estimate needs 4.51 µF at 5 V or 7.35 µF at 5.165 V for 200 mV droop. The LED-only budget excludes the XIAO. |
+| Input and data | Legacy ngspice R16 test repeated at 15.85 A and 0.723 mJ. With R17 and the measured 470 Ω matrix resistor, the modeled DIN pulses reached 5 V with about 10.3 ns threshold delay. |
+| U5 | C15 initial tolerance gives 12.12–13.40 V/ms by calculation. The estimated U5 limit is 0.715–0.847 A. Only about 153 mA remains at the upper limit for other loads on a 1 A J3. Measure total current including XIAO and radio peaks. |
+
+## Reproduction and remaining checks
+
+Use the [existing release and regression commands](../README.md#verification-record) from the repository root. Additional commands below use KiCad 9 Python for geometry export, standard Python with NumPy 2, SciPy and OpenCV for analysis, and a C++17 compiler. For transient replay on Windows place the two original TI ZIP downloads in tmp under the names shown. The script checks the archive hashes and uses a temporary working directory. Do not redistribute the model libraries.
+
+~~~powershell
+& 'C:\Program Files\KiCad\9.0\bin\python.exe' test_code/v4_extract_copper.py
+python -B test_code/v4_copper_paths.py
+python -B test_code/v4_bias.py
+g++ -std=c++17 -I firmware_v4 -I test_code/v4_host test_code/v4_host/main.cpp -o tmp/host.exe
+.\tmp\host.exe
+python test_code/v4_transient.py tmp/slvmd68a.zip tmp/slvmcb2a.zip --case 3.7 13.682 220
+~~~
+
+The case arguments are source volts, local µF and C12 pF (0 or 220). Use --wire for the remote branch, --cin for input µF and --step for the maximum step in ns. Use the CSV to reproduce other rows. Failed cases return an error.
+
+Before production, confirm the plated slot with the fabricator. Scope BAT, TP2, TP4 and TP7 through startup and load changes with short ground connections. Establish safe voltage on a dummy load first. Check SW ringing, stability, connector current, temperature, sensor noise and heading with the final harness. Validate the C17 replacement or damping change and recheck R16 before qualifying battery hot-plug operation.

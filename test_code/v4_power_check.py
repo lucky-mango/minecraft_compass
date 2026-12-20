@@ -49,7 +49,7 @@ def plug_cases():
     return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [47, 100], [0.22]))
 
 
-def hotplug(step_ns, cases=None, duration_us=200):
+def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None):
     # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
     # shunts the series R16/C17 branch. R13 is fitted. Ignore XIAO, eFuse
     # turn-on, protection cutoff, contact bounce and capacitor parasitics.
@@ -60,8 +60,9 @@ def hotplug(step_ns, cases=None, duration_us=200):
     def derivative(state):
         current, bat, reservoir, _ = state
         branch = (bat - reservoir) / r16
+        capacitance = c17 if c17_curve is None else c17_curve(reservoir, c17)
         return np.array([(4.2 - current * r - bat) / inductance,
-                         (current - branch) / c16, branch / c17, branch**2 * r16])
+                         (current - branch) / c16, branch / capacitance, branch**2 * r16])
 
     state = np.zeros((4, len(r)))
     peak = np.zeros((5, len(r)))
@@ -81,7 +82,8 @@ def compensation_and_ramp():
     zero = 1 / (2 * np.pi * 732e3 * 220e-12)
     print(f"C12 nominal zero {zero:.1f} Hz, tolerance-only range "
           f"{zero/(1.01*1.05):.1f} to {zero/(0.99*0.95):.1f} Hz")
-    print("C2 + C3 + 56 x 100 nF matrix: 49.6 uF nominal. Check effective C at 5 V.")
+    print("C2 + C3 at 5 V: ~13.68 uF typical from Samsung's bias curve. "
+          "49.6 uF including the matrix is the nameplate total only.")
     # TPS2595 eq. 3. Isolate the passive C1 + C11 charging component.
     # Table 7.6 gives 10 V/ms typical at 3.3 V with 3300 pF and a 1 uF load.
     # No converter, matrix startup, temperature or DC bias model.
