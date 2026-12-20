@@ -227,3 +227,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Verification.** On 938a0d1 the KiCad release comparison, 0.10 mm silk check, matrix DRC, geometry, STEP and document checks, XIAO build, host tests, 36 input steps, 324 R16 pulses, 756 drift sensitivities, 75 frame budgets and input/DIN transient ran again. The 255-phase replay matched. The critical boost output loop is short. C6 reaches MPU VDD in 1.55 mm but the sampled return to pin 18 takes 18.2 mm. A second grid confirmed the detour.
 
 **Open findings.** C17 is about 30 µF typical at 4.2 V against the 47 µF target. Another 324 bias-dependent cases peaked at 5.007 V on BAT. C2/C3 are about 13.68 µF typical at 5 V. Of 30 ngspice switching cases, 20 completed and 10 stopped during startup. The local 3.7 V case with C12 fitted reproduced a 5.413 V peak. A wired case reached 5.306 V remotely. Hold production sign-off pending input damping, C12/load checks, sensor returns, thermal, current, magnetic, R16 and fabricator checks. Model results remain uncorrelated with hardware.
+
+## 2026-12-21 · Investigate the ten stopped V4 switching simulations
+
+**Request.** Clarify the 20 completed and 10 stopped switching cases from the previous report.
+
+**Work and checks.** Reproduced a precharge time-step collapse. Added opt-in ngspice settings, stricter trace validation and a TP2 startup metric. Preserved the baseline and recorded [25 replay attempts](KiCAD/v4/verification/startup-replay.csv) covering the ten interrupted cases and three controls. Verified the generated decks, rejected incomplete traces and checked case coverage. Nine cases completed under both settings. The 3.1 V, 49.6 µF stress case completed only with 0.1 fF shunts and a 10 ns step limit. All 30 scenarios now have a complete trace under at least one setting.
+
+**Open findings.** The sensitive run shows a 0.454 V TP2 dip. For the 3.7 V wired case the modeled remote peak was 5.305 V with C12 fitted and 5.123 V open. Verify on hardware before choosing C12. The previous C17, R16 and sensor-return concerns remain. PCB and fabrication data unchanged.

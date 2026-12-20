@@ -24,7 +24,11 @@ BOOST = "82d3996e813e134d703f32908b63f260def2064837810ac84c2c353883ec9363"
 FUSE = "917d3677b84a1ca07c50dc30979c94d2dc56b6fb7d6219c9696df31cdb7f9bd4"
 FIELDS = ["source_V", "local_uF", "C12_pF", "wire", "Cin_uF", "step_ns", "status",
           "TP4_peak_before_step_V", "TP4_min_loaded_V", "TP4_peak_release_V",
-          "TP2_min_after_2ms_V", "mean_input_A_2p6_to_2p8ms", "remote_peak_V"]
+          "TP2_min_after_2ms_V", "mean_input_A_2p6_to_2p8ms", "remote_peak_V",
+          "TP2_min_after_90pct_before_2ms_V"]
+# These settings perturb the numerical model. Keep the original deck as the default
+# and report the setting explicitly. Never retry a failed case silently.
+SOLVERS = {"default": "", "cshunt": " cshunt=1e-16", "gmin": " gmin=1e-9"}
 
 
 def library(path, expected):
@@ -49,7 +53,7 @@ def adapt(a, b):
     return a, b
 
 
-def deck(v, cap, ff, wire, cin, dt):
+def deck(v, cap, ff, wire, cin, dt, solver="default"):
     line = "Rwire out link 100m\nLwire link matrix 200n\nCmatrix matrix 0 5.6u\n" if wire else ""
     load = "matrix" if wire else "out"
     return f"""V4 simulation
@@ -77,7 +81,7 @@ Resr out bulk 5m
 Cout bulk 0 {cap}u
 {line}Ridle {load} 0 113
 Istep {load} 0 PWL(0 0 2m 0 2.001m 289m 2.8m 289m 2.801m 0)
-.options method=gear reltol=.01 abstol=100n vntol=10u itl4=300
+.options method=gear reltol=.01 abstol=100n vntol=10u itl4=300{SOLVERS[solver]}
 .save {"v(matrix) " if wire else ""}v(en) v(xu1.sdwn) v(xu1.precharge_on) v(xu1.n04226) v(xu1.n03994) v(xu1.vout_int) v(xu1.vref) v(bat) v(vin) v(out) v(fb) i(vsense) i(l1)
 .tran 50n 3.45m 0 {dt}n
 .end
@@ -117,8 +121,11 @@ def simulate(ki, wire):
 
 
 def metrics(path, wire):
-    t, _, vin, out, current, _, remote = np.loadtxt(path).T
-    if not np.isfinite([t, vin, out, current, remote]).all() or t[-1] < 0.00345:
+    data = np.loadtxt(path, ndmin=2)
+    if data.shape[1] != 7 or not np.isfinite(data).all():
+        raise ValueError("Invalid transient data")
+    t, source, vin, out, current, _, remote = data.T
+    if t[0] != 0 or t[-1] < 0.00345 or np.any(np.diff(t) < 0):
         raise ValueError("Incomplete transient")
     before = t < 0.002
     loaded = (t >= 0.002) & (t < 0.0028)
@@ -126,7 +133,12 @@ def metrics(path, wire):
     mean = np.trapezoid(current[steady], t[steady]) / np.ptp(t[steady])
     values = [out[before].max(), out[loaded].min(), out[t >= 0.0028].max(),
               vin[~before].min(), mean]
-    return ["complete", *(f"{v:.4f}" for v in values), f"{remote.max():.4f}" if wire else ""]
+    # Exclude the initial ramp but keep any subsequent dip during precharge.
+    startup = vin[before]
+    reached = np.flatnonzero(startup >= 0.9 * source.max())
+    startup_min = f"{startup[reached[0]:].min():.4f}" if reached.size else "never reached"
+    return ["complete", *(f"{v:.4f}" for v in values),
+            f"{remote.max():.4f}" if wire else "", startup_min]
 
 
 def main():
@@ -137,6 +149,8 @@ def main():
     parser.add_argument("--cin", type=float, default=10.1)
     parser.add_argument("--wire", action="store_true")
     parser.add_argument("--step", type=int, default=40)
+    parser.add_argument("--solver", choices=SOLVERS, default="default",
+                        help="Numerical sensitivity only. See the verification report.")
     args = parser.parse_args()
     v, cap, ff = args.case
     if not (0 < v <= 4.2 and cap > 0 and ff in (0, 220) and args.cin > 0 and args.step > 0):
@@ -152,7 +166,7 @@ def main():
                 shutil.copyfile(mod, Path("tmp") / mod.name)
             Path("tmp/b3.lib").write_text(boost)
             Path("tmp/ef.lib").write_text(fuse)
-            Path("tmp/test.cir").write_text(deck(*case))
+            Path("tmp/test.cir").write_text(deck(*case, solver=args.solver))
             # End the process holding the .cm DLLs before Windows removes the workdir.
             worker = Process(target=simulate, args=(KI, args.wire))
             worker.start()
@@ -161,8 +175,8 @@ def main():
                 raise RuntimeError("ngspice worker failed. Discard this case.")
             row = metrics("tmp/run.dat", args.wire)
             writer = csv.writer(sys.stdout, lineterminator="\n")
-            writer.writerow(FIELDS)
-            writer.writerow([*case, *row])
+            writer.writerow([*FIELDS, "solver"])
+            writer.writerow([*case, *row, args.solver])
         finally:
             os.chdir(cwd)
 

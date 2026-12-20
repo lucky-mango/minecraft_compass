@@ -49,13 +49,15 @@ The navy lines trace C2 and C11 to U1.4, C6 to U4.18 and C8 to IC1.9. Back views
 
 ## 5 V switching model
 
+**Replay update, 21 December.** All 30 operating cases now have at least one full trace. Nine of the ten original stops completed with both alternative settings. The remaining case is sensitive to solver settings. See the [startup replay](#startup-replay) below.
+
 [Samsung's CL10A226MO7JZN curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do) gives about −68.9% at 5 V under its 120 Hz, 0.5 V test. Two 22 µF capacitors then give **13.68 µF typical**. A further 20% reduction gives 10.95 µF as a sensitivity. The two values exceed [TI's 4 µF effective minimum](../../../Datasheets/tps61023.pdf#page=14), without a guaranteed margin across temperature, tolerance, frequency and age. Even treating all 56 remote 100 nF capacitors as local gives only about 19.28 µF. The 49.6 µF nameplate total is a poor basis for choosing C12.
 
 [TI section 8.2.2.4](../../../Datasheets/tps61023.pdf#page=15) recommends a 1 kHz zero above 40 µF. R1 and C12 give 988 Hz nominal. TI's large-capacitance recommendation does not settle the choice here. The current BOM fits C12 for prototyping. Check both configurations with the actual load before freezing the build.
 
 ![3.7 V startup and switched load, with enlarged regulation-band view](rail.png)
 
-[All 30 cases](transients.csv) include **20 completed and 10 stopped**. Complete means the solver reached 3.45 ms. The table gives the highest output across startup, load and release. A source voltage in this table is upstream of U5. The earlier frame budget instead fixes TP2.
+The [original simulation](transients.csv) recorded **20 completed and 10 stopped**. Complete means the solver reached 3.45 ms. The table gives the highest output across startup, load and release. A source voltage in this table is upstream of U5. The earlier frame budget instead fixes TP2.
 
 | Output model | C12 | Peak at 3.1 V | Peak at 3.7 V | Peak at 4.2 V |
 |---|---|---:|---:|---:|
@@ -68,9 +70,39 @@ The navy lines trace C2 and C11 to U1.4, C6 to U4.18 and C8 to IC1.9. Back views
 The [WS2812B-MINI sheet, page 2](../../../Datasheets/WS2812B-MINI.pdf#page=2) gives 5.3 V as the upper supply limit, despite a 5.5 V test condition elsewhere. Use the lower figure for screening. The modeled 6 mV excess at the remote end is within numerical and model uncertainty. The local-only cases have no LED matrix attached. Their peaks flag a regulation concern when effective capacitance is low. The lowest loaded TP4 in the completed cases was 4.950 V. Static component corners still allow about 4.742 V.
 
 - A 10 µF output sensitivity at 3.1 V peaked at 5.511 V and 5.503 V with 40 and 25 ns maximum steps. With input capacitance reduced from 10.1 to 5.1 µF, TP2 dipped to 2.63 V after the step in one case. Verify C1 under bias. The model assumes fixed capacitances for each run.
-- The 49.6 µF cases, the 19.28 µF and wired cases with C12 open, and one reduced-input case stopped during startup. These are unresolved numerical failures. Alternate solver settings did not reliably resolve them. An independent rerun of the 3.7 V local fitted case reproduced 5.4129 V. A repeatable model result cannot establish hardware behavior or phase margin.
+- The 49.6 µF cases, the 19.28 µF and wired cases with C12 open, and one reduced-input case stopped during startup. Those original runs remain incomplete and are preserved for comparison. The replay below records the additional evidence. An independent rerun of the 3.7 V local fitted case reproduced 5.4129 V. A repeatable model result cannot establish hardware behavior or phase margin.
 - The transient uses the [TPS61023](https://www.ti.com/lit/zip/slvmd68a) and [TPS259573](https://www.ti.com/lit/zip/slvmcb2a) TI PSpice models in KiCad 9 ngspice. Compatibility edits rename duplicate blocks, disambiguate the 10 A source suffix, specify zero diode series resistance and insert 50 ps in an algebraic one-shot loop. No native PSpice correlation was available. Gear integration at 1% relative tolerance is a screening setup.
 - The source ramps in 100 µs. U5 uses 2.7 kΩ and 3.3 nF. L1 is 1 µH with 15 mΩ assumed total series resistance. Output ESR is 5 mΩ. A 113 Ω load draws about 44 mA at 5 V. A 289 mA step from 2.0 to 2.8 ms has 1 µs edges. The wired case puts the load and 5.6 µF behind an assumed 100 mΩ and 200 nH. Wiring, inductor resistance and ESR are estimates. This tests a load comparable to the highest mean frame. Individual pixel PWM, XIAO current, hot-plug damping, PCB parasitics, temperature and cell impedance are outside this transient.
+
+### Startup replay
+
+The **10 stopped** entries describe numerical failures in the original run. At 3.7 V with 19.282 µF and C12 open, the original settings reproduced a time-step collapse near 0.402 ms inside U1's precharge model. The load step starts at 2 ms. An interrupted run cannot predict the loaded rail.
+
+The [replay data](startup-replay.csv) preserve the original case numbers in [the baseline CSV](transients.csv), counting data rows from 1. Each of the ten stopped cases was attempted separately with two [ngspice numerical options](https://ngspice.sourceforge.io/docs/ngspice-manual.pdf#page=324). The board, component values, source, load, 1% relative tolerance and TI model adaptations were held fixed.
+
+- **cshunt** adds 0.1 fF from each simulated node to ground, including internal model nodes. It changes the numerical circuit slightly. It is not a PCB capacitor.
+- **gmin** uses a 1 nS minimum conductance for the alternative calculation. Neither option was applied silently to the baseline.
+- The maximum time step is 40 ns unless indicated. Incomplete traces have blank measurement fields. A row marked complete reached 3.45 ms, including the load step and release. The CSV includes failed retries and three previously completed control cases. It does not count short troubleshooting probes as full runs.
+
+| Original cases | Configuration | Outcome |
+|---|---|---|
+| 4, 12, 20 | 19.282 µF lumped, C12 open | Both settings completed at 3.1, 3.7 and 4.2 V. TP4 peaked between 5.110 and 5.162 V across the runs. |
+| 6, 14, 22 | 13.682 µF local plus wired 5.6 µF, C12 open | Both settings completed. Remote voltage peaked between 5.118 and 5.136 V. |
+| 30 | 3.1 V, 19.282 µF lumped, C12 open, 5.1 µF input | Both completed. TP2 fell to about 2.43 V during startup. |
+| 16, 24 | 49.6 µF lumped, 220 pF fitted, 3.7 and 4.2 V | Both completed, with TP4 peaks below 5.14 V. |
+| 8 | 49.6 µF lumped, 220 pF fitted, 3.1 V | Both settings stopped near 0.775 ms. Only cshunt completed with a 10 ns limit. Treat this result as provisional. |
+
+**Case 8 deserves a bench check.** The only complete trace shows TP2 falling from near 3.1 V to 0.454 V at about 0.793 ms before recovering. TP4 first reaches 4.75 V at 1.62 ms. This dip occurs near the modeled undervoltage transition. The 49.6 µF case assumes full nameplate capacitance at the converter. It is a stress case, not a prediction of the assembled matrix. The new startup column measures the minimum TP2 after it first reaches 90% of the source voltage and before the load step. The older post-step metric misses this dip.
+
+**C12 comparison.** In the 3.7 V wired replay with the same cshunt setting, the matrix peak was 5.305 V fitted and 5.123 V open. The three control cases (9, 10 and 13) reproduced the original peak values to within 4 mV, though loaded minima differed by up to 22.2 mV. The two numerical settings differed by 40 mV on one lumped-capacitance startup peak. These are model sensitivities. Verify light-load voltage, startup, transient response and loop stability before deciding on C12.
+
+**Reproduce a wired case** with the original archives and the script below.
+
+~~~powershell
+python test_code/v4_transient.py tmp/slvmd68a.zip tmp/slvmcb2a.zip --case 3.7 13.682 0 --wire --solver cshunt
+~~~
+
+Use --solver gmin for the independent setting. Omit --solver for the original run. A smaller step can be selected with --step 10. No PCB, firmware or fabrication changes were made.
 
 ## Battery input and R16
 
