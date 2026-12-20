@@ -1,5 +1,6 @@
 """Check the V4 assembly files against live KiCad 9 exports, without editing them."""
 import argparse
+from collections import Counter
 import csv
 from pathlib import Path
 import subprocess
@@ -36,13 +37,35 @@ def check_parts(netlist, positions):
     parts = {c.get("ref"): c for c in ET.parse(netlist).findall("components/comp")}
     titles = ET.parse(EXPORTS / "v4-assembly.svg").findall(".//{*}title")
     probes = {f"TP{i}" for i in range(1, 8)}
-    assert set(parts) == set(bom) | probes and len(parts) == 61
+    assert set(parts) == set(bom) | probes and len(parts) == 60
     assert set(bom) == set(orders) == {t.text.split()[0] for t in titles}
-    assert len(titles) == len(bom) == 54
+    assert len(titles) == len(bom) == 53
     assert rows(positions) == rows(EXPORTS / "v4-positions.csv")
     fitted = {r["Ref"] for r in rows(positions) if r["Side"] == "top"}
     assert len(fitted) == len(rows(positions)) == 51
-    assert set(bom) - fitted == {"C12", "C13", "R8"}
+    assert set(bom) - fitted == {"C13", "R8"}
+    assert "R3" not in parts
+    nets = {(node.get("ref"), node.get("pin")): net.get("name")
+            for net in ET.parse(netlist).findall("nets/net") for node in net.findall("node")}
+    assert nets["U4", "9"] == nets["U4", "18"] == "/GND"
+    assert nets["R6", "1"] == nets["R7", "2"] == nets["U3", "1"] == "/ADC"
+    assert nets["R6", "2"] == "/GND" and nets["R7", "1"] == "/CELL"
+    assert {nets["C12", p] for p in ("1", "2")} == {"/V5", "/FB"}
+    assert {r for r in fitted if r.startswith(("C", "R")) and
+            "_0402_" in bom[r]["Footprint"]} == {"C11", "R9", "R10", "R11"}
+    for group in (("C1", "C4"), ("C5", "C6", "C8", "C18", "C20", "C21"),
+                  ("R4", "R5", "R19"), ("R12", "R21"), ("R2", "R6", "R7", "R18")):
+        assert len({(bom[r]["Order code"], bom[r]["Footprint"]) for r in group}) == 1
+    purchases = rows(EXPORTS / "v4-shopping-list.csv")
+    assert len({r["Part number"] for r in purchases}) == len(purchases)
+    for purchase in purchases:
+        if purchase["Type"] == "PCB":
+            refs = purchase["References"].split()
+            assert len(refs) == len(set(refs)) == int(purchase["Qty per build"])
+            assert all(r in fitted and bom[r]["Order code"] == purchase["Part number"]
+                       for r in refs)
+    assert Counter(bom[r]["Order code"] for r in fitted) == {
+        d["Part number"]: int(d["Qty per build"]) for d in purchases if d["Type"] == "PCB"}
     for ref, row in bom.items():
         c, order = parts[ref], orders[ref]
         fit = ref in fitted
@@ -96,6 +119,9 @@ def main():
             "-o", str(fab) + "/", board)
         run("pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
             "-o", str(fab) + "/", board)
+        paste = (fab / "v4-F_Paste.gtp").read_text().splitlines()
+        assert "%TO.C,C12*%" in paste
+        assert all(f"%TO.C,{ref}*%" not in paste for ref in ("R3", "C13", "R8"))
         with ZipFile(EXPORTS / "v4-Gerbers.zip") as archive:
             assert len(archive.namelist()) == 11
             assert set(archive.namelist()) == {f.name for f in fab.iterdir()}

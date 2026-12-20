@@ -1,20 +1,20 @@
 References,Quantity to fit,Assembly,Value,Part number,Footprint,Notes,Order code,Selection
 C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,U1 input reservoir. Check at least 1 uF effective total at bias. TI typical 4.7 uF.,0603X106K160NT,Design
 C10,1,Fit,4.7uF,,C_0603_1608Metric,"IC1 pin 10 reservoir. Ceramic, low ESR below 200 mOhm recommended, >=10 V",CL10A475MO8NNNC,Suggested
-C12,0,DNP,220pF,,C_0603_1608Metric_DNP,Optional feedback compensation across R1. Tuning only,GRM1885C1H221JA01D,Suggested
+C12,1,Fit,220pF,,C_0603_1608Metric,Feedforward across R1. Fit 220 pF C0G for prototype (~988 Hz zero). Verify 5 V stability with actual matrix and DC bias.,GRM1885C1H221JA01D,Suggested
 C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Optional switch-node snubber with R8. Tuning only,GRM1555C1H331JA01D,Suggested
-C15,1,Fit,3.3nF,,C_0402_1005Metric,"Sets how fast U5 ramps its output to the boost converter. C0G, 5%, >=10 V",GRM1555C1H332JE01D,Suggested
+C15,1,Fit,3.3nF,,C_0603_1608Metric,U5 dVdt. 3.3 nF 50 V X7R 5%. Check the loaded startup ramp on TP2 and TP4.,CC0603JRX7R9BB332,Suggested
 C16,1,Fit,1uF,,C_0603_1608Metric,"U5 input bypass. X5R or X7R, >=10 V, 10%",CL10A105KO8NNNC,Suggested
 C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Series damping with R16 across the battery. Target >=47 uF effective at 4.2 V. Verify bias curve,GRM31CR61A107ME05L,Design
 "C2, C3",2,Fit,22uF,CL10A226MO7JZNC,C_0603_1608Metric,U1 output. Verify combined effective value at bias. TI range 4-1000 uF including matrix. Aligned PWM model needs 7.35 uF at the high voltage corner for 0.20 V droop. Verify loop stability and ripple.,CL10A226MO7JZNC,Design
-C4,1,Fit,10uF,,C_0603_1608Metric,"3.3 V reservoir near U4. X5R or X7R, >=10 V, 10%",GMC10X5R106K16NT,Suggested
-C5,1,Fit,100nF,,C_0402_1005Metric,"U4 regulator bypass. X7R, >=2 V, 10%, MPU REGOUT",CL05B104KO5NNNC,Suggested
+C4,1,Fit,10uF,,C_0603_1608Metric,"3.3 V reservoir near U4. X5R or X7R, >=10 V, 10%",0603X106K160NT,Suggested
+C5,1,Fit,100nF,,C_0603_1608Metric,"U4 regulator bypass. X7R, >=2 V, 10%, MPU REGOUT",GRM188R71H104KA93D,Suggested
 C6,1,Fit,100nF,,C_0603_1608Metric,"U4 supply bypass. X7R, >=4 V, 10%, MPU VDD",GRM188R71H104KA93D,Suggested
 "C8, C18, C20, C21",4,Fit,100nF,,C_0603_1608Metric,"C8 and C21 bypass IC1, C18 bypasses U6 and C20 bypasses U2. X5R or X7R, >=10 V, 10%",GRM188R71H104KA93D,Suggested
 C11,1,Fit,100nF,,C_0402_1005Metric,"U1 high-frequency input bypass. X5R or X7R, >=10 V, 10%",CL05B104KO5NNNC,Suggested
 C22,1,Fit,10nF,,C_0603_1608Metric,"U4 logic supply bypass. X7R, >=4 V, 10% or better, MPU VLOGIC pin 8",CL10B103KB8NNNC,Suggested
 C7,1,Fit,2.2nF,,C_0603_1608Metric,"U4 charge pump. X7R, 50 V, 10% or better, MPU charge pump",CL10B222KB8NNNC,Suggested
-C9,1,Fit,220nF,,C_0603_1608Metric,"IC1 set/reset capacitor between SETP and SETC. X5R or X7R, >=10 V, 10%",GRM188R71C224KA01D,Suggested
+C9,1,Fit,220nF,,C_0603_1608Metric,"IC1 set/reset capacitor between SETP and SETC. X5R or X7R, >=10 V, 10%",GRM188R71H224KAC4D,Suggested
 D1,1,Fit,Green,RDNA-B34.4,LED_0402_1005Metric,"V5 threshold indicator. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample. U6 senses V5 before R15 at 4.63 V nominal.",RDNA-B34.4,Design
 D2,1,Fit,Blue,RDNA-C40.3,LED_0402_1005Metric,"Blue pulse on a complete MPU6050 sample. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample.",RDNA-C40.3,Design
 D3,1,Fit,Orange,RDNA-B34.2,LED_0402_1005Metric,"Orange pulse on a complete QMC5883L sample without overflow. RoboticsDNA SKU. Pack of 100. Pad 1 cathode, north edge. Verify brightness on sample.",RDNA-B34.2,Design
@@ -32,7 +32,7 @@ R17,1,Fit,100R,,R_0603_1608Metric,Matrix data series resistor on V4. 1% unless s
 "R2, R6, R7, R18",4,Fit,100k,,R_0603_1608Metric,"R2 lower feedback, R6 and R7 battery divider, R18 data pull-down. 1% unless specified",RC0603FR-07100KL,Suggested
 R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified,RC0603FR-071KL,Suggested
 R21,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified,RC0603FR-072K7L,Suggested
-"R3, R19",2,Fit,4.7k,,R_0402_1005Metric,R3 sets MPU address and R19 limits D1 current. 1% unless specified,RC0402FR-074K7L,Suggested
+R19,1,Fit,4.7k,,R_0603_1608Metric,Green D1 current limit. Same resistor as R4 and R5.,RC0603FR-074K7L,Suggested
 "R4, R5",2,Fit,4.7k,,R_0603_1608Metric,R4 SDA and R5 SCL pull-ups to 3.3 V. 1% unless specified,RC0603FR-074K7L,Suggested
 R8,0,DNP,10R,,R_0402_1005Metric_DNP,Optional switch-node snubber with C13. Tuning only,RC0402FR-0710RL,Suggested
 R9,1,Fit,47k,,R_0402_1005Metric,Pulls U1 enable up to VIN. 1% unless specified,RC0402FR-0747KL,Suggested

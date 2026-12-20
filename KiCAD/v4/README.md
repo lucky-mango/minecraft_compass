@@ -8,17 +8,35 @@
 
 This package incorporates the edited VIN widths near U1, the via at (113.25, 65.25) mm and the revised C20 and rear probe labels. Use the updated fabrication ZIP with the matching schematic, BOM and firmware.
 
-## Compact V4 · 19 December 2026
+## Compact V4 · 20 December 2026
 
-**37.90 × 33.00 mm bare PCB.** The USB edge moved from X = 83.65 to 84.40 mm. The matrix edge stays at X = 122.30 mm. The XIAO remains in place, so it overhangs the carrier by another 0.75 mm. The assembled USB-to-matrix span is unchanged. Use the current Gerber ZIP, stencil, positions and STEP together. The 0.05 mm Edge.Cuts stroke gives a 37.95 × 33.05 mm bounding box in KiCad’s job metadata. The routed contour follows the stroke centreline.
+**37.85 × 33.00 mm bare PCB.** The left edge is at X = 84.45 mm, 0.05 mm farther in than the 37.90 mm revision. The right edge stays at X = 122.30 mm. This leaves 0.850 mm of board outside the left mounting hole and 0.836 mm outside the right one. The XIAO projects another 0.05 mm beyond the board, so the assembled USB-to-matrix span stays the same. KiCad job metadata includes the 0.05 mm outline stroke and reports 37.90 × 33.05 mm. Route the outline on its centreline.
 
 The compact U3 footprint omits the two unused carrier lands for MTDI and MTDO (17 and 18). The Seeed module needs no modification. A front copper keepout leaves the board clear beneath those contacts. Pads 1–16 and 19–22 retain their positions. Keep the compact footprint when updating from the library. The original full footprint extends past the new edge.
 
-The 0.24 mm 3.3 V feed passes behind U3 between two new 0.30 mm drilled vias. No other net was rerouted. The front assembly remains single-sided. Both redstone graphics, seven labelled rear probes, all three mounting holes and the internal battery slot retain their coordinates.
+The XIAO, MPU6050, QMC5883L, connectors, three mounting holes, internal battery slot, both logos and all seven rear probes retain their positions. The XIAO still omits only the two unused debug lands. All fitted parts remain on the front. Use the matching ZIP, stencil, placement file and STEP model.
 
 ## Reading the revised layout
 
-Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. [Page 12](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=12) explains U5 and U6 side by side and lists the roles of all 51 fitted parts and three unpopulated positions. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The BOM now pairs the schematic part number or LED seller code with an order code and selection status. Suggested codes are sourcing options. The [purchasing CSV](exports/v4-purchasing.csv) adds vendors, guide pages and pack sizes. Prices and stock are snapshots. Check stock and pack sizes before ordering. See [page 13](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=13) for R16 pulse limits and [page 14](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=14) for V4 current and display limits. [Page 15](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=15) gives the resistance drift criteria and bench procedure.
+Open the [purchasing and 5 V guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the illustrated power paths, protection limits, supplier links and order estimates. Page 9 shows the rear probe map. Pages 10 and 11 cover the simulations and matrix checks. [Page 12](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=12) explains U5 and U6 side by side and lists the roles of all 51 fitted parts and two unpopulated positions. The [design BOM](exports/v4-BOM.csv) explains each part’s function. The BOM now pairs the schematic part number or LED seller code with an order code and selection status. Suggested codes are sourcing options. The [purchasing CSV](exports/v4-purchasing.csv) adds vendors, guide pages and pack sizes. Prices and stock are snapshots. Check stock and pack sizes before ordering. See [page 13](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=13) for R16 pulse limits and [page 14](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=14) for V4 current and display limits. [Page 15](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=15) gives the resistance drift criteria and bench procedure.
+
+### Shopping for one board
+
+Use the [Excel checklist](../../outputs/v4-bom-checklist/V4_BOM_Checklist.xlsx) or [consolidated shopping list](exports/v4-shopping-list.csv) to order each part once. The shopping list includes **36 board codes** for 51 placements and four accessory lines. Quantities exclude spares. Check minimum packs and the separate harness requirements. The workbook retains earlier sourcing records, found and purchased states. Use **Cart review** to distinguish those records from new recommendations, particularly C4, C5, C9, C15 and R19. A Robu cart search is a part-number lookup based on the supplied cart. It does not confirm live stock.
+
+| Order code | Qty | Locations |
+| --- | ---: | --- |
+| 0603X106K160NT | 2 | C1, C4 |
+| GRM188R71H104KA93D | 6 | C5, C6, C8, C18, C20, C21 |
+| CL05B104KO5NNNC | 1 | C11 only, 0402 |
+| RC0603FR-074K7L | 3 | R4, R5, R19 |
+| RC0603FR-07100KL | 4 | R2, R6, R7, R18 |
+| RC0603FR-072K7L | 2 | R12, R21 |
+| RC0603JR-070RL | 3 | R13, R14, R15 |
+
+R6 and R7 remain fitted. The ADC pin sees half the cell voltage, nominally 2.1 V at 4.2 V. The firmware does not yet report battery level. U4 pin 9 (AD0) connects to ground directly, keeping address 0x68 without R3.
+
+For C9 use **220 nF**. [GRM188R71H224KAC4D](https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525) is the 50 V option. The earlier cart entry ending in 223KA01D is 22 nF. Skip the duplicate 10 Ω entries, 7 pF, 10 pF, 2.2 nH, 121 kΩ, 560 Ω and 0402 1 kΩ for this build. R20 takes 1 kΩ in 0603.
 
 With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 
@@ -36,7 +54,7 @@ The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each ma
 
 All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
 
-The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
+The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
 ## Passive sizes and placement
 
@@ -44,15 +62,21 @@ All 51 fitted components, including the hot-plug protection, are on the front fo
 
 | Fitted resistors and capacitors | Count | Placement |
 | --- | ---: | --- |
-| 0603 | 28 | Includes R1 and R2, C1–C4, C6–C10 and C22 |
-| 0402 | 8 | C5, C11, C15, R3, R9, R10, R11 and R19 retain local clearance at the ICs, converter or LED row |
+| 0603 | 32 | 17 capacitors and 15 resistors, including C5, C12, C15 and R19 |
+| 0402 | 4 | C11 clears L1 and C1 at VIN. R9 clears C1 and the wide VIN route. R10 and R11 keep the OV sense network between R13, R14, R16 and U5. |
 | 0805 and 1206 | 2 | R16 and C17 retain their pulse and capacitance requirements |
 
-D1–D3 remain 0402. The optional C12 footprint between R1 and R2 is now 0603. Leave it empty along with R8 and C13 for initial testing.
+The fitted passives use 23 distinct order codes. D1–D3 remain 0402 LEDs. **Fit C12, 220 pF C0G. Leave R8 and C13 empty.** These two 0402 snubber positions are available for hand tuning next to SW if measurements show ringing.
 
-The [MPU6050 circuit on page 22](../../datasheets/MPU-6050-QFN-24-3-Axis-GyroAccelerometer-IC-1.pdf#page=22) calls for **10 nF at VLOGIC**. Fit that value at C22 instead of the previous 100 nF. Use 2.2 nF X7R rated for 50 V at C7. C5 filters REGOUT and C6 bypasses VDD.
+[TI section 8.2.2.4](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=15) recommends a 1 kHz feedforward zero above 40 µF. The carrier and main matrix have 44 + 5.6 = 49.6 µF nominal. The actual effective capacitance at 5 V and matrix wiring impedance are unknown. For the prototype, 732 kΩ and 220 pF give a 988 Hz zero (932–1051 Hz from initial tolerances). Scope V5 at TP4 on startup and load steps, including with the matrix disconnected. Verify effective capacitance and loop stability before production.
 
-The magnetometer reservoir C10 connects directly to IC1 pin 10 on the front. The MPU interrupt and 3.3 V feed no longer cross the center of IC1. See the [QMC5883L guidance on page 8](../../datasheets/C976032_5B9A2F3901E175046CBA037B1F18A1F2.pdf#page=8) for magnetic materials and capacitor ESR. Verify heading with the actual assembled hardware and the matrix running.
+**C15** uses [Yageo CC0603JRX7R9BB332](https://yageogroup.com/download/specsheet/CC0603JRX7R9BB332), 3.3 nF ±5%, 50 V X7R 0603. [Robu R143632](https://robu.in/product/cc0603jrx7r9bb332-yageo-cap-ceramic-0-0033uf-50v-x7r-5-pad-smd-0603-125c-t-r/) lists both cut tape and a 4,000-piece reel minimum. Confirm the small-quantity price at checkout. A same-size C0G fallback is [Kemet C0603C332G5GACTU](https://in.element14.com/kemet/c0603c332g5gactu/cap-mlcc-3300pf-50v-c0g-np0-0603/dp/4758241).
+
+[TI equation 3](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=21) estimates 12.73 V/ms or 12.12–13.40 V/ms with initial C15 tolerance. At nominal C1 + C11 this corresponds to 122–135 mA of capacitor charging alone. [Table 7.6](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=8) gives 10 V/ms typical at 3.3 V with 1 µF and 100 Ω. Measure C15 under bias and check TP2, TP4 and total input current at 3.1, 3.7 and 4.2 V with cold and warm starts. The estimate excludes X7R temperature and bias changes, the running boost and the separate R16 plug-in pulse.
+
+The [MPU6050 circuit on page 22](../../Datasheets/MPU-6050-QFN-24-3-Axis-GyroAccelerometer-IC-1.pdf#page=22) calls for **10 nF at VLOGIC**. Fit that value at C22 instead of the previous 100 nF. Use 2.2 nF X7R rated for 50 V at C7. C5 filters REGOUT and C6 bypasses VDD. With C5 enlarged, the REGOUT trace is 1.60 mm to the pad centre (previously 1.48 mm). C5 has a nearby ground via shared with AD0. C22 moved 0.19 mm toward U4.
+
+C9 now aligns with IC1 pin 8. The SETP path shortens from 2.71 to 2.04 mm and the SETC path from 6.06 to 5.39 mm excluding via barrels. The magnetometer reservoir C10 connects directly to IC1 pin 10 on the front. The MPU interrupt and 3.3 V feed no longer cross the center of IC1. See the [QMC5883L guidance on page 8](../../Datasheets/C976032_5B9A2F3901E175046CBA037B1F18A1F2.pdf#page=8) for magnetic materials and capacitor ESR. Verify heading with the actual assembled hardware and the matrix running.
 
 ## Harness and assembly
 
@@ -64,8 +88,8 @@ Keep the repinned V3 harness. With the battery and USB removed, check continuity
 | J1 matrix, SH 1.0 mm | GND | LED5 | DOUT to DIN |
 
 - [Fabrication ZIP](exports/v4-Gerbers.zip) contains the two copper layers, masks, paste, legends, routed edges, mixed drill file and Gerber job. Board thickness is 1.6 mm. Specify plated half-holes at the **internal XIAO battery slot**. Confirm the fabricator can machine this feature after plating. The three mounting holes are on Edge.Cuts.
-- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 51 parts on the front. R8, C12 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Use the order code column for passive candidates and check package, value and ratings before substitution. U5 pad 9 must be soldered to ground.
-- Relative to the 41 mm board, compact V4 trims 1.40 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8, C12 and C13 have no stencil openings.
+- [BOM](exports/v4-BOM.csv) and [placement](exports/v4-positions.csv) cover 51 parts on the front. R8 and C13 are unpopulated. Exclude TP1–TP7 from assembly. Verify pad 1 against the supplier's tape orientation. Use the order code column for passive candidates and check package, value and ratings before substitution. U5 pad 9 must be soldered to ground.
+- Relative to the 41 mm board, compact V4 trims 1.45 mm at the USB edge and 1.70 mm at the matrix edge. The three mounting holes, battery slot, connectors, sensors and XIAO retain their previous coordinates. XIAO pads 3 and 4 are shortened by 0.15 mm at the slot edge, moving their centers 0.075 mm. Pads 15 and 16 combine the old lands and plated half-holes, with centers aligned to the original drills, 0.055 mm from the old SMD centers. The 1.20 mm lands around 0.80 mm drills give a nominal 0.20 mm annulus before routing. Each battery contact has two small stencil windows on supported copper clear of the drills. Inspect the joints through the slot and touch up by hand if needed. R8 and C13 have no stencil openings.
 - The three 0402 LEDs run left to right in the top view with USB on the left. D1 green shows that V5 has cleared the U6 threshold. D2 blue indicates an MPU6050 sample and D3 orange indicates a QMC5883L sample. The sensor LEDs require the V4 sketch. D1 does not establish output accuracy under load.
 
 ## Ordering the indicators in India
@@ -107,9 +131,9 @@ R10 and R11 set nominal overvoltage shutdown near 4.99 V. C15 controls input sle
 
 At 3.1 V on TP2 the heaviest frame draws an estimated 632 mA average through the boost branch. The XIAO and sensors draw separately through R14. At the upper U5 estimate just 153 mA remains for all other loads against the [JST SH rating](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf) of 1 A with AWG 28. Check the actual wire gauge, contacts, pack and total current at J3. The [WLY-103443 sheet](https://robu.in/wp-content/uploads/2025/03/R177573.pdf#page=4) lists 1.5 A maximum discharge. An overload on the XIAO branch bypasses U5.
 
-The [WS2812B-Mini sheet](../../datasheets/WS2812B-MINI.pdf#page=3) gives 16 mA per colour channel and 0.7 mA idle per pixel as reference figures. At brightness 255, frames 6, 17, 18 and 19 each average about 328 mA including idle. The current peaks depend on PWM alignment. These figures apply to the specified LEDs and needle patterns.
+The [WS2812B-Mini sheet](../../Datasheets/WS2812B-MINI.pdf#page=3) gives 16 mA per colour channel and 0.7 mA idle per pixel as reference figures. At brightness 255, frames 6, 17, 18 and 19 each average about 328 mA including idle. The current peaks depend on PWM alignment. These figures apply to the specified LEDs and needle patterns.
 
-R16 and C17 form a series damping branch across BAT. C17 is 100 µF nominal to allow for DC bias. Confirm at least 47 µF effective at 4.2 V using supplier curves or measurement. Qualify R16 for the actual plug-in pulse. Charging an ideal 100 µF from 0 to 4.2 V stores 0.882 mJ and can dissipate comparable energy in the series path. Verify C2 and C3 together at 5 V against TI's effective capacitance requirements. Leave the feedback and snubber tuning parts off until measurements justify them.
+R16 and C17 form a series damping branch across BAT. C17 is 100 µF nominal to allow for DC bias. Confirm at least 47 µF effective at 4.2 V using supplier curves or measurement. Qualify R16 for the actual plug-in pulse. Charging an ideal 100 µF from 0 to 4.2 V stores 0.882 mJ and can dissipate comparable energy in the series path. Verify C2 and C3 together at 5 V against TI's effective capacitance requirements. C12 is fitted for feedback compensation. The optional R8/C13 snubber stays empty.
 
 ## Firmware
 
@@ -123,20 +147,20 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 ## Verification record
 
-KiCad 9 ERC, DRC, schematic parity and an additional 0.10 mm silk clearance check passed. Compared with the preceding board, all 61 footprint positions and orientations and 196 retained pad geometries match. Tracks, vias and component placement at the TPS61023 are unchanged. A 0.05 mm grid comparison of the filled zones around the converter found no differences on either copper layer. The project checks do not qualify the battery slot, hot-plug response, output stability or battery protection. Use the schematic, placement, drill, stencil and copper files from the same revision.
+KiCad 9.0.4 ERC, DRC, schematic parity and an additional 0.10 mm silk clearance check passed. Of 60 footprints, 54 retain the previous placement and pad geometry. C5, C9, C12, C15, C22 and R19 have updated footprints, stencil or placement. The 106 tracks on BAT, BAT_F, CELL, VIN, V5, SW, EN and FB match the previous routes. Verify the internal plated slot with the fabricator and check startup and transients on hardware.
 
-### Release check · 19 December 2026
+### Release check · 20 December 2026
 
 Run `python test_code/v4_release_check.py` from the repository root with KiCad 9.0.4 on PATH. On Windows supply `--cli "C:/Program Files/KiCad/9.0/bin/kicad-cli.exe"` if needed. The check uses temporary files. It compares the current schematic, BOM, orders, SVG references, placements and fresh fabrication outputs with the release ZIP. It also runs ERC, DRC and schematic parity. It ignores export dates.
 
-- The 51 placements, 3 empty positions and 7 probe pads agree. R12, R16 and R21 now have the BOM part numbers in the schematic. The netlist connections are unchanged.
-- All 364 tracks use horizontal, vertical or 45° directions. The 70 vias and two XIAO battery drills match the mixed drill file. The three mounting holes are routed outlines. Confirm the internal plated half-holes with the fabricator.
-- Reviewed the [TPS61023 layout example](../../datasheets/tps61023.pdf#page=18) against V4. C2 and C3 bridge V5 and GND beside U1 pins 6 and 4. C11 is next to VIN pin 3. L1 remains on the front. All 11 fabrication files match fresh KiCad outputs except timestamps. The compact STEP geometry, renders and placement file remain applicable.
+- 51 front placements, 2 empty footprints and 7 rear probes agree. The checker verifies AD0, battery sensing, C12, 0402 exceptions, shared order codes and per-board purchasing quantities.
+- All 360 tracks use horizontal, vertical or 45° directions. The two perpendicular connections are at the centres of U5 pin 3 and C4 pad 1. The 71 vias and two XIAO battery drills match the mixed drill file. The three mounting holes are routed outlines. Confirm the internal plated half-holes with the fabricator.
+- Reviewed the [TPS61023 layout example](../../Datasheets/tps61023.pdf#page=18) against V4. C2 and C3 bridge V5 and GND beside U1 pins 6 and 4. C11 is next to VIN pin 3. L1 remains on the front. All 11 fabrication files match fresh KiCad outputs except timestamps. The compact STEP geometry, renders and placement file were regenerated.
 - Hardware checks remain open for startup, loop stability, total battery current, contact bounce, 5 V under load, heading calibration and thermal rise. No enclosure fit check was performed.
 
 ### Calculations and simulations
 
-The board has 51 fitted parts, 3 tuning positions and 7 probe pads. The XIAO firmware compiled and simulated reads exercised independent MPU and QMC activity, missing samples, invalid status, short transfers, overflow and timeout. These checks exercise software logic only.
+The board has 51 fitted parts, 2 tuning positions and 7 probe pads. The XIAO firmware compiled. Earlier simulated reads exercised independent MPU and QMC activity, missing samples, invalid status, short transfers, overflow and timeout. These checks exercise software logic only.
 
 Run from the repository root using Python 3 with NumPy and ngspice. The scripts check key BOM values. The first repeats the passive plug-in simulation at 5 and 10 ns. The R16 script writes the [324-case pulse comparison](exports/v4-r16-pulse.csv). The matrix script writes the [75-case load table](exports/v4-matrix-load.csv) from the actual sketch. The SPICE deck independently tests one battery step and the data input.
 
@@ -159,9 +183,9 @@ ngspice -b test_code/v4_input_and_data.cir
 - **Repeated connection.** The [repetitive curves](https://www.vishay.com/docs/20019/rcwe.pdf#page=4) use fixed duty ratios. At 1 in 100 the example draws 0.55 W on average and exceeds the 0.25 W continuous rating. At that duty ratio only 135 of 324 cases meet both the pulse-power curve and the 0.25 W average limit. At 1 in 1,000 the estimate is 315 of 324. These ratios illustrate sensitivity to repetition. Actual contact bounce can produce a different train of pulses. Measure the actual waveform across R16, check pulse spacing, confirm the applicable peak voltage limit with Vishay, apply thermal derating and check resistance drift. Neither the curve comparison nor the connector rating qualifies repeated hot plugging.
 - **Limits of the model.** The model omits contact bounce, disconnects, residual charge, the XIAO, battery protection and the active converter. BAT is upstream of U5. The eFuse does not limit the initial R16/C17 pulse. The calculated [U5 rising OV threshold](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=8) is 4.69–5.29 V including divider tolerance and excluding pin leakage. Check the measured R16 waveform against the applicable limits and confirm capacitor bias curves before relying on the design. These calculations cannot establish hot-plug safety.
 
-KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. A host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
+KiCad 9.0.4 [ERC](exports/ERC.txt) and [DRC](exports/DRC.txt) passed, including schematic parity, with zero unconnected pads. The XIAO firmware compiled. An earlier host simulation exercised fresh and stale samples, pulse timing, short transfers, overflow, timeout, recovery and all frame indices.
 
-The [compact STEP](exports/v4.step) has a 37.90 x 33.00 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch.
+The [compact STEP](exports/v4.step) has a 37.85 x 33.00 mm PCB profile. The XIAO overhangs the trimmed USB edge. The earlier case check covered the wider board. Verify module support, the USB opening, cable routing, rear probe access and the right screw boss on the compact revision. The narrowest nominal material between the right mounting hole and outer edge is 0.836 mm. Validate the case fit and mechanical strength before ordering a batch. KiCad reported one unresolved source reference each while loading the U6 and U2 STEP models. The exported assembly contains all 51 reference designators and no dangling STEP entity IDs. FreeCAD reopened it and found 336 valid solids, including both device bodies. The PCB body spans X = 84.45–122.30 mm and Y = −72 to −39 mm. Enclosure fit was excluded.
 
 ### R16 resistance change
 
@@ -181,7 +205,7 @@ The V4 daughterboard and the external 56-pixel matrix are separate designs. Keep
 | `ledMatrix/new_ledMatrix.kicad_pcb` | 420 Ω | 1000 µF | Check start-up and loop stability with the actual capacitance. |
 | `new_ledMatrix/new_ledMatrix.kicad_pcb(2).kicad_pcb` | 420 Ω | 1000 µF plus 12 × 100 nF | Same bulk-capacitor check. |
 
-The ngspice input test drives 300 ns and 900 ns high pulses through V4 R17 and the matrix resistor into 15 pF. With the tested 470 Ω matrix resistor and 100 Ω at R17, both simulated pulses reach 5 V. The first 3.5 V crossing occurs 10.3 ns after the source midpoint. The alternate 420 Ω versions reach 5 V with a 9.4 ns delay. This ideal source omits wiring and buffer impedance. Check the waveform at the first pixel. The [TPS61023 recommended effective output capacitance](../../datasheets/tps61023.pdf#page=4) extends to 1000 µF. A 1000 µF matrix plus the daughterboard exceeds that figure by nominal sum. Check actual effective values, startup and [feedback compensation](../../datasheets/tps61023.pdf#page=15) before relying on that combination. Do not fit C12 solely from the nominal sum.
+The ngspice input test drives 300 ns and 900 ns high pulses through V4 R17 and the matrix resistor into 15 pF. With the tested 470 Ω matrix resistor and 100 Ω at R17, both simulated pulses reach 5 V. The first 3.5 V crossing occurs 10.3 ns after the source midpoint. The alternate 420 Ω versions reach 5 V with a 9.4 ns delay. This ideal source omits wiring and buffer impedance. Check the waveform at the first pixel. The [TPS61023 recommended effective output capacitance](../../Datasheets/tps61023.pdf#page=4) extends to 1000 µF. A 1000 µF matrix plus the daughterboard exceeds that figure by nominal sum. Check actual effective values, startup and [feedback compensation](../../Datasheets/tps61023.pdf#page=15) before relying on that combination. The 220 pF prototype choice assumes the main 56-pixel matrix. Revalidate with any alternate display.
 
 ## Bench tests still required
 

@@ -32,6 +32,8 @@ def check_bom():
         values = {ref.strip(): row["Value"] for row in csv.DictReader(f)
                   if row["Assembly"] == "Fit" for ref in row["References"].split(",")}
     for ref, expected in {
+        "C12": "220pF", "C15": "3.3nF", "R6": "100k", "R7": "100k",
+        "C1": "10uF", "C11": "100nF",
         "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
         "R12": f"{R12_OHMS / 1000:g}k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
         "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
@@ -74,8 +76,26 @@ def hotplug(step_ns, cases=None, duration_us=200):
     return peak
 
 
+def compensation_and_ramp():
+    # TI TPS61023 eq. 10. A zero near 1 kHz does not prove phase margin.
+    zero = 1 / (2 * np.pi * 732e3 * 220e-12)
+    print(f"C12 nominal zero {zero:.1f} Hz, tolerance-only range "
+          f"{zero/(1.01*1.05):.1f} to {zero/(0.99*0.95):.1f} Hz")
+    print("C2 + C3 + 56 x 100 nF matrix: 49.6 uF nominal. Check effective C at 5 V.")
+    # TPS2595 eq. 3. Isolate the passive C1 + C11 charging component.
+    # Table 7.6 gives 10 V/ms typical at 3.3 V with 3300 pF and a 1 uF load.
+    # No converter, matrix startup, temperature or DC bias model.
+    for factor in (0.95, 1.0, 1.05):
+        slew = 42000 / (3300 * factor)
+        print(f"C15 {3300*factor:.0f} pF: ideal {slew:.2f} V/ms, "
+              f"10.1 uF charging current {10.1*slew:.1f} mA, "
+              f"3.1/3.7/4.2 V full ramps (us) "
+              + "/".join(f"{vin*1000/slew:.0f}" for vin in (3.1, 3.7, 4.2)))
+
+
 if __name__ == "__main__":
     check_bom()
+    compensation_and_ramp()
     for mode, ref in [("PWM", 0.595), ("PFM", 0.601)]:
         print(f"{mode} typical {ref * 8.32:.3f} V")
     for label, ratio, tol, low, high in [
