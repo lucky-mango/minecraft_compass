@@ -8,9 +8,9 @@
 
 [Inspect the current copper map](verification/planes.png) with both sides viewed from above. The only front fill is GND. The rear power pours are 3.3 V and LED5 after R15. Local rear ground returns include the area under U1 required by the [TI layout guidance](../../Datasheets/tps61023.pdf#page=18). R15 still isolates V5 from LED5.
 
-TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Ground uses thermal relief where practical. Nearby copper limits some pads to two or three spokes. The battery slot ground, critical power pads, vias and constrained IC pads retain solid connections. A blanket thermal setting left just one spoke at the slot on each layer.
+All 44 front ground pads now use thermal relief. TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Short ground routes supplement constrained spokes, including at the battery slot on both sides. Vias remain solid. See the [pad audit and battery reconnect tests](verification/reconnect.md) for exceptions to four-way symmetry and outstanding risks.
 
-The refreshed [manufacturing ZIP](exports/v4-Gerbers.zip) includes 76 vias and two battery drills. The older verification figures, assembly renders, guide illustrations and STEP predate this change. Use the board and current map for copper and drill locations. Earlier electrical qualification concerns still apply.
+The refreshed [manufacturing ZIP](exports/v4-Gerbers.zip) includes 77 vias and two battery drills. The [STEP](exports/v4.step) includes the new via. The older verification figures, assembly renders and guide illustrations predate this change. Use the board and current map for copper and drill locations. Earlier electrical qualification concerns still apply.
 
 ## Full-brightness needle · 19 December 2026
 

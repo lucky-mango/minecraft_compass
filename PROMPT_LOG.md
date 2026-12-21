@@ -243,3 +243,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work.** Preserved local routing edits and the latest ground via move. Replaced the small front power pours with widened tracks. Split rear power between V3V3 and LED5 after R15 and retained local return areas. Adjusted the rear DATA bend, added five vias and moved one ground stitch. Added thermal relief where practical and retained critical solid connections. Refreshed Gerbers, drills, ZIP and layer diagram.
 
 **Checks.** ERC, DRC and parity passed. VIN pads clear ground by at least 0.18 mm on both layers. All Gerber fill polygons matched the saved board. Verified four spokes at TP5 through TP7 and 78 drill hits. C6 return estimate improved from 18.20 to 11.23 mm. No new bench qualification. Existing STEP and rendered illustrations predate this revision. Automatic review blocked the 3D and PDF tool retry due to the usage limit.
+
+## 2026-12-21 · Front ground relief and TPS61023 reconnect diagnostics
+
+**Request.** Apply thermal relief to every front ground pad, investigate the earlier V3 short and repeat the full V4 board checks.
+
+**Work.** Removed 25 solid ground overrides. Tuned the reliefs, added ten short return segments and one ground stitch, and extended the local rear return. All 44 front ground pads have relief. U4 pins 9, 11 and 22 each have one effective exit. Existing routing, component positions and BOM retained. Refreshed drills, plots, ZIP, copper map, STEP and checks. Added [pad and transient results](KiCAD/v4/verification/reconnect.md) and a reproducible TI model test.
+
+**Checks.** Refilling preserved the pad audit. ERC, DRC, parity, stricter silk, matrix, purchasing, placement and 11-file export checks passed. Confirmed 79 drills and unchanged direct C2 paths. Firmware build and host checks passed. Reran power, bias, DIN, matrix and R16 screens. All nine V4 transients completed. Four V3 solver failures were recorded, with complete traces at other time steps for all scenarios. Severe modeled reconnection peaked at 7.74 V on V3 VIN and 4.48 V on V4 VIN.
+
+**Open.** The original fault remains unconfirmed. Check output overshoot up to 5.385 V in the model, SW ringing, C17 bias, R16 stress, sensor returns and temperatures on a current-limited prototype. STEP has 336 valid solids despite U2/U6 import warnings. Earlier render and guide illustrations predate the pour changes. Enclosure fit excluded as requested.

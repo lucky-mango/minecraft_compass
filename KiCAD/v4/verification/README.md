@@ -1,6 +1,6 @@
 # Compact V4 verification · 20 December 2026
 
-**21 December copper update.** See the [revised layer map](planes.png). The results below describe the earlier board. The C6 ground route now measures about 11.23 mm, C5 about 13.16 mm and C18 about 9.91 mm using the same grid method. C2 retains 1.44 mm to VOUT and 1.21 mm to ground.
+**21 December copper update.** See the [thermal relief and battery reconnect report](reconnect.md) and [revised layer map](planes.png). The results below describe the earlier board. The C6 ground route now measures about 11.23 mm, C5 about 13.16 mm and C18 about 9.91 mm using the same grid method. C2 retains 1.44 mm to VOUT and 1.21 mm to ground.
 
 **Board tested · 938a0d1 · 37.85 × 33 mm.** The release checks passed. Hold production sign-off. C17 misses the design target on its published typical curve. The switching model flags possible high voltage at light load. The MPU6050 ground return deserves a layout revision. The fabrication files, PCB, firmware and BOM are unchanged.
 
