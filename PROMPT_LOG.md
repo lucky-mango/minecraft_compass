@@ -253,3 +253,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Checks.** Refilling preserved the pad audit. ERC, DRC, parity, stricter silk, matrix, purchasing, placement and 11-file export checks passed. Confirmed 79 drills and unchanged direct C2 paths. Firmware build and host checks passed. Reran power, bias, DIN, matrix and R16 screens. All nine V4 transients completed. Four V3 solver failures were recorded, with complete traces at other time steps for all scenarios. Severe modeled reconnection peaked at 7.74 V on V3 VIN and 4.48 V on V4 VIN.
 
 **Open.** The original fault remains unconfirmed. Check output overshoot up to 5.385 V in the model, SW ringing, C17 bias, R16 stress, sensor returns and temperatures on a current-limited prototype. STEP has 336 valid solids despite U2/U6 import warnings. Earlier render and guide illustrations predate the pour changes. Enclosure fit excluded as requested.
+
+## 2026-12-21 · Audit all V4 vias against the rear power pours
+
+**Request.** Check every via for shorts after changing the rear ground plane to power. Correct any cross-connections.
+
+**Work.** Added a fabrication ZIP connectivity checker, numbered rear map and measurements for 77 vias. Preserved the local C11 to C1 ground trace adjustment, refreshed the fabrication files, copper map and thermal measurements. No vias needed changing.
+
+**Checks.** The 33 GND vias, including 27 in the same positions as on the rear-ground revision, contact ground on both layers. The closest rear ground via to LED5 clears it by 0.3812 mm. Verified the 19 via nets by physical copper connectivity and rejected a deliberately bridged test case in memory. A fresh refill, ERC, DRC, schematic parity and all 11 release file comparisons passed. Actual production and assembly quality remain untested.

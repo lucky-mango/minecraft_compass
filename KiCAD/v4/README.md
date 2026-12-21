@@ -6,6 +6,8 @@
 
 ## Copper revision · 21 December 2026
 
+The [rear via map](verification/vias.png) identifies all 77 vias. See the [per-via measurements](verification/vias.csv) and [connectivity check](verification/README.md#via-audit--21-december-2026) for both sides.
+
 [Inspect the current copper map](verification/planes.png) with both sides viewed from above. The only front fill is GND. The rear power pours are 3.3 V and LED5 after R15. Local rear ground returns include the area under U1 required by the [TI layout guidance](../../Datasheets/tps61023.pdf#page=18). R15 still isolates V5 from LED5.
 
 All 44 front ground pads now use thermal relief. TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Short ground routes supplement constrained spokes, including at the battery slot on both sides. Vias remain solid. See the [pad audit and battery reconnect tests](verification/reconnect.md) for exceptions to four-way symmetry and outstanding risks.

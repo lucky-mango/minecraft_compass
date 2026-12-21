@@ -1,5 +1,23 @@
 # Compact V4 verification · 20 December 2026
 
+## Via audit · 21 December 2026
+
+**No bare-board short between GND and either 5 V net.** The [numbered rear view](vias.png) uses the front-view coordinate system. The [77-row audit](vias.csv) lists the copper touching each via, its nearest other net on each layer and rear power clearances. All 33 GND vias contact ground fill on both sides. Of these, 27 match the location and dimensions on the earlier rear-ground board at `ded718a`. They still join ground regions across the board. No via removal was needed.
+
+| Rear power net | Closest ground via | X, Y in mm | Via edge to power copper |
+|---|---:|---:|---:|
+| LED5 after R15 | 66 | 113.95, 56.95 | 0.3812 mm |
+| V5 before R15 | 45 | 107.35, 59.35 | 1.6500 mm |
+| V3V3 | 69 | 115.35, 49.45 | 0.3605 mm |
+
+The measurements start at each via's outer copper edge. Ground fill can extend beyond that edge, so the actual etched gap between pours can be narrower. Across all vias the minimum distance to another net was 0.1500 mm on the front and 0.1703 mm on the rear. The project minimum is 0.15 mm. KiCad checked the entire layout with no DRC exclusions. An independent refill matched all via results.
+
+Run `python test_code/v4_via_audit.py` from the repository root with Shapely 2 and Python 3.11 or newer. The [checker](../../../test_code/v4_via_audit.py) reads both copper files and the mixed drill file from the fabrication ZIP. It checks via positions, diameters, drills and net labels against the saved board. It first joins touching copper shapes and plated holes by geometry, then checks the labels on each connected group. All 19 nets containing vias were continuous. An in-memory bridge between via 66 and LED5 triggered a short failure as expected. No test bridge was written to the board or ZIP.
+
+The refreshed ZIP includes a 0.105 mm shift of the front ground trace between C11 and C1. Both pads still have three ground connections. ERC, DRC, schematic parity and the 11-file release comparison passed. These checks cover design data. Inspect and measure the assembled board before applying power.
+
+## Earlier checks
+
 **21 December copper update.** See the [thermal relief and battery reconnect report](reconnect.md) and [revised layer map](planes.png). The results below describe the earlier board. The C6 ground route now measures about 11.23 mm, C5 about 13.16 mm and C18 about 9.91 mm using the same grid method. C2 retains 1.44 mm to VOUT and 1.21 mm to ground.
 
 **Board tested · 938a0d1 · 37.85 × 33 mm.** The release checks passed. Hold production sign-off. C17 misses the design target on its published typical curve. The switching model flags possible high voltage at light load. The MPU6050 ground return deserves a layout revision. The fabrication files, PCB, firmware and BOM are unchanged.
