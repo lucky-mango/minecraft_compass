@@ -31,9 +31,9 @@ SUPPLIER_W = [1440, 190.9, 43.82]
 def compare(cases, step_ns):
     # Extend beyond the existing 200 us check to include the slower RC tails.
     peak = hotplug(step_ns, cases, duration_us=400)
-    resistance = np.array(cases)[:, 4]
+    resistance = np.array(cases)[:, 4] / 2  # equal series pair, report each part
     watts = peak[4]**2 * resistance
-    width = peak[3] / watts  # microjoules / watts
+    width = peak[3] / 2 / watts  # microjoules / watts
     if width.min() < WIDTH_US[0] or width.max() > WIDTH_US[-1]:
         raise ValueError("Equivalent pulse outside digitised range")
     curves = [np.exp(np.interp(np.log(width), np.log(WIDTH_US), np.log(w)))
@@ -43,7 +43,7 @@ def compare(cases, step_ns):
     # Invert the p. 3 pulse-voltage equation with duration in seconds.
     # Required Umax is a question for Vishay, not an assigned part rating.
     required_umax = voltage / (1 + 2.5 / (1 + 100 * width * 1e-6))
-    return np.column_stack((cases, peak[4], voltage, watts, peak[3] / 1000,
+    return np.column_stack((cases, peak[4], voltage, watts, peak[3] / 2000,
                             width, *curves, supplier, required_umax))
 
 
@@ -51,13 +51,13 @@ def main():
     check_bom()
     exports = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports"
     with (exports / "v4-BOM.csv").open(encoding="utf-8-sig") as f:
-        r16 = [r["Part number"] for r in csv.DictReader(f) if r["References"] == "R16"]
-    if r16 != ["RCWE0805R220FKEA"]:
+        r16 = [r["Part number"] for r in csv.DictReader(f) if set(r["References"].replace(",", " ").split()) == {"R16", "R22"}]
+    if r16 != ["RCWE0805R120FKEA"]:
         raise ValueError("Recheck pulse curves for the fitted R16 part number")
     base = plug_cases()
-    # Sensitivity only: 25 mOhm lead, larger C16/C17 and +/-1% R16.
+    # Sensitivity only: 25 mOhm lead, larger C16 and capacitor bank and +/-1% R16.
     cases = list(product([0.025, 0.05, 0.15, 0.30], [0.1, 0.5, 1.0],
-                         [0.5, 1, 1.1], [47, 100, 120], [0.2178, 0.22, 0.2222]))
+                         [0.5, 1, 1.1], [48, 200, 240], [0.2376, 0.24, 0.2424]))
     data = compare(cases, 5)
     np.testing.assert_allclose(data, compare(cases, 10), rtol=0.001)
     baseline = [case in base for case in cases]
@@ -83,7 +83,7 @@ def main():
     path = exports / "v4-r16-pulse.csv"
     with path.open("w", encoding="utf8", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["baseline", "lead_ohm", "lead_uH", "C16_uF", "C17_uF", "R16_ohm",
+        writer.writerow(["baseline", "lead_ohm", "lead_uH", "C16_uF", "bank_uF", "pair_ohm",
                          "peak_A", "peak_V", "peak_W", "energy_mJ", "equiv_us",
                          "approx_single_W", "approx_1_in_100_W", "approx_1_in_1000_W",
                          "approx_1_in_10000_W", "approx_2023_single_W", "required_Umax_V"])

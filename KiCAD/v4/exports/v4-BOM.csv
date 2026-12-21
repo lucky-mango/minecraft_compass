@@ -5,7 +5,7 @@ C12,1,Fit,220pF,,C_0603_1608Metric,Feedforward across R1. Fit 220 pF C0G for pro
 C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Optional switch-node snubber with R8. Tuning only,GRM1555C1H331JA01D,Suggested
 C15,1,Fit,3.3nF,,C_0603_1608Metric,U5 dVdt. 3.3 nF 50 V X7R 5%. Check the loaded startup ramp on TP2 and TP4.,CC0603JRX7R9BB332,Suggested
 C16,1,Fit,1uF,,C_0603_1608Metric,"U5 input bypass. X5R or X7R, >=10 V, 10%",CL10A105KO8NNNC,Suggested
-C17,1,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,Series damping with R16 across the battery. Target >=47 uF effective at 4.2 V. Verify bias curve,GRM31CR61A107ME05L,Design
+"C17, C23",2,Fit,100uF 10V,GRM31CR61A107ME05L,C_1206_3216Metric,"Parallel pair. Verify at least 47 uF combined at 4.2 V. Legacy part, check stock and bias before ordering.",GRM31CR61A107ME05L,Design
 "C2, C3",2,Fit,22uF,CL10A226MO7JZNC,C_0603_1608Metric,U1 output. Verify combined effective value at bias. TI range 4-1000 uF including matrix. Aligned PWM model needs 7.35 uF at the high voltage corner for 0.20 V droop. Verify loop stability and ripple.,CL10A226MO7JZNC,Design
 C4,1,Fit,10uF,,C_0603_1608Metric,"3.3 V reservoir near U4. X5R or X7R, >=10 V, 10%",0603X106K160NT,Suggested
 C5,1,Fit,100nF,,C_0603_1608Metric,"U4 regulator bypass. X7R, >=2 V, 10%, MPU REGOUT",GRM188R71H104KA93D,Suggested
@@ -27,7 +27,7 @@ R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,U5 upper overvoltage divider. 0.1%,RT040
 R11,1,Fit,10k 0.1%,,R_0402_1005Metric,U5 lower overvoltage divider. 0.1%,RT0402BRD0710KL,Suggested
 R12,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,"U5 boost input current limit. 1%, 0.78 A nominal for full-brightness compass frames",RC0603FR-072K7L,Suggested
 "R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"R13 boost input, R14 XIAO battery and charger, R15 U2 and matrix supply. Isolation jumper, >=1 A",RC0603JR-070RL,Suggested
-R16,1,Fit,0.22R pulse,RCWE0805R220FKEA,R_0805_2012Metric,"Damps battery insertion with C17. Vishay 0805, 1%, 0.25 W at 70 C. Check 3.94 V peak at 14.03 us equivalent, bounce and drift. Pulse change criterion 1% of initial R + 0.5 mOhm. Guide pp. 13 and 15.",RCWE0805R220FKEA,Candidate
+"R16, R22",2,Fit,0.12R pulse,RCWE0805R120FKEA,R_0805_2012Metric,"Series pair, 0.24 ohm total. Hold for pulse voltage and bounce qualification. See guide pp. 13 and 15.",RCWE0805R120FKEA,Candidate
 R17,1,Fit,100R,,R_0603_1608Metric,Matrix data series resistor on V4. 1% unless specified,RC0603FR-07100RL,Suggested
 "R2, R6, R7, R18",4,Fit,100k,,R_0603_1608Metric,"R2 lower feedback, R6 and R7 battery divider, R18 data pull-down. 1% unless specified",RC0603FR-07100KL,Suggested
 R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified,RC0603FR-071KL,Suggested

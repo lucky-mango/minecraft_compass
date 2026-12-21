@@ -35,7 +35,7 @@ def check_bom():
         "C12": "220pF", "C15": "3.3nF", "R6": "100k", "R7": "100k",
         "C1": "10uF", "C11": "100nF",
         "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
-        "R12": f"{R12_OHMS / 1000:g}k", "R16": "0.22R pulse", "C16": "1uF", "C17": "100uF 10V",
+        "R12": f"{R12_OHMS / 1000:g}k", "R16": "0.12R pulse", "R22": "0.12R pulse", "C23": "100uF 10V", "C16": "1uF", "C17": "100uF 10V",
         "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
         "U2": "SN74AHCT1G125DBVR", "U6": "TCM809LENB713",
         "C2": "22uF", "C3": "22uF", "C18": "100nF", "C20": "100nF",
@@ -46,12 +46,12 @@ def check_bom():
 
 
 def plug_cases():
-    return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [47, 100], [0.22]))
+    return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [48, 200], [0.24]))
 
 
 def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None):
     # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
-    # shunts the series R16/C17 branch. R13 is fitted. Ignore XIAO, eFuse
+    # shunts the series R16 + R22 and C17 || C23 branch. R13 is fitted. Ignore XIAO, eFuse
     # turn-on, protection cutoff, contact bounce and capacitor parasitics.
     # Time in us, L in uH, C in uF, R in ohms and energy in uJ.
     r, inductance, c16, c17, r16 = np.array(plug_cases() if cases is None else cases).T
@@ -114,5 +114,5 @@ if __name__ == "__main__":
     peak = hotplug(5)
     np.testing.assert_allclose(peak, hotplug(10), rtol=0.001)
     print(f"{peak.shape[1]} hypothetical steps. Peak BAT {peak[1].min():.3f} to {peak[1].max():.3f} V")
-    print(f"Max lead current {peak[0].max():.2f} A, R16 energy {peak[3].max():.1f} uJ over 200 us")
+    print(f"Max lead current {peak[0].max():.2f} A, resistor pair energy {peak[3].max():.1f} uJ over 200 us")
     print(f"Max R16 branch current {peak[4].max():.2f} A during the simulated edge")

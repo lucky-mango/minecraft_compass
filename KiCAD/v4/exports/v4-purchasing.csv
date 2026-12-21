@@ -23,7 +23,7 @@ C10,1,Suggested,Samsung,CL10A475MO8NNNC,4.7 µF · QMC pin 10,0603 · 16 V X5R �
 C11,1,Suggested,Samsung,CL05B104KO5NNNC,100 nF · U1 input bypass,0402 · 16 V X7R · 10%,Robu,Cart / search,,,,,https://robu.in/?s=CL05B104KO5NNNC&post_type=product,5
 C15,1,Suggested,Yageo,CC0603JRX7R9BB332,3.3 nF · U5 ramp timing,0603 · 50 V X7R · 5%,Robu,Check MOQ,,,0.18,,https://robu.in/product/cc0603jrx7r9bb332-yageo-cap-ceramic-0-0033uf-50v-x7r-5-pad-smd-0603-125c-t-r/,5
 C16,1,Suggested,Samsung,CL10A105KO8NNNC,1 µF · eFuse input,0603 · 16 V X5R · 10%,Robu,Cart / search,,,,,https://robu.in/?s=CL10A105KO8NNNC&post_type=product,5
-C17,1,Design,Murata,GRM31CR61A107ME05L,100 µF · damping branch,1206 · 10 V X5R · 20%,LCSC,Recheck,5,5,31.662,158.31,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html,5
+C17 C23,2,Design,Murata,GRM31CR61A107ME05L,100 µF each · parallel,1206 · 10 V X5R · 20%,LCSC,Legacy / verify stock,,,,,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html,5
 C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 10%,element14 IN,Check stock,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408,5
 R1,1,Suggested,Yageo,RC0603FR-07732KL,732 kΩ · upper feedback,0603 · 1% · 100 mW,LionCircuits,Check MOQ,,,,,https://www.lioncircuits.com/parts/RC0603FR-07732KL,6
 R2 R6 R7 R18,4,Suggested,Yageo,RC0603FR-07100KL,"100 kΩ · FB, ADC, data bias",0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100KL&post_type=product,6
@@ -34,7 +34,7 @@ R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% �
 R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,Robu,Cart / search,,,,,https://robu.in/?s=RT0402BRD0710KL&post_type=product,6
 R12,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · U5 current limit,0603 · 1% · 100 mW,element14 IN,Recheck,10,10,1.34,13.40,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,6
 R13 R14 R15,3,Suggested,Yageo,RC0603JR-070RL,0 Ω · isolation links,0603 · jumper · require ≥1 A,Robu,Cart / search,,,,,https://robu.in/?s=RC0603JR-070RL&post_type=product,6
-R16,1,Candidate,Vishay Dale,RCWE0805R220FKEA,0.22 Ω · damping,0805 · 1% · 250 mW,element14 IN,Bench check,10,10,46.90,469.00,https://in.element14.com/vishay/rcwe0805r220fkea/current-sense-res-0r22-1-250-mw/dp/1838638,"6, 13, 15"
+R16 R22,2,Candidate,Vishay Dale,RCWE0805R120FKEA,0.12 Ω each · series,0805 · 1% · 250 mW,Mouser IN,Hold for voltage,1,2,29.62,59.24,https://www.mouser.in/en/ProductDetail/Vishay-Dale/RCWE0805R120FKEA?qs=iXYFI82YUcXBxGC00%2FR2Kg%3D%3D,"6, 13, 15"
 R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · V4 data output,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100RL&post_type=product,6
 R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-071KL&post_type=product,6
 R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Use R12 pack,10,0,1.34,0.00,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,6

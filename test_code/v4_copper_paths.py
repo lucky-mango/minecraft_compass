@@ -97,5 +97,5 @@ if __name__ == '__main__':
     for cap, signals in pairs.items():
         print(cap, *(f'{pin}: {d:.2f}/{l:.2f} mm ({v} vias)' for i,pin in enumerate(signals,1)
                        for d,l,v in [length(pin,cap+'.'+str(i))]),flush=True)
-    for a,b in [('IC1.11','C8.2'),('IC1.9','C21.2'),('IC1.9','C10.2'),('U1.5','L1.2'),('IC1.4','C8.1'),('U5.8','C16.2'),('R16.2','C17.1')]:
+    for a,b in [('IC1.11','C8.2'),('IC1.9','C21.2'),('IC1.9','C10.2'),('U1.5','L1.2'),('IC1.4','C8.1'),('U5.8','C16.2'),('R16.2','R22.1'),('R22.2','C17.1'),('R22.2','C23.1')]:
         print(a,b,length(a,b))

@@ -37,16 +37,24 @@ def check_parts(netlist, positions):
     parts = {c.get("ref"): c for c in ET.parse(netlist).findall("components/comp")}
     titles = ET.parse(EXPORTS / "v4-assembly.svg").findall(".//{*}title")
     probes = {f"TP{i}" for i in range(1, 8)}
-    assert set(parts) == set(bom) | probes and len(parts) == 60
+    assert set(parts) == set(bom) | probes and len(parts) == 62
     assert set(bom) == set(orders) == {t.text.split()[0] for t in titles}
-    assert len(titles) == len(bom) == 53
+    assert len(titles) == len(bom) == 55
     assert rows(positions) == rows(EXPORTS / "v4-positions.csv")
     fitted = {r["Ref"] for r in rows(positions) if r["Side"] == "top"}
-    assert len(fitted) == len(rows(positions)) == 51
+    assert len(fitted) == len(rows(positions)) == 53
     assert set(bom) - fitted == {"C13", "R8"}
     assert "R3" not in parts
     nets = {(node.get("ref"), node.get("pin")): net.get("name")
             for net in ET.parse(netlist).findall("nets/net") for node in net.findall("node")}
+    assert nets["R16", "1"] == "/BAT"
+    assert nets["R16", "2"] == nets["R22", "1"] == "/MID"
+    assert nets["R22", "2"] == nets["C17", "1"] == nets["C23", "1"] == "/DAMP"
+    assert nets["C17", "2"] == nets["C23", "2"] == "/GND"
+    for ref in ("R16", "R22"):
+        assert bom[ref]["Order code"] == "RCWE0805R120FKEA"
+    for ref in ("C17", "C23"):
+        assert bom[ref]["Order code"] == "GRM31CR61A107ME05L"
     assert nets["U4", "9"] == nets["U4", "18"] == "/GND"
     assert nets["R6", "1"] == nets["R7", "2"] == nets["U3", "1"] == "/ADC"
     assert nets["R6", "2"] == "/GND" and nets["R7", "1"] == "/CELL"

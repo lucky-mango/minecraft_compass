@@ -13,7 +13,7 @@ from v4_power_check import check_bom
 from v4_r16_pulse import compare
 
 EXPORTS = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports"
-NOMINAL = 0.220
+NOMINAL = 0.120
 
 
 def endpoints():
@@ -32,11 +32,11 @@ def main():
     check_bom()
     with (EXPORTS / "v4-BOM.csv").open(encoding="utf-8-sig") as f:
         assert [r["Part number"] for r in csv.DictReader(f)
-                if r["References"] == "R16"] == ["RCWE0805R220FKEA"]
+                if r["References"] == "R16, R22"] == ["RCWE0805R120FKEA"]
     corners = list(endpoints())
     harness = list(product([0.025, 0.05, 0.15, 0.30], [0.1, 0.5, 1.0],
-                           [0.5, 1, 1.1], [47, 100, 120]))
-    cases = [(*h, resistance) for _, _, resistance in corners for h in harness]
+                           [0.5, 1, 1.1], [48, 200, 240]))
+    cases = [(*h, 2 * resistance) for _, _, resistance in corners for h in harness]
     data = compare(cases, 5)
     np.testing.assert_allclose(data, compare(cases, 10), rtol=0.001)
     with (EXPORTS / "v4-r16-drift.csv").open("w", newline="", encoding="utf8") as f:

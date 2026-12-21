@@ -12,7 +12,7 @@ import numpy as np
 
 from v4_transient import KI, BOOST, FUSE, adapt, library, deck, simulate
 
-# Revision, lead ohm, lead uH, effective Cin uF, effective C17 uF, max timestep ns, test.
+# Revision, lead ohm, lead uH, effective Cin uF, effective uF per C17 and C23, max timestep ns, test.
 V3 = (3, .025, 1, 5, 0)
 V4 = (4, .025, 1, 5.1, 30)
 NOMINAL = (4, .15, .5, 10.1, 100)
@@ -35,7 +35,7 @@ def circuit(version, r, l, cin, bulk, step, test):
     d = d.replace("100u 4.2", "1u 4.2").replace(
         "Vsense cell bat 0", f"Vsense cell lead 0\nRlead lead cable {r}\nLlead cable bat {l}u")
     if version == 4:
-        d = d.replace("C16 bat 0 1u", f"C16 bat 0 1u\nR16 bat damp .22\nC17 damp 0 {bulk}u")
+        d = d.replace("C16 bat 0 1u", f"C16 bat 0 1u\nR16 bat mid .12\nR22 mid damp .12\nC17 damp 0 {bulk}u\nC23 damp 0 {bulk}u")
     else:
         d = d[:d.index("R10 bat")] + "Vtie bat vin 0\n" + d[d.index("C1 vin"):]
         d = d.replace("R9 vin en 47k", "Ven vin en 0")
@@ -91,7 +91,7 @@ def run(job):
 
 def report(rows):
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow("board lead_ohm lead_uH Cin_uF C17_uF dt_ns test status BAT_max_V VIN_min_V "
+    writer.writerow("board lead_ohm lead_uH Cin_uF each_C17_C23_uF dt_ns test status BAT_max_V VIN_min_V "
                     "VIN_max_V OUT_max_V SW_min_V SW_max_V source_peak_A L1_peak_A source_tail_A".split())
     for case, row in zip(CASES, rows, strict=True):
         writer.writerow([*case, *row])

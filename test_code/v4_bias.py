@@ -12,20 +12,20 @@ def biased_c17(voltage, scale):
     # Use the small-signal curve as differential C. See KiCAD/v4/verification.
     volts = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.2, 4.5, 5, 6, 8, 10]
     uf = [93, 89, 80, 69, 59, 49, 42, 36, 32, 30, 28, 25, 21, 15, 11]
-    return np.interp(np.abs(voltage), volts, uf) * scale / 100
+    return np.interp(np.abs(voltage), volts, uf) * 2 * scale / 100  # C17 and C23 in parallel
 
 
 def bias_screen():
     # The fourth field is percent of the typical curve when using biased_c17.
     cases = list(product([0.025, 0.05, 0.15, 0.30], [0.1, 0.5, 1.0],
-                         [0.5, 1, 1.1], [80, 100, 120], [0.2178, 0.22, 0.2222]))
+                         [0.5, 1, 1.1], [80, 100, 120], [0.2376, 0.24, 0.2424]))
     peaks = hotplug(5, cases, 400, biased_c17)
     np.testing.assert_allclose(peaks, hotplug(10, cases, 400, biased_c17), rtol=0.001)
     r16 = np.array(cases)[:, 4]
     print(len(cases), "C17 curve cases. 80/100/120 percent are sensitivities only.")
-    print("C17 at 4.2 V (uF)", biased_c17(4.2, np.array([80, 100, 120])))
-    print("Max BAT V, branch A, resistor W, energy uJ",
-          peaks[1].max(), peaks[4].max(), (peaks[4]**2 * r16).max(), peaks[3].max())
+    print("C17 + C23 at 4.2 V (uF)", biased_c17(4.2, np.array([80, 100, 120])))
+    print("Max BAT V, branch A, each resistor W, each energy uJ",
+          peaks[1].max(), peaks[4].max(), (peaks[4]**2 * r16).max()/2, peaks[3].max()/2)
     for scale in [80, 100, 120]:
         group = np.flatnonzero(np.array(cases)[:, 3] == scale)
         worst = group[peaks[1, group].argmax()]

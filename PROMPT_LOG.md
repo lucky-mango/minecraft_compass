@@ -261,3 +261,13 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work.** Added a fabrication ZIP connectivity checker, numbered rear map and measurements for 77 vias. Preserved the local C11 to C1 ground trace adjustment, refreshed the fabrication files, copper map and thermal measurements. No vias needed changing.
 
 **Checks.** The 33 GND vias, including 27 in the same positions as on the rear-ground revision, contact ground on both layers. The closest rear ground via to LED5 clears it by 0.3812 mm. Verified the 19 via nets by physical copper connectivity and rejected a deliberately bridged test case in memory. A fresh refill, ERC, DRC, schematic parity and all 11 release file comparisons passed. Actual production and assembly quality remain untested.
+
+## 2026-12-21 · Revise V4 input damping and evaluate pulse limits
+
+**Request.** Resolve the C17 bias and R16 repetitive pulse concerns before ordering, then implement the proposed input revision.
+
+**Work.** Split the damping branch across R16 and R22 in series at 0.12 Ω each and C17 and C23 in parallel at 100 µF each. Kept the board outline, holes, battery slot, modules, sensors, connectors and boost layout fixed. Adjusted nearby tracks, placement and five vias. Refreshed the schematic, board, guide, BOMs, fabrication and 3D files, assembly map and test reports. The original Excel file was open. Saved V4_BOM_Input_Revision.xlsx separately from the last saved checklist with its 92 checkbox controls preserved.
+
+**Checks.** ERC, DRC, parity, silk clearance, matrix DRC, 77 vias on 19 nets, refill and 11 fabrication comparisons passed. STEP import found 342 valid solids with source model warnings at U2 and U6. No enclosure fit check. Ran 324 bias cases, 324 fixed capacitance pulse cases, 756 drift cases, 432 contact bounce cases, the data input deck, 75 LED load cases and the firmware host checks. All nine V4 switching runs completed. Four V3 attempts failed to converge but alternate steps covered all 14 distinct scenarios. The bias model BAT peak fell from 5.007 to 4.420 V.
+
+**Hold.** At 1% duty 261 of 324 fixed capacitance cases met both power criteria. Verify the 2.054 V resistor pulse against Vishay's voltage limit or redesign. Confirm sourcing and at least 47 µF combined under bias, temperature and aging. Investigate the 5.379 V simulated output peak. No hardware tests or manufacturer confirmation. Hold orders, fabrication and battery connection. See [the qualification record](KiCAD/v4/verification/reconnect.md).

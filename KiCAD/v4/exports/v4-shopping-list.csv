@@ -19,7 +19,7 @@ SM02B-SRSS-TB(LF)(SN),J3,1,PCB,SH · 2 pins · 1 mm · right angle,Robu,Recheck,
 SM03B-SRSS-TB(LF)(SN),J1,1,PCB,SH · 3 pins · 1 mm · right angle,Robu,Recheck,https://robu.in/product-category/male-pin-connector/
 TPS61023DRLR,U1,1,PCB,SOT-563 · 1 MHz · 5 V rail,Robu,Stock,https://robu.in/product/tps61023drlr-texas-instruments-boost-type-adjustable-2-2v5-5v-3a-500mv5-5v-sot-563-dc-dc-converters-rohs/
 CL10A475MO8NNNC,C10,1,PCB,0603 · 16 V X5R · 20%,Evelta,Request quote,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
-GRM31CR61A107ME05L,C17,1,PCB,1206 · 10 V X5R · 20%,LCSC,Recheck,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html
+GRM31CR61A107ME05L,C17 C23,2,PCB,1206 · 10 V X5R · 20%,LCSC,Legacy / check bias and stock,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html
 RC0603FR-07732KL,R1,1,PCB,0603 · 1% · 100 mW,LionCircuits,Check MOQ,https://www.lioncircuits.com/parts/RC0603FR-07732KL
 RT0402BRD0731K6L,R10,1,PCB,0402 · 0.1% · 62.5 mW,LionCircuits,Check MOQ,https://www.lioncircuits.com/parts/RT0402BRD0731K6L
 MPU-6050,U4,1,PCB,QFN-24 · 4 × 4 mm · 3.3 V,Microplacer,Limited,https://lcscindia.com/part/MPU-6050
@@ -32,7 +32,7 @@ RDNA-C40.3,D2,1,PCB,0402 · R20 from GPIO5,RoboticsDNA,Stock,https://roboticsdna
 CL10B103KB8NNNC,C22,1,PCB,0603 · 50 V X7R · 10%,element14 IN,Check stock,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408
 GRM188R71H224KAC4D,C9,1,PCB,0603 · 50 V X7R · 10%,element14 IN,50 V alternate,https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525
 RC0603FR-072K7L,R12 R21,2,PCB,0603 · 1% · 100 mW,element14 IN,Recheck,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
-RCWE0805R220FKEA,R16,1,PCB,0805 · 1% · 250 mW,element14 IN,Bench check,https://in.element14.com/vishay/rcwe0805r220fkea/current-sense-res-0r22-1-250-mw/dp/1838638
+RCWE0805R120FKEA,R16 R22,2,PCB,0805 · 1% · 250 mW,Mouser IN,Hold for voltage,https://www.mouser.in/en/ProductDetail/Vishay-Dale/RCWE0805R120FKEA?qs=iXYFI82YUcXBxGC00%2FR2Kg%3D%3D
 SN74AHCT1G125DBVR,U2,1,PCB,SOT-23-5 · DBV · 0.95 mm,element14 IN,Stock,https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389
 TCM809LENB713,U6,1,PCB,SOT-23B · 4.63 V · active low,element14 IN,Stock,https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744
 WLY103443,Pack,1,Accessory,1500 mAh · 3.7 V · 4.2 V full,Robu,Recheck,https://robu.in/product-category/single-cell-micro-lipo-battery/
