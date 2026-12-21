@@ -50,28 +50,30 @@ def plug_cases():
     return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [55, 200], [0.25]))
 
 
-def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None):
-    # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
-    # shunts the parallel resistor bank in series with the and C17 || C23 branch. R13 is fitted. Ignore XIAO, eFuse
+def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None, rise_us=0):
+    # Ideal 4.2 V step or linear ramp through the lead. At BAT, C16
+    # shunts the resistor bank in series with C17 || C23. R13 is fitted. Ignore XIAO, eFuse
     # turn-on, protection cutoff, contact bounce and capacitor parasitics.
     # Time in us, L in uH, C in uF, R in ohms and energy in uJ.
     r, inductance, c16, c17, r16 = np.array(plug_cases() if cases is None else cases).T
     dt = step_ns / 1000
 
-    def derivative(state):
+    def derivative(state, time_us):
         current, bat, reservoir, _ = state
         branch = (bat - reservoir) / r16
         capacitance = c17 if c17_curve is None else c17_curve(reservoir, c17)
-        return np.array([(4.2 - current * r - bat) / inductance,
+        source = 4.2 * min(time_us / rise_us, 1) if rise_us else 4.2
+        return np.array([(source - current * r - bat) / inductance,
                          (current - branch) / c16, branch / capacitance, branch**2 * r16])
 
     state = np.zeros((4, len(r)))
     peak = np.zeros((5, len(r)))
-    for _ in range(round(duration_us / dt)):
-        k1 = derivative(state)
-        k2 = derivative(state + dt * k1 / 2)
-        k3 = derivative(state + dt * k2 / 2)
-        k4 = derivative(state + dt * k3)
+    for index in range(round(duration_us / dt)):
+        t = index * dt
+        k1 = derivative(state, t)
+        k2 = derivative(state + dt * k1 / 2, t + dt / 2)
+        k3 = derivative(state + dt * k2 / 2, t + dt / 2)
+        k4 = derivative(state + dt * k3, t + dt)
         state += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
         np.maximum(peak[:4], state, out=peak[:4])
         np.maximum(peak[4], np.abs(state[1] - state[2]) / r16, out=peak[4])

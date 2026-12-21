@@ -1,6 +1,16 @@
-# V4 power qualification · 21 December 2026
+# V4 power qualification · 22 December 2026
 
 **Prototype only.** A typical TPS61023 met the requested window in simulation. The fixed divider failed the high reference sensitivity. There are no physical measurements. Hold production and live battery connection.
+
+## Bench supply and acceptance limits
+
+Connect J3 with the bench supply off and USB disconnected. Start with R14 and R15 isolated. Use a current-limited programmable supply with a linear 0 to 4.2 V rise over 10 ms. Verify the ramp at J3. A switch or direct battery insertion can still produce a fast edge.
+
+Run `python -B test_code/v4_qualification.py` from the repository root. Across 108 passive ramp cases the maximum lead current was 100.93 mA, BAT reached 4.201 V and the whole damping bank absorbed at most 14.91 µJ over 11 ms. The 50 and 100 ns integrations agreed within 0.1%. This excludes active loads. If U5 simultaneously draws 847 mA, only about 52 mA remains for other paths against the 1 A connector rating. Measure total current, startup, recovery and temperature after reconnecting each branch with power off. The ramp requires an external source. Direct battery connection remains unqualified.
+
+The same script checks saved switching results at 3.1, 3.7 and 4.2 V. For the stricter test of every TP4 sample during the final 200 µs of load, 0/12 fixed endpoint cases and 11/12 adjusted cases fit 4.90–5.10 V. The 73.2 kΩ high-reference proxy at 3.1 V with direct load reached 5.10338 V. This peak alone cannot establish a DC error. Measure the settled mean and ripple separately at TP4 and J1. Include instrument uncertainty in the limits.
+
+Even ideal fixed feedback gain would need to be at least 4.90/0.580 = 8.4483 and at most 5.10/0.610 = 8.3607 for the full PWM specification. Those intervals do not overlap. Select R1 per prototype only after measuring loaded DC. A guaranteed ±0.10 V across unscreened units requires tighter regulation.
 
 ## Choosing R1
 
@@ -10,7 +20,7 @@ Start with 75 kΩ and 10.2 kΩ (R1 and R2, 0603, 0.1%). Keep C12 open. C2 and C3
 |---|---|
 | [15 current configurations](rail.csv) | All inside 4.80–5.20 V. Combined range 4.87879–5.14847 V. TP4 settled to 4.99364–5.09348 V in the last 200 µs of the applied load. |
 | [12 endpoint sensitivities](rail-corners.csv) | Six within limits. All six high-reference cases exceeded 5.20 V. Overall range 4.80026–5.24032 V. |
-| [12 adjusted endpoint sensitivities](rail-trim.csv) | All 12 adjusted cases passed, 4.87992–5.13692 V. This requires selecting R1 for each tested unit. |
+| [12 adjusted endpoint sensitivities](rail-trim.csv) | All 12 met the 4.80–5.20 V limits, spanning 4.87992–5.13692 V. This requires selecting R1 for each tested unit. |
 
 ![Comparison of calculated rail limits](voltage-window.png)
 
