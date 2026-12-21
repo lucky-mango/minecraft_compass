@@ -4,6 +4,14 @@
 
 **Read the [20 December verification report](verification/README.md) before ordering.** The PCB passes the KiCad checks. C17 falls short of the 47 µF target on its typical bias curve. The 5 V rail needs a light-load check with C12 fitted and open. Review the MPU6050 ground return before production. The PDF and BOM describe the existing prototype.
 
+## Copper revision · 21 December 2026
+
+[Inspect the current copper map](verification/planes.png) with both sides viewed from above. The only front fill is GND. The rear power pours are 3.3 V and LED5 after R15. Local rear ground returns include the area under U1 required by the [TI layout guidance](../../Datasheets/tps61023.pdf#page=18). R15 still isolates V5 from LED5.
+
+TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Ground uses thermal relief where practical. Nearby copper limits some pads to two or three spokes. The battery slot ground, critical power pads, vias and constrained IC pads retain solid connections. A blanket thermal setting left just one spoke at the slot on each layer.
+
+The refreshed [manufacturing ZIP](exports/v4-Gerbers.zip) includes 76 vias and two battery drills. The older verification figures, assembly renders, guide illustrations and STEP predate this change. Use the board and current map for copper and drill locations. Earlier electrical qualification concerns still apply.
+
 ## Full-brightness needle · 19 December 2026
 
 **Fit 2.7 kΩ at R12 before using brightness 255/255.** The 25 compass patterns retain their original colours and pixel positions. On a board with 4.42 kΩ at R12, keep the previous firmware or set BRIGHTNESS to 50 and rebuild. The 56-pixel full-white pattern exceeds the design budget. The [R12 and R21 parts](https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530) are identical 0603, 1%, 100 mW resistors. One 10-piece pack covers both positions on five boards.
@@ -56,7 +64,7 @@ The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each ma
 
 All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
 
-The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Local VIN and V5 pours and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
+The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Widened local VIN and V5 traces and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
 ## Passive sizes and placement
 
@@ -151,7 +159,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 KiCad 9.0.4 ERC, DRC, schematic parity and an additional 0.10 mm silk clearance check passed. Of 60 footprints, 54 retain the previous placement and pad geometry. C5, C9, C12, C15, C22 and R19 have updated footprints, stencil or placement. The 106 tracks on BAT, BAT_F, CELL, VIN, V5, SW, EN and FB match the previous routes. Verify the internal plated slot with the fabricator and check startup and transients on hardware.
 
-### Release check · 20 December 2026
+### Historical release check · 20 December 2026
 
 Run `python test_code/v4_release_check.py` from the repository root with KiCad 9.0.4 on PATH. On Windows supply `--cli "C:/Program Files/KiCad/9.0/bin/kicad-cli.exe"` if needed. The check uses temporary files. It compares the current schematic, BOM, orders, SVG references, placements and fresh fabrication outputs with the release ZIP. It also runs ERC, DRC and schematic parity. It ignores export dates.
 

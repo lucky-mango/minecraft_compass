@@ -235,3 +235,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 **Work and checks.** Reproduced a precharge time-step collapse. Added opt-in ngspice settings, stricter trace validation and a TP2 startup metric. Preserved the baseline and recorded [25 replay attempts](KiCAD/v4/verification/startup-replay.csv) covering the ten interrupted cases and three controls. Verified the generated decks, rejected incomplete traces and checked case coverage. Nine cases completed under both settings. The 3.1 V, 49.6 µF stress case completed only with 0.1 fF shunts and a 10 ns step limit. All 30 scenarios now have a complete trace under at least one setting.
 
 **Open findings.** The sensitive run shows a 0.454 V TP2 dip. For the 3.7 V wired case the modeled remote peak was 5.305 V with C12 fitted and 5.123 V open. Verify on hardware before choosing C12. The previous C17, R16 and sensor-return concerns remain. PCB and fabrication data unchanged.
+
+## 2026-12-21 · Restore front ground and rear power pours
+
+**Request.** Check suspected VIN shorts and irregular pad connections on both sides. Follow V3's front ground and split rear power arrangement.
+
+**Work.** Preserved local routing edits and the latest ground via move. Replaced the small front power pours with widened tracks. Split rear power between V3V3 and LED5 after R15 and retained local return areas. Adjusted the rear DATA bend, added five vias and moved one ground stitch. Added thermal relief where practical and retained critical solid connections. Refreshed Gerbers, drills, ZIP and layer diagram.
+
+**Checks.** ERC, DRC and parity passed. VIN pads clear ground by at least 0.18 mm on both layers. All Gerber fill polygons matched the saved board. Verified four spokes at TP5 through TP7 and 78 drill hits. C6 return estimate improved from 18.20 to 11.23 mm. No new bench qualification. Existing STEP and rendered illustrations predate this revision. Automatic review blocked the 3D and PDF tool retry due to the usage limit.
