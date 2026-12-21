@@ -1,20 +1,20 @@
 # Compact V4 verification · 21 December 2026
 
-**Start with the [revised battery network](reconnect.md).** Assembly remains on hold for the resistor pulse voltage, capacitor sourcing and output transient tests. Earlier simulations below retain their original test conditions.
+**Start with the [revised battery network](reconnect.md).** Assembly remains on hold for the reference spread and physical pulse, thermal and stability checks. Earlier simulations below retain their original test conditions.
 
 ## Via audit · 21 December 2026
 
-**No bare-board short between GND and either 5 V net.** The [numbered rear view](vias.png) uses the front-view coordinate system. The [77-row audit](vias.csv) lists the copper touching each via, its nearest other net on each layer and rear power clearances. All 33 GND vias contact ground fill on both sides. They still join ground regions across the board. No via removal was needed.
+**No bare-board short between GND and either 5 V net.** The [numbered rear view](vias.png) uses the front-view coordinate system. The [80-row audit](vias.csv) lists the copper touching each via, its nearest other net on each layer and rear power clearances. All 34 GND vias contact ground fill on both sides. They still join ground regions across the board. No via removal was needed.
 
 | Rear power net | Closest ground via | X, Y in mm | Via edge to power copper |
 |---|---:|---:|---:|
-| LED5 after R15 | 65 | 113.95, 56.95 | 0.3812 mm |
-| V5 before R15 | 45 | 107.35, 59.35 | 1.6500 mm |
-| V3V3 | 69 | 115.35, 49.45 | 0.3605 mm |
+| LED5 after R15 | 68 | 113.95, 56.95 | 0.3812 mm |
+| V5 before R15 | 47 | 107.35, 59.35 | 1.2337 mm |
+| V3V3 | 72 | 115.35, 49.45 | 0.3605 mm |
 
 The measurements start at each via's outer copper edge. Ground fill can extend beyond that edge, so the actual etched gap between pours can be narrower. Across all vias the minimum distance to another net was 0.1500 mm on the front and 0.1703 mm on the rear. The project minimum is 0.15 mm. KiCad checked the entire layout with no DRC exclusions. An independent refill matched all via results.
 
-Run `python test_code/v4_via_audit.py` from the repository root with Shapely 2 and Python 3.11 or newer. The [checker](../../../test_code/v4_via_audit.py) reads both copper files and the mixed drill file from the fabrication ZIP. It checks via positions, diameters, drills and net labels against the saved board. It first joins touching copper shapes and plated holes by geometry, then checks the labels on each connected group. All 19 nets containing vias were continuous. An in-memory bridge between via 65 and LED5 triggered a short failure as expected. No test bridge was written to the board or ZIP.
+Run `python test_code/v4_via_audit.py` from the repository root with Shapely 2 and Python 3.11 or newer. The [checker](../../../test_code/v4_via_audit.py) reads both copper files and the mixed drill file from the fabrication ZIP. It checks via positions, diameters, drills and net labels against the saved board. It first joins touching copper shapes and plated holes by geometry, then checks the labels on each connected group. All 20 nets containing vias were continuous. An in-memory bridge between via 68 and LED5 triggered a short failure as expected. No test bridge was written to the board or ZIP.
 
 The refreshed ZIP includes the revised input network and the previous ground correction between C11 and C1. Both pads still have three ground connections. ERC, DRC, schematic parity and the 11-file release comparison passed. These checks cover design data. Inspect and measure the assembled board before applying power.
 

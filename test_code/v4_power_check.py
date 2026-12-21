@@ -32,10 +32,11 @@ def check_bom():
         values = {ref.strip(): row["Value"] for row in csv.DictReader(f)
                   if row["Assembly"] == "Fit" for ref in row["References"].split(",")}
     for ref, expected in {
-        "C12": "220pF", "C15": "3.3nF", "R6": "100k", "R7": "100k",
+        "C24": "22uF", "C15": "3.3nF", "R6": "100k", "R7": "100k",
         "C1": "10uF", "C11": "100nF",
-        "R1": "732k", "R2": "100k", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
-        "R12": f"{R12_OHMS / 1000:g}k", "R16": "0.12R pulse", "R22": "0.12R pulse", "C23": "100uF 10V", "C16": "1uF", "C17": "100uF 10V",
+        "R1": "75k 0.1%", "R2": "10.2k 0.1%", "R10": "31.6k 0.1%", "R11": "10k 0.1%",
+        "R12": f"{R12_OHMS / 1000:g}k",
+        **{r: "1R HP" for r in ("R16", "R22", "R23", "R24")}, "C23": "100uF 10V", "C16": "1uF", "C17": "100uF 10V",
         "U1": "TPS61023DRLR", "U5": "TPS259573DSGR",
         "U2": "SN74AHCT1G125DBVR", "U6": "TCM809LENB713",
         "C2": "22uF", "C3": "22uF", "C18": "100nF", "C20": "100nF",
@@ -46,12 +47,12 @@ def check_bom():
 
 
 def plug_cases():
-    return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [48, 200], [0.24]))
+    return list(product([0.05, 0.15, 0.30], [0.1, 0.5, 1.0], [0.5, 1], [55, 200], [0.25]))
 
 
 def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None):
     # Ideal 4.2 V step through lead resistance and inductance. At BAT, C16
-    # shunts the series R16 + R22 and C17 || C23 branch. R13 is fitted. Ignore XIAO, eFuse
+    # shunts the parallel resistor bank in series with the and C17 || C23 branch. R13 is fitted. Ignore XIAO, eFuse
     # turn-on, protection cutoff, contact bounce and capacitor parasitics.
     # Time in us, L in uH, C in uF, R in ohms and energy in uJ.
     r, inductance, c16, c17, r16 = np.array(plug_cases() if cases is None else cases).T
@@ -79,11 +80,11 @@ def hotplug(step_ns, cases=None, duration_us=200, c17_curve=None):
 
 def compensation_and_ramp():
     # TI TPS61023 eq. 10. A zero near 1 kHz does not prove phase margin.
-    zero = 1 / (2 * np.pi * 732e3 * 220e-12)
-    print(f"C12 nominal zero {zero:.1f} Hz, tolerance-only range "
-          f"{zero/(1.01*1.05):.1f} to {zero/(0.99*0.95):.1f} Hz")
-    print("C2 + C3 at 5 V: ~13.68 uF typical from Samsung's bias curve. "
-          "49.6 uF including the matrix is the nameplate total only.")
+    zero = 1 / (2 * np.pi * 75e3 * 220e-12)
+    print(f"C12 not fitted. Optional 220 pF zero {zero:.1f} Hz, tolerance-only range "
+          f"{zero/(1.001*1.05):.1f} to {zero/(0.999*0.95):.1f} Hz")
+    print("C2 + C3 + C24 at 5 V: ~20.52 uF typical from Samsung's bias curve. "
+          "71.6 uF including the matrix is the nameplate total only.")
     # TPS2595 eq. 3. Isolate the passive C1 + C11 charging component.
     # Table 7.6 gives 10 V/ms typical at 3.3 V with 3300 pF and a 1 uF load.
     # No converter, matrix startup, temperature or DC bias model.
@@ -99,9 +100,9 @@ if __name__ == "__main__":
     check_bom()
     compensation_and_ramp()
     for mode, ref in [("PWM", 0.595), ("PFM", 0.601)]:
-        print(f"{mode} typical {ref * 8.32:.3f} V")
+        print(f"{mode} typical {ref * (1 + 75/10.2):.3f} V")
     for label, ratio, tol, low, high in [
-        ("V5 PWM", 7.32, 0.01, 0.580, 0.610),
+        ("V5 PWM", 75/10.2, 0.001, 0.580, 0.610),
         ("U5 OV rising", 3.16, 0.001, 1.13, 1.27),
     ]:
         k = (1 + tol) / (1 - tol)
@@ -114,5 +115,5 @@ if __name__ == "__main__":
     peak = hotplug(5)
     np.testing.assert_allclose(peak, hotplug(10), rtol=0.001)
     print(f"{peak.shape[1]} hypothetical steps. Peak BAT {peak[1].min():.3f} to {peak[1].max():.3f} V")
-    print(f"Max lead current {peak[0].max():.2f} A, resistor pair energy {peak[3].max():.1f} uJ over 200 us")
-    print(f"Max R16 branch current {peak[4].max():.2f} A during the simulated edge")
+    print(f"Max lead current {peak[0].max():.2f} A, bank energy {peak[3].max():.1f} uJ over 200 us")
+    print(f"Max bank current {peak[4].max():.2f} A during the simulated edge")

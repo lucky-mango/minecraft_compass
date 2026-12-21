@@ -13,7 +13,7 @@ D1,1,Design,Seller SKU,RDNA-B34.4,Green · V5 above threshold,0402 · R19 from U
 D2,1,Design,Seller SKU,RDNA-C40.3,Blue · motion sample,0402 · R20 from GPIO5,RoboticsDNA,Stock,100,100,0.2599,25.99,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product,4
 D3,1,Design,Seller SKU,RDNA-B34.2,Orange · field sample,0402 · R21 from GPIO20,RoboticsDNA,Stock,100,100,0.38,38.0,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product,4
 C1,1,Design,FH,0603X106K160NT,10 µF · VIN reservoir,0603 · 16 V X5R · 10%,Robu,Cart / search,,2,,,https://robu.in/?s=0603X106K160NT&post_type=product,5
-C2 C3,2,Design,Samsung,CL10A226MO7JZNC,22 µF each · 5 V output,0603 · 16 V X5R · 20%,Robu,Cart / search,,,,,https://robu.in/?s=CL10A226MO7JZNC&post_type=product,5
+C2 C3 C24,3,Design,Samsung,CL10A226MO7JZNC,22 µF each · 5 V output,0603 · 16 V X5R · 20%,Robu,Cart / search,,,,,https://robu.in/?s=CL10A226MO7JZNC&post_type=product,5
 C4,1,Suggested,FH,0603X106K160NT,10 µF · 3.3 V reservoir,0603 · 16 V X5R · 10%,Robu,With C1,,0,,0,https://robu.in/?s=0603X106K160NT&post_type=product,5
 C5,1,Suggested,Murata,GRM188R71H104KA93D,100 nF · MPU REGOUT,0603 · 50 V X7R · 10%,Robu,With C6,,0,,0,https://robu.in/?s=GRM188R71H104KA93D&post_type=product,5
 C6 C8 C18 C20 C21,5,Suggested,Murata,GRM188R71H104KA93D,100 nF · local bypass,0603 · 50 V X7R · 10%,Robu,Cart / verify,1,6,1.88,11.28,https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%25c2%25b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/,5
@@ -23,10 +23,11 @@ C10,1,Suggested,Samsung,CL10A475MO8NNNC,4.7 µF · QMC pin 10,0603 · 16 V X5R �
 C11,1,Suggested,Samsung,CL05B104KO5NNNC,100 nF · U1 input bypass,0402 · 16 V X7R · 10%,Robu,Cart / search,,,,,https://robu.in/?s=CL05B104KO5NNNC&post_type=product,5
 C15,1,Suggested,Yageo,CC0603JRX7R9BB332,3.3 nF · U5 ramp timing,0603 · 50 V X7R · 5%,Robu,Check MOQ,,,0.18,,https://robu.in/product/cc0603jrx7r9bb332-yageo-cap-ceramic-0-0033uf-50v-x7r-5-pad-smd-0603-125c-t-r/,5
 C16,1,Suggested,Samsung,CL10A105KO8NNNC,1 µF · eFuse input,0603 · 16 V X5R · 10%,Robu,Cart / search,,,,,https://robu.in/?s=CL10A105KO8NNNC&post_type=product,5
-C17 C23,2,Design,Murata,GRM31CR61A107ME05L,100 µF each · parallel,1206 · 10 V X5R · 20%,LCSC,Legacy / verify stock,,,,,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Murata-Electronics-GRM31CR61A107ME05L_C312983.html,5
+C17 C23,2,Design,Murata,GRM31CR61A107MEA8L,100 µF each · parallel,1206 · 10 V X5R · 20%,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/murata/grm31cr61a107mea8l/capacitor-mlc-100uf-10v-1206/dp/4537688,5
 C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 10%,element14 IN,Check stock,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408,5
-R1,1,Suggested,Yageo,RC0603FR-07732KL,732 kΩ · upper feedback,0603 · 1% · 100 mW,LionCircuits,Check MOQ,,,,,https://www.lioncircuits.com/parts/RC0603FR-07732KL,6
-R2 R6 R7 R18,4,Suggested,Yageo,RC0603FR-07100KL,"100 kΩ · FB, ADC, data bias",0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100KL&post_type=product,6
+R1,1,Suggested,Vishay,TNPW060375K0BEEA,75 kΩ · upper feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060375k0beea/res-75k-0-1-0-125w-thin-film-smd/dp/3975698,6
+R2,1,Suggested,Vishay,TNPW060310K2BEEA,10.2 kΩ · lower feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060310k2beea/res-10k2-0-1-0-125w-thin-film/dp/3975641RL,6
+R6 R7 R18,3,Suggested,Yageo,RC0603FR-07100KL,100 kΩ · ADC and data bias,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100KL&post_type=product,6
 R19,1,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · green D1,0603 · 1% · 100 mW,Robu,With R4,,0,,0,https://robu.in/?s=RC0603FR-074K7L&post_type=product,6
 R4 R5,2,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · I²C pull-ups,0603 · 1% · 100 mW,Robu,Cart / search,,3,,,https://robu.in/?s=RC0603FR-074K7L&post_type=product,6
 R9,1,Suggested,Yageo,RC0402FR-0747KL,47 kΩ · enable pull-up,0402 · 1% · 62.5 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0402FR-0747KL&post_type=product,6
@@ -34,11 +35,11 @@ R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% �
 R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,Robu,Cart / search,,,,,https://robu.in/?s=RT0402BRD0710KL&post_type=product,6
 R12,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · U5 current limit,0603 · 1% · 100 mW,element14 IN,Recheck,10,10,1.34,13.40,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,6
 R13 R14 R15,3,Suggested,Yageo,RC0603JR-070RL,0 Ω · isolation links,0603 · jumper · require ≥1 A,Robu,Cart / search,,,,,https://robu.in/?s=RC0603JR-070RL&post_type=product,6
-R16 R22,2,Candidate,Vishay Dale,RCWE0805R120FKEA,0.12 Ω each · series,0805 · 1% · 250 mW,Mouser IN,Hold for voltage,1,2,29.62,59.24,https://www.mouser.in/en/ProductDetail/Vishay-Dale/RCWE0805R120FKEA?qs=iXYFI82YUcXBxGC00%2FR2Kg%3D%3D,"6, 13, 15"
+R16 R22 R23 R24,4,Design,Vishay,CRCW08051R00FKEAHP,1 Ω each · parallel,0805 · 1% · 500 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/crcw08051r00fkeahp/res-1r-1-0-5w-0805-thick-film/dp/2614328,"6, 13, 15"
 R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · V4 data output,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100RL&post_type=product,6
 R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-071KL&post_type=product,6
 R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Use R12 pack,10,0,1.34,0.00,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,6
-C12,1,Suggested,Murata,GRM1885C1H221JA01D,220 pF · U1 feedforward,0603 · 50 V C0G · 5%,Robu,Cart / search,,,,,https://robu.in/?s=GRM1885C1H221JA01D&post_type=product,5
+C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · U1 feedforward,0603 · 50 V C0G · 5%,Robu,Do not fit,,0,,0,https://robu.in/?s=GRM1885C1H221JA01D&post_type=product,5
 C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,Evelta,Do not fit,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/,7
 R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,Evelta,Do not fit,,0,,0,https://evelta.com/passive-components/resistors/chip-smd-resistors/,7
 Pack,1,Accessory,WLY · verify plug,WLY103443,1S protected battery,1500 mAh · 3.7 V · 4.2 V full,Robu,Recheck,1,1,469,469,https://robu.in/product-category/single-cell-micro-lipo-battery/,7

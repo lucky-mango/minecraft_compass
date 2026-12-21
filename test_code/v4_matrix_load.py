@@ -51,7 +51,7 @@ def screen():
         peak = 56 * 0.7 + 16 * len(codes)
         for vin in (3.1, 3.7, 4.2):
             budget = matrix_budget_ma(vin)
-            high_v_budget = matrix_budget_ma(vin, 5.165)
+            high_v_budget = matrix_budget_ma(vin, 5.2)
             assert mean < high_v_budget, f"{page} exceeds the average budget at {vin} V"
             branch_ma = (mean + AUX_MA) * 5 / (vin * EFFICIENCY)
             charge = aligned_charge(codes, budget)
@@ -71,7 +71,7 @@ if __name__ == "__main__":
                          "aligned_peak_mA", "estimated_5V_budget_mA",
                          "aligned_deficit_uC", "effective_uF_for_200mV",
                          "estimated_boost_input_mean_mA", "J3_remaining_at_mean_mA",
-                         "budget_at_5V165_mA", "effective_uF_for_200mV_at_5V165"])
+                         "budget_at_5V2_mA", "effective_uF_for_200mV_at_5V2"])
         writer.writerows(rows)
     print("Worst aligned charge deficit at 5 V, by TP2 voltage")
     for vin in (3.1, 3.7, 4.2):

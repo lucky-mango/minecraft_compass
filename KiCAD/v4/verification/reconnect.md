@@ -1,67 +1,63 @@
-# V4 battery input and reconnect tests · 21 December 2026
+# V4 power qualification · 21 December 2026
 
-**Engineering hold.** Simulated input overshoot improved. The resistor pulse voltage, 5 V output, real lead and connector transients and component temperatures remain unqualified. The earlier V3 short after reconnecting has no confirmed cause. Do not apply battery power until the pulse voltage is resolved.
+**Prototype only.** A typical TPS61023 met the requested window in simulation. The fixed divider failed the high reference sensitivity. There are no physical measurements. Hold production and live battery connection.
 
-![Cold connection at 4.2 V, V3 and V4 VIN versus time and V4 delayed startup](reconnect.png)
+## Choosing R1
 
-## What changed electrically
+Start with 75 kΩ and 10.2 kΩ (R1 and R2, 0603, 0.1%). Keep C12 open. C2 and C3 remain beside U1. C24 adds one more of the same 22 µF 0603 parts on the back. The [Samsung bias curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do) suggests about 20.52 µF combined at 5 V. Use the actual three capacitors and verify loop stability. The [TI 1 kHz recommendation](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=15) is for larger effective capacitance. At 75 kΩ the former 220 pF gives 9.65 kHz.
 
-V3 tied U1 VIN and EN directly to the battery. V4 uses U5 for the boost branch and R9 to enable U1 from protected VIN. The damping branch and XIAO feed remain upstream. In this revision **BAT → R16 → MID → R22 → DAMP → (C17 ∥ C23) → GND**. R16 and R22 are 0.12 Ω each. Charging current passes through both. U5 cannot limit that pulse. The damping resistors do not set normal display current.
+| Switching test | Result at TP4 and J1 |
+|---|---|
+| [15 current configurations](rail.csv) | All inside 4.80–5.20 V. Combined range 4.87879–5.14847 V. TP4 settled to 4.99364–5.09348 V in the last 200 µs of the applied load. |
+| [12 endpoint sensitivities](rail-corners.csv) | Six within limits. All six high-reference cases exceeded 5.20 V. Overall range 4.80026–5.24032 V. |
+| [12 adjusted endpoint sensitivities](rail-trim.csv) | All 12 adjusted cases passed, 4.87992–5.13692 V. This requires selecting R1 for each tested unit. |
 
-## Ordering and qualification
+![Comparison of calculated rail limits](voltage-window.png)
 
-- **Capacitors.** Two GRM31CR61A107ME05L, 100 µF 10 V X5R 1206. [Murata's typical curve](https://datasheet.octopart.com/GRM31CR61A107ME05L-Murata-datasheet-138746337.pdf#page=2) gives approximately 30 µF each at 4.2 V. Together the 80%, 100% and 120% sensitivity cases give 48, 60 and 72 µF. These factors are not lifetime guarantees. Require at least 47 µF total under operating bias, temperature and aging. [Mouser India](https://www.mouser.in/en/ProductDetail/Murata-Electronics/GRM31CR61A107ME05L?qs=chTDxNqvsylSo93CzdbYkQ%3D%3D) flags this suffix as obsolete. Check [legacy supply](https://www.lcsc.com/product-image/C312983.html?whichImg=0). The A8L substitute on the tracker needs its own curve and test.
-- **Resistors.** Two [RCWE0805R120FKEA](https://www.mouser.in/en/ProductDetail/Vishay-Dale/RCWE0805R120FKEA?qs=iXYFI82YUcXBxGC00%2FR2Kg%3D%3D), 1%, 0.25 W each at 70 °C. [Vishay 20019](https://www.vishay.com/docs/20019/rcwe.pdf#page=2) gives √(P × R) for operating voltage. If that is Umax in the pulse formula, the ceiling is about 0.61 V for short pulses. The worst modeled resistor sees 2.054 V. Obtain explicit part-specific confirmation covering pulse amplitude, shape and repetition or redesign before battery use. Do not qualify these parts from their power graph alone.
-- **Evidence needed.** Measure total effective capacitance with DC bias, resistor pulse voltage with a differential probe, repetition, temperature at each solder joint and four-wire resistance drift at a common temperature. The nominal pulse-test drift criterion is 1.7 mΩ per part. A 1% tolerance part is not guaranteed to remain inside that initial band after stress.
+The 15 tests combine 3.1, 3.7 and 4.2 V, 16.418 and 20.523 µF effective output, direct and wired loads, plus three heavier wired tests. A 113 Ω idle load receives a 289 or 352 mA step. J1 assumes 30 mΩ from V5, a 100 nF bypass, and optional 100 mΩ, 200 nH cable feeding 5.6 µF. For each output include the peak from time zero and count dips from its first 4.90 V crossing, which must occur before 2 ms. The last six rows in rail.csv compare two local capacitors with C12 open or fitted. They are excluded from the three-capacitor result. In the earlier two-capacitor screen a reduced-capacitance case reached 5.195 V. A separate exploration at 3.7 V, 20.523 µF and wired load stopped in the solver. The final circuit with explicit J1 completed.
 
-### Question for Vishay before ordering
+The [PWM reference](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=5) spans 580–610 mV. To estimate sensitivity, the scripts shift feedback gain at a 600 mV model reference to approximate each endpoint with opposing 0.1% divider tolerances and ±1.51 mV output leakage allowance. Use **fitted_R1_k** to identify hardware. **model_R1_k** is the equivalent simulation resistance only. This changes feedback gain and does not model internal process or temperature. The maximum PFM reference is unspecified. The results cannot guarantee every chip, transient or cable.
 
-For RCWE0805R120FKEA, what value of Umax applies in the pulse-voltage equation in document 20019? One modeled corner reaches 2.054 V across one resistor for an energy-equivalent rectangular width of 28.38 µs. Across separate cases the maxima are 34.59 W and 0.966 mJ per resistor, rounded up. Can this part withstand the decaying charge pulse and bursts of up to four closures separated by 5 or 100 µs? Please specify the allowed repetition rate, temperature derating and expected resistance change. The [drift table](../exports/v4-r16-drift.csv) and [burst table](bounce.csv) show the modeled conditions. Confirm the final waveform on hardware before relying on a rectangular-pulse comparison.
+1. With power off, check resistance, polarity and the slot. Isolate R14/R15 and USB. Use a current-limited source, dummy load and short probe returns. Verify U1 startup, TP2, SW, TP4, U5 limit and recovery. Check the matrix only after the rail is stable.
+2. Target 4.90–5.10 V under load. For a consistently high DC output with the nominal pair, test a single [73.2 kΩ R1](https://in.element14.com/panasonic/era3aeb7322v/res-73k2-0-1-0-1w-0603-thin-film/dp/4756899). For a consistently low output, test [76.8 kΩ](https://in.element14.com/te-connectivity/cpf0603b76k8e1/res-76k8-0-1-0-063w-0603-thin/dp/2331367). These are optional **replacements**. At nominal reference they shift the output by approximately 105 mV. A transient alone requires investigation of loop response, layout, load and wiring.
+3. Repeat after any change with R14 then R15 fitted, including all 25 frames, idle, load release and controlled reapplication at each input voltage. Reject peaks above 5.20 V or running dips below 4.80 V at either point. Check J3 current including XIAO and charging separately. With U5 at 0.847 A only 153 mA remains against [JST's 1 A rating with 28 AWG](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf). U5 bypass paths include R14 and the damping bank. Stop on unexpected limiting, heat, ringing or resets.
 
-## Calculations and contact bounce
+## Battery protection
 
-| Screen | Result | Limit |
-|---|---|---|
-| 324 voltage-dependent capacitance cases | BAT ≤4.420 V, below 4.694 V in all cases. Worst resistor 34.32 W and 0.686 mJ. | Passive 4.2 V connection only. Compare the previous 5.007 V peak using the same bias model. |
-| [324 fixed capacitance cases](../exports/v4-r16-pulse.csv) | 48, 200 and 240 µF combined. Single-pulse curve passed 324. At 1% duty 307 passed the curve and 261 also passed average power. At 0.1% and 0.01%, 324 passed both power checks. | Square-pulse approximation, no voltage or temperature approval. Each resistor can see 0.963 mJ. |
-| [756 drift sensitivities](../exports/v4-r16-drift.csv) | Up to 2.054 V per part, needing Umax ≥0.589 V rounded up. | Both resistors varied together. No simulated aging or thermal equilibrium. |
-| [432 contact chatter runs](bounce.csv) | Three interrupted connections then a sustained connection. BAT ≤4.420 V. Peak lead current 17.94 A. Per-part maxima 2.047 V, 34.58 W and 0.692 mJ. | 1, 10 or 50 µs on, 5 or 100 µs off. Opening discards lead current but retains charge. No arc, cable flyback, active load or thermal model. These cases cannot qualify the connector or pack. |
+BAT → (R16 ∥ R22 ∥ R23 ∥ R24) → DAMP → (C17 ∥ C23) → GND. Fit all four 1 Ω [CRCW0805-HP](https://www.vishay.com/docs/20043/crcwhpe3.pdf#page=5) parts and both [GRM31CR61A107MEA8L capacitors](https://store.comet.bg/download-file.php?id=26081#page=3). R23, R24 and C24 are rear components. The XIAO charging path is preserved. No reverse-polarity protection is fitted.
 
-Run `python test_code/v4_r16_pulse.py`, then `v4_r16_drift.py`, `v4_bias.py` and `v4_bounce.py` from the same directory of scripts. Bias cases use 5 and 10 ns steps. Chatter uses 10 and 20 ns with independent resistor tolerances. Maxima need not coincide. Check the per-part figures against measured pulses and the actual vendor revision.
+| Screen | Result |
+|---|---|
+| [Minimum capacitance](../exports/v4-input-floor.csv) | 47 µF crossed the 4.694 V eFuse estimate twice in 252 cases. Require ≥55 µF combined under bias, aging and temperature. At 55 µF BAT peaked at 4.621 V. |
+| Approximate Murata curve, 324 cases | At 4.2 V use 42 µF per capacitor typical. The 80% sensitivity gives 67.2 µF total. Peak BAT 4.295 V. Verify with a biased measurement. |
+| [324 fixed cases](../exports/v4-r16-pulse.csv) and [756 resistance variations](../exports/v4-r16-drift.csv) | Passed the conservative rectangular screen. Across mismatches each part reached up to 4.214 V, 18.42 W, 0.529 mJ and 0.185 W at 1% duty. Maxima need not coincide. |
+| [432 bounce cases](bounce.csv) | BAT up to 4.295 V, lead peak 17.66 A, worst resistor 17.21 W. Three 1, 10 or 50 µs closures with 5 or 100 µs gaps, then one held. Opening discards lead current. No arc, flyback or thermal simulation. |
 
-## TI switching models
+Use the equivalent rectangular width E/Ppeak. Compare 1–100 µs against conservative 30 W and 150 V limits below the single, continuous and voltage curves, and average power against 0.5 W at 70 °C. This estimate assumes equal trace parasitics and instantaneous sharing. Verify actual pulses and current distribution, solder temperature, derating and drift. Use a differential probe across each resistor and isolated four-wire readings at a common temperature before and after stress. Do not treat a power-curve screen as proof of connector or pack capability. The [input step deck](../../../test_code/v4_input_and_data.cir) shows 15.73 A lead peak and 3.71 A per resistor for the 50 mΩ, 0.1 µH step. These are charging pulses. Keep J3 de-energized while mating. Do not reproduce the simulated fault on hardware.
 
-| Test with 4.2 V source | V3 peak VIN | V4 peak VIN | Interpretation |
-|---|---:|---:|---|
-| Cold start, 25 mΩ and 1 µH, no matrix, 1.8 ms | 8.015 V | 4.234 V | V3 exceeds the [7 V absolute maximum on VIN and EN](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=4). |
-| Same first 100 µs, 2 ns maximum step | 8.015 V | 0.003 V | V4 battery node reached 4.563 V while U5 held the converter off. |
-| Cold start and load step, 150 mΩ and 0.5 µH | 5.561 V | 4.209 V | V3 exceeds the recommended 5.5 V input ceiling in this case. |
-| Reconnect after 0.5 ms open, 150 mΩ and 0.5 µH | 5.397 V | 4.209 V | V4 output peaked at 5.373 V. |
-| Reconnect after 0.5 ms open, 25 mΩ and 1 µH | 7.739 V | 4.274 V | U5 was already on. A cold start alone misses this case. |
+## Reconnect and layout
 
-**Residual stress.** The V4 non-fault runs reached about 5.990 V at SW and 5.379 V at VOUT. Measure SW ringing, VIN, TP4 and TP7 using short probe returns. Verify the 4.75–5.25 V target with C12 fitted and open. The switching model holds capacitance fixed and omits layout parasitics. Its 4.563 V pre-eFuse cold peak uses 30 µF per capacitor throughout startup, whereas the passive bias model starts at about 93 µF per part.
+![V3 and V4 cold start comparison](reconnect.png)
 
-**Injected failure, simulation only.** A 30 mΩ path from SW to ground at 1.9 ms represents a switch that has already failed. VIN collapsed to about 21 mV by the end and mean lead current over the last 100 µs was 0.46 A. The model also produced an initial 12.7 A inductor peak and −3.35 V at VIN, far outside the valid pin range. Treat those extrema as a warning about local stored energy. The idealized fault lacks realistic clamps and inductor saturation. These numbers cannot predict damage, guarantee a current limit or prove thermal shutdown. See [U5 fault response](https://www.ti.com/lit/ds/symlink/tps2595.pdf#page=21). Do not reproduce this short on hardware.
+[TI switching results](reconnect.csv) include 20 attempts and all 14 distinct scenarios. Nine V4 attempts completed. Four V3 attempts stopped and other step sizes completed those scenarios. The 25 mΩ, 1 µH cold case reached 8.015 V at V3 VIN and 4.249 V at V4 VIN under light load. The V4 low-resistance replug reached 4.254 V at VIN. The highest V4 replug output was 5.13447 V versus 5.37901 V previously. Non-fault SW reached 5.745 V rounded up. The simulated SW short drives VIN negative, outside the valid model range. It cannot establish the cause of the V3 failure.
 
-## Simulation record
+[TI page 18](../../../Datasheets/tps61023.pdf#page=18) prioritizes C2 and the switching loop. C2 retains 1.44 mm to VOUT and 1.21 mm to GND on top, both without vias. C24 supplements those local capacitors. The longer ground paths for C1/C11 (8.52/7.52 mm) and C5/C6 (13.16/11.23 mm) remain. All 45 front ground pads use thermal relief. Some have fewer than four exits. See the [measurements](front-ground.csv), [via map](vias.png) and [copper](planes.png). The STEP import exposed 350 valid solids. KiCad logged pre-existing source warnings for U6 and U2. No enclosure fit check.
 
-**16 of 20 attempts completed, covering all 14 distinct circuit scenarios.** All nine V4 attempts completed. The V3 low-resistance load runs failed at 40 and 20 ns maximum steps and completed at 10 and 30 ns. The corresponding V3 replug failed at 40 and 30 ns and completed at 10 ns. The V4 replug used 40 ns. Failed rows have blank metrics. The severe V3 replug result is especially sensitive to model and solver assumptions. Treat values outside operating limits as stress flags.
+## Repeating the tests
 
-Run `python test_code/v4_reconnect.py slvmd68a.zip slvmcb2a.zip` from the repository root with Python 3.11+, NumPy, KiCad 9 for Windows and the [same TI archives and ngspice adaptations](../../../test_code/v4_transient.py) as the [prior sweep](README.md). The [case definitions](../../../test_code/v4_reconnect.py) use a 1 µs source rise, 1 µH boost inductor with 15 mΩ DCR, 13.682 µF effective output capacitance, 0.1 fF numerical shunts and fixed capacitances for each run. Nominal and lower effective input values bracket scenarios. V3 omits U5, the damping branch and C12. V4 includes C12 at 220 pF. C17 and C23 are both present, each at the capacitance in the CSV. The model omits the XIAO, matrix wiring, battery protection, PCB parasitics and thermal effects.
+Use Python 3.13 with NumPy 2 and KiCad 9.0.4 for Windows from the repository root. Use the original TI archives with the hashes pinned in [v4_transient.py](../../../test_code/v4_transient.py). That script retains the older baseline deck. Use the following current entry points.
 
-- **Edge and light** use 1 kΩ for 100 µs and 1.8 ms respectively.
-- **Load** uses 113 Ω plus a 289 mA pulse from 2 to 2.8 ms. **Fault** uses 113 Ω without the pulse.
-- **Replug** uses 113 Ω with a 1 mΩ closed contact and 100 pF across it. The contact opens at about 1.5 ms and closes at 2 ms. [CSV](reconnect.csv) extrema for these rows cover the second connection only. Other rows include startup. Tail current is the final sample except for the fault average. Source peaks include capacitor charging upstream of U5.
+~~~text
+python test_code/v4_power_check.py
+python test_code/v4_r16_pulse.py
+python test_code/v4_r16_drift.py
+python test_code/v4_bounce.py
+python test_code/v4_matrix_load.py
+python test_code/v4_bias.py
+python test_code/v4_reconnect.py slvmd68a.zip slvmcb2a.zip
+python test_code/v4_rail.py slvmd68a.zip slvmcb2a.zip
+python test_code/v4_rail.py slvmd68a.zip slvmcb2a.zip --corners
+python test_code/v4_rail.py slvmd68a.zip slvmcb2a.zip --trim
+~~~
 
-## Copper and release checks
-
-- [All 45 front ground pads](front-ground.csv) use thermal relief. The audit counts separate copper intersections on a contour 0.10 mm outside each pad before and after adding traces. Sampled lengths are along that contour. They are approximate and adjacent routes can merge. U4 pins 9, 11 and 22 each have one effective exit. Four distinct spokes would require additional routing or placement changes. The inner MPU keepout is intact.
-- U3 pin 16 has three exits on each side of the battery slot. U5's exposed ground pad has two 0.52 mm bridges and a nearby ground via. Check its temperature under load. Ground vias remain solid. VIN pads clear GND by at least 0.18 mm on both layers.
-- The revision has 198 pads and 77 vias. C15 reaches U5 pin 1 in 1.32 mm and the exposed ground pad in 2.32 mm. The [copper map](planes.png), [via audit](vias.csv) and exported pours agree after refill.
-- [TI page 18](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=18) prioritizes the output loop. C2 still reaches U1 VOUT in 1.44 mm and GND in 1.21 mm on the front with no vias. Rear ground remains under U1. C11 and C1 input ground routes measure 7.52 and 8.52 mm, each with two vias. C5/C6 to MPU ground measure 13.16/11.23 mm. These detours still merit attention. Path lengths use the [previous grid method](README.md).
-- Zero ERC, DRC, parity or connectivity findings. Separate 0.10 mm silk clearance and matrix DRC passed. BOM, purchasing data, placements, assembly references and all 11 [fabrication files](../exports/v4-Gerbers.zip) passed comparison. Drill count is 79. STEP import returned 342 valid solids and a 37.85 × 33 mm board. KiCad reported unresolved source model references at U2 and U6. No enclosure fit check.
-- The firmware host checks passed all 25 frames. Matrix load, DIN and power calculations were repeated. The 470 Ω data path predicted 10.31 ns to 3.5 V with 15 pF. The input deck predicted 15.20 A through the pair and 0.731 mJ per resistor on a single nominal step.
-
-## Before connecting a battery
-
-Resolve the voltage hold first. Follow the [staged bench procedure](../README.md) with R14/R15 initially open and USB disconnected. Check unpowered resistance and polarity first. Use a current-limited supply and capture BAT, TP2, TP4 and SW with short probe returns. Stop on sustained current limiting, overheating, excessive ringing or abnormal rail voltage. Verify startup, reconnect and full-brightness load transitions at 3.1, 3.7 and 4.2 V. Record U1, U5, L1, R16, R22 and J3 temperatures and both resistor pulse waveforms. If V3 is available, isolate its short on the unpowered board before attributing the fault to U1.
+The last four commands emit CSV to stdout. Retain incomplete rows and review all measurements before replacing reports. The switched models use fixed effective capacitances, a 1 µs source rise and idealized load steps. EMI, thermal rise, actual battery cutoff, cable parasitics, component lot variation and final hardware behavior remain unverified.

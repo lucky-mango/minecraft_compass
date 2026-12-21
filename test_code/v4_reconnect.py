@@ -14,7 +14,7 @@ from v4_transient import KI, BOOST, FUSE, adapt, library, deck, simulate
 
 # Revision, lead ohm, lead uH, effective Cin uF, effective uF per C17 and C23, max timestep ns, test.
 V3 = (3, .025, 1, 5, 0)
-V4 = (4, .025, 1, 5.1, 30)
+V4 = (4, .025, 1, 5.1, 42)
 NOMINAL = (4, .15, .5, 10.1, 100)
 CASES = [
     (*V3, 40, "load"), (*V4, 40, "load"),
@@ -31,11 +31,12 @@ END_MS = {"light": 1.8, "edge": .1, "load": 3.45, "fault": 3.45, "replug": 3.45}
 
 
 def circuit(version, r, l, cin, bulk, step, test):
-    d = deck(4.2, 13.682, 220 if version == 4 else 0, False, cin, step, "cshunt")
+    d = deck(4.2, 20.523 if version == 4 else 13.682, 0, False, cin, step, "cshunt")
     d = d.replace("100u 4.2", "1u 4.2").replace(
         "Vsense cell bat 0", f"Vsense cell lead 0\nRlead lead cable {r}\nLlead cable bat {l}u")
     if version == 4:
-        d = d.replace("C16 bat 0 1u", f"C16 bat 0 1u\nR16 bat mid .12\nR22 mid damp .12\nC17 damp 0 {bulk}u\nC23 damp 0 {bulk}u")
+        d = d.replace("732k", "75k").replace("100k", "10.2k")
+        d = d.replace("C16 bat 0 1u", f"C16 bat 0 1u\nR16 bat damp 1\nR22 bat damp 1\nR23 bat damp 1\nR24 bat damp 1\nC17 damp 0 {bulk}u\nC23 damp 0 {bulk}u")
     else:
         d = d[:d.index("R10 bat")] + "Vtie bat vin 0\n" + d[d.index("C1 vin"):]
         d = d.replace("R9 vin en 47k", "Ven vin en 0")

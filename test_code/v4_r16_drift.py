@@ -1,60 +1,34 @@
-"""Sensitivity of the V4 input network to RCWE0805 resistance changes.
-
-Vishay 20019, supplier revision 24 Oct 2023 pp. 1-4. Each row is a
-separate hypothetical endpoint, never a prediction of accumulated wear.
-"""
+"""Resistance mismatch, drift and temperature sensitivities. No aging prediction."""
 import csv
-from itertools import product
-from pathlib import Path
 
 import numpy as np
 
-from v4_power_check import check_bom
-from v4_r16_pulse import compare
+from v4_r16_pulse import CORNERS, EXPORTS, evaluate
 
-EXPORTS = Path(__file__).resolve().parents[1] / "KiCAD/v4/exports"
-NOMINAL = 0.120
-
-
-def endpoints():
-    # Start with each 1% incoming tolerance extreme. For the drift limits,
-    # use the starting resistance as the reference, plus the fixed 0.5 mOhm.
-    for sign in [-1, 1]:
-        initial = NOMINAL * (1 + sign * 0.01)
-        for name, fraction in [("overload", 0.005), ("pulse_boundary", 0.01),
-                               ("life", 0.02)]:
-            yield name, initial, initial + sign * (fraction * initial + 0.0005)
-    # Separate reversible change, using the positive 100 ppm/K coefficient.
-    yield "25_to_125_C", NOMINAL, NOMINAL * (1 + 100e-6 * 100)
-
-
-def main():
-    check_bom()
-    with (EXPORTS / "v4-BOM.csv").open(encoding="utf-8-sig") as f:
-        assert [r["Part number"] for r in csv.DictReader(f)
-                if r["References"] == "R16, R22"] == ["RCWE0805R120FKEA"]
-    corners = list(endpoints())
-    harness = list(product([0.025, 0.05, 0.15, 0.30], [0.1, 0.5, 1.0],
-                           [0.5, 1, 1.1], [48, 200, 240]))
-    cases = [(*h, 2 * resistance) for _, _, resistance in corners for h in harness]
-    data = compare(cases, 5)
-    np.testing.assert_allclose(data, compare(cases, 10), rtol=0.001)
-    with (EXPORTS / "v4-r16-drift.csv").open("w", newline="", encoding="utf8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["scenario", "initial_mOhm", "assumed_mOhm", "cases",
-                         "max_peak_A", "max_peak_V", "max_peak_W", "max_energy_mJ",
-                         "min_single_power_ratio_2023", "max_required_Umax_V",
-                         "equiv_us_at_max_peak_V"])
-        for (name, initial, resistance), rows in zip(corners, np.split(data, len(corners))):
-            # Independent extrema can occur on different harnesses.
-            ratio = rows[:, -2] / rows[:, 7]
-            results = [initial * 1000, resistance * 1000, len(rows),
-                       *rows[:, 5:9].max(axis=0), ratio.min(), rows[:, -1].max(),
-                       rows[rows[:, 6].argmax(), 9]]
-            writer.writerow([name, *(round(x, 6) for x in results)])
-    print(len(cases), "sensitivity cases. Curves unchanged, no thermal or aging model.")
-    print((EXPORTS / "v4-r16-drift.csv").read_text())
-
+# ±1% initial, ±4% long-term sensitivity (Vishay 20043 p. 1),
+# ±1% temperature proxy for 100 ppm/K over 100 K. Include adverse sharing.
+SCENARIOS = [("nominal", 1., 1.), ("initial", .99, 1.01), ("cold", .99**2, 1.01**2),
+             ("low", .99**2*.96, .99**2*.96), ("high", 1.01**2*1.04, 1.01**2*1.04),
+             ("one_low", .99**2*.96, 1.01**2*1.04), ("one_high", 1.01**2*1.04, .99**2*.96)]
 
 if __name__ == "__main__":
-    main()
+    # Keep the failed former 47 uF floor visible alongside the revised minimum.
+    with (EXPORTS / "v4-input-floor.csv").open("w", newline="") as file:
+        w = csv.writer(file, lineterminator="\n")
+        w.writerow(["bank_uF", "cases", "max_BAT_V", "at_or_above_4V694"])
+        floors = [47, 50, 55, 60]
+        screen = [(*c[:3], uf, r, peers) for uf in floors for _, r, peers in SCENARIOS
+                  for c in CORNERS if c[3] == 55]
+        for uf, group in zip(floors, np.split(evaluate(screen, 10), len(floors))):
+            w.writerow([uf, len(group), round(group[:, 1].max(), 6), sum(group[:, 1] >= 4.694)])
+    cases = [(*c, r, peers) for _, r, peers in SCENARIOS for c in CORNERS]
+    data = evaluate(cases, 5)
+    np.testing.assert_allclose(data, evaluate(cases, 10), rtol=.001)
+    with (EXPORTS / "v4-r16-drift.csv").open("w", newline="") as file:
+        w = csv.writer(file, lineterminator="\n")
+        w.writerow("scenario outlier_ohm peer_ohm cases max_BAT_V max_bank_A max_each_V max_each_A "
+                   "max_each_W max_each_uJ max_equiv_us max_avg_W_at_1pct passed".split())
+        for scenario, rows in zip(SCENARIOS, np.split(data, len(SCENARIOS))):
+            w.writerow([*scenario, len(rows), *np.round(rows.max(axis=0)[1:-1], 6), int(rows[:, -1].sum())])
+    print(len(data), "cases, maxima", data.max(axis=0))
+    assert data[:, -1].all() and data[:, 1].max() < 4.694

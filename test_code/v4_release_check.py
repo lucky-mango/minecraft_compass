@@ -37,24 +37,27 @@ def check_parts(netlist, positions):
     parts = {c.get("ref"): c for c in ET.parse(netlist).findall("components/comp")}
     titles = ET.parse(EXPORTS / "v4-assembly.svg").findall(".//{*}title")
     probes = {f"TP{i}" for i in range(1, 8)}
-    assert set(parts) == set(bom) | probes and len(parts) == 62
+    assert set(parts) == set(bom) | probes and len(parts) == 65
     assert set(bom) == set(orders) == {t.text.split()[0] for t in titles}
-    assert len(titles) == len(bom) == 55
+    assert len(titles) == len(bom) == 58
     assert rows(positions) == rows(EXPORTS / "v4-positions.csv")
-    fitted = {r["Ref"] for r in rows(positions) if r["Side"] == "top"}
-    assert len(fitted) == len(rows(positions)) == 53
-    assert set(bom) - fitted == {"C13", "R8"}
+    fitted = {r["Ref"] for r in rows(positions)}
+    assert {r["Ref"] for r in rows(positions) if r["Side"] == "bottom"} == {"R23", "R24", "C24"}
+    assert len(fitted) == len(rows(positions)) == 55
+    assert set(bom) - fitted == {"C12", "C13", "R8"}
     assert "R3" not in parts
     nets = {(node.get("ref"), node.get("pin")): net.get("name")
             for net in ET.parse(netlist).findall("nets/net") for node in net.findall("node")}
     assert nets["R16", "1"] == "/BAT"
-    assert nets["R16", "2"] == nets["R22", "1"] == "/MID"
+    assert {nets[r, "1"] for r in ("C2", "C3", "C24")} == {"/V5"}
+    assert {nets[r, "2"] for r in ("C2", "C3", "C24")} == {"/GND"}
     assert nets["R22", "2"] == nets["C17", "1"] == nets["C23", "1"] == "/DAMP"
     assert nets["C17", "2"] == nets["C23", "2"] == "/GND"
-    for ref in ("R16", "R22"):
-        assert bom[ref]["Order code"] == "RCWE0805R120FKEA"
+    for ref in ("R16", "R22", "R23", "R24"):
+        assert (nets[ref, "1"], nets[ref, "2"]) == ("/BAT", "/DAMP")
+        assert bom[ref]["Order code"] == "CRCW08051R00FKEAHP"
     for ref in ("C17", "C23"):
-        assert bom[ref]["Order code"] == "GRM31CR61A107ME05L"
+        assert bom[ref]["Order code"] == "GRM31CR61A107MEA8L"
     assert nets["U4", "9"] == nets["U4", "18"] == "/GND"
     assert nets["R6", "1"] == nets["R7", "2"] == nets["U3", "1"] == "/ADC"
     assert nets["R6", "2"] == "/GND" and nets["R7", "1"] == "/CELL"
@@ -62,7 +65,7 @@ def check_parts(netlist, positions):
     assert {r for r in fitted if r.startswith(("C", "R")) and
             "_0402_" in bom[r]["Footprint"]} == {"C11", "R9", "R10", "R11"}
     for group in (("C1", "C4"), ("C5", "C6", "C8", "C18", "C20", "C21"),
-                  ("R4", "R5", "R19"), ("R12", "R21"), ("R2", "R6", "R7", "R18")):
+                  ("R4", "R5", "R19"), ("R12", "R21"), ("R6", "R7", "R18"), ("C2", "C3", "C24")):
         assert len({(bom[r]["Order code"], bom[r]["Footprint"]) for r in group}) == 1
     purchases = rows(EXPORTS / "v4-shopping-list.csv")
     assert len({r["Part number"] for r in purchases}) == len(purchases)
@@ -88,7 +91,33 @@ def check_parts(netlist, positions):
         assert row["Order code"] == order["Part number or SKU"] != "", ref
         assert row["Selection"] == order["Selection"], ref
         assert order["Product link"].startswith("https://"), ref
+    assert bom["R1"]["Order code"] == "TNPW060375K0BEEA"
+    assert bom["R2"]["Order code"] == "TNPW060310K2BEEA"
+    assert bom["C24"]["Order code"] == "CL10A226MO7JZNC"
     print("Schematic, BOM, orders, assembly map and placements agree.")
+
+
+def check_rail_reports():
+    # These are model regressions. A matching fabrication package can still
+    # fail an electrical corner. Report those failures separately.
+    root = ROOT / "verification"
+    for name, count in (("rail", 21), ("rail-corners", 12), ("rail-trim", 12)):
+        data = rows(root / f"{name}.csv")
+        assert len(data) == count and all(row["status"] == "complete" for row in data)
+        if name == "rail":
+            data = [row for row in data if float(row["local_uF"]) > 16]
+            assert len(data) == 15
+            assert all(float(row["C12_pF"]) == 0 and float(row["fitted_R1_k"]) == 75
+                       and float(row["R2_k"]) == 10.2 for row in data)
+        assert {float(row["cell_V"]) for row in data} == {3.1, 3.7, 4.2}
+        low = [min(float(row["min_running_V"]), float(row["J1_min_V"])) for row in data]
+        high = [max(float(row["peak_V"]), float(row["J1_max_V"])) for row in data]
+        failures = sum(a < 4.8 or b > 5.2 for a, b in zip(low, high))
+        print(f"{name}: {min(low):.5f} to {max(high):.5f} V, {failures}/{len(data)} outside limits")
+        if failures:
+            print("Electrical hold: verify each board before release.")
+        if name != "rail-corners":
+            assert not failures, name
 
 
 def artwork(data):
@@ -120,6 +149,7 @@ def main():
         run("pcb", "export", "pos", "--format", "csv", "--units", "mm",
             "--exclude-dnp", "-o", temp / "pos.csv", board)
         check_parts(temp / "net.xml", temp / "pos.csv")
+        check_rail_reports()
         fab = temp / "gerbers"
         fab.mkdir()
         run("pcb", "export", "gerbers", "--layers",
@@ -128,8 +158,10 @@ def main():
         run("pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
             "-o", str(fab) + "/", board)
         paste = (fab / "v4-F_Paste.gtp").read_text().splitlines()
-        assert "%TO.C,C12*%" in paste
-        assert all(f"%TO.C,{ref}*%" not in paste for ref in ("R3", "C13", "R8"))
+        rear = (fab / "v4-B_Paste.gbp").read_text().splitlines()
+        for ref in ("R23", "R24", "C24"):
+            assert f"%TO.C,{ref}*%" in rear and f"%TO.C,{ref}*%" not in paste
+        assert all(f"%TO.C,{ref}*%" not in paste for ref in ("R3", "C12", "C13", "R8"))
         with ZipFile(EXPORTS / "v4-Gerbers.zip") as archive:
             assert len(archive.namelist()) == 11
             assert set(archive.namelist()) == {f.name for f in fab.iterdir()}

@@ -11,22 +11,24 @@ from v4_bias import biased_c17
 # current, retains capacitor voltages and allows charge redistribution.
 # No arc, active load, ESR, protection, thermal model or cable flyback.
 CASES = list(product([.025, .15, .30], [.1, 1.0], [80, 100, 120],
-                     [1, 10, 50], [5, 100], [.1188, .1212], [.1188, .1212]))
+                     [1, 10, 50], [5, 100], [.99, 1.01], [.99, 1.01]))
 
 
 def burst(step_ns):
     lead, inductance, scale, on, off, r1, r2 = np.array(CASES).T
+    # One outlier and three equal peers. The isolated low part sees the highest share.
+    bank_r = 1 / (1 / r1 + 3 / r2)
     dt = step_ns / 1000
     state = np.zeros((4, len(lead)))
     peaks = np.zeros((3, len(lead)))
     for i in range(round(1000 / dt)):
-        t = i * dt
+        t = (i + .5) * dt
         closed = (t >= 3 * (on + off)) | (t % (on + off) < on)
         state[0, ~closed] = 0
 
         def derivative(values):
             current, bat, bank, _ = values
-            branch = (bat - bank) / (r1 + r2)
+            branch = (bat - bank) / bank_r
             return np.array([closed * (4.2 - lead * current - bat) / inductance,
                              (current - branch) / 1.1,
                              branch / biased_c17(bank, scale), branch**2])
@@ -36,10 +38,10 @@ def burst(step_ns):
         c = derivative(state + dt * b / 2)
         d = derivative(state + dt * c)
         state += dt * (a + 2*b + 2*c + d) / 6
-        amps = np.abs(state[1] - state[2]) / (r1 + r2)
+        amps = np.abs(state[1] - state[2]) / bank_r
         np.maximum(peaks, [state[1], np.abs(state[0]), amps], out=peaks)
-    high = np.maximum(r1, r2)
-    return np.column_stack((peaks.T, peaks[2]*high, peaks[2]**2*high, state[3]*high))
+    high = bank_r**2 / np.minimum(r1, r2)
+    return np.column_stack((peaks.T, peaks[2]*bank_r, peaks[2]**2*high, state[3]*high))
 
 
 if __name__ == "__main__":
@@ -47,13 +49,13 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "KiCAD/v4"
     with (root / "exports/v4-r16-pulse.csv").open() as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 324 and float(rows[0]["pair_ohm"]) == .2376
+    assert len(rows) == 324 and float(rows[0]["bank_ohm"]) == .2475
     data = burst(10)
     np.testing.assert_allclose(data, burst(20), rtol=.003)
     print(len(data), "burst cases. BAT, lead A, branch A, each V, W, uJ", data.max(axis=0))
     with (root / "verification/bounce.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("lead_ohm lead_uH cap_scale_pct on_us off_us R16_ohm R22_ohm "
+        w.writerow("lead_ohm lead_uH cap_scale_pct on_us off_us R16_ohm three_peers_ohm "
                    "BAT_V lead_A branch_A worst_V worst_W worst_uJ".split())
         for case, result in zip(CASES, data):
             w.writerow([*case, *np.round(result, 6)])

@@ -88,7 +88,7 @@ Istep {load} 0 PWL(0 0 2m 0 2.001m 289m 2.8m 289m 2.801m 0)
 """
 
 
-def simulate(ki, wire, capture_sw=False):
+def simulate(ki, wire, capture_sw=False, capture_j1=False):
     errors = []
 
     @c.CFUNCTYPE(c.c_int, c.c_char_p, c.c_int, c.c_void_p)
@@ -118,7 +118,7 @@ def simulate(ki, wire, capture_sw=False):
         cmd("set wr_singlescale")
         cmd("wrdata tmp/run.dat v(bat) v(vin) v(out) " +
             ("v(sw) " if capture_sw else "") + "i(vsense) i(l1) " +
-            ("v(matrix)" if wire else "v(fb)"))
+            ("v(matrix)" if wire else "v(fb)") + (" v(j1)" if capture_j1 else ""))
 
 
 def metrics(path, wire):
