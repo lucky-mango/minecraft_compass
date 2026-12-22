@@ -46,6 +46,8 @@ See the [component guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the po
 
 ### Shopping for one board
 
+Pages 17 to 19 of the [guide](exports/V4_Compass_BOM_and_Power_Guide.pdf#page=17) show the tuning procedure and separate front and rear placement maps. C12, R8 and C13 are optional bench spares. Their fitted quantity is zero in the BOM and the shopping checklist.
+
 Use the [Excel checklist](../../outputs/v4-bom-checklist/V4_BOM_Input_Revision.xlsx) or [consolidated shopping list](exports/v4-shopping-list.csv) to order each part once. The shopping list includes **37 board codes** for 57 placements and four accessory lines. Quantities exclude spares. Check minimum packs and the separate harness requirements. The workbook retains earlier sourcing records, found and purchased states. Use **Cart review** to distinguish those records from new recommendations, particularly C4, C5, C9, C15 and R19. A Robu cart search is a part-number lookup based on the supplied cart. It does not confirm live stock.
 
 | Order code | Qty | Locations |

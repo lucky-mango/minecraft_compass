@@ -40,9 +40,9 @@ R16 R22 R23 R24,4,Design,Vishay,CRCW08051R00FKEAHP,1 Ω each · parallel,0805 ·
 R17,1,Suggested,Yageo,RC0603FR-07100RL,100 Ω · V4 data output,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100RL&post_type=product,6
 R20,1,Suggested,Yageo,RC0603FR-071KL,1 kΩ · blue D2,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-071KL&post_type=product,6
 R21,1,Suggested,Yageo,RC0603FR-072K7L,2.7 kΩ · orange D3,0603 · 1% · 100 mW,element14 IN,Use R12 pack,10,0,1.34,0.00,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,6
-C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · U1 feedforward,0603 · 50 V C0G · 5%,Robu,Do not fit,,0,,0,https://robu.in/?s=GRM1885C1H221JA01D&post_type=product,5
-C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,Evelta,Do not fit,,0,,0,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/,7
-R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,Evelta,Do not fit,,0,,0,https://evelta.com/passive-components/resistors/chip-smd-resistors/,7
+C12,0,Suggested,Murata,GRM1885C1H221JA01D,220 pF · U1 feedforward,0603 · 50 V C0G · 5%,Mouser India,Optional spare / DNP / check stock,,"1 (optional, check MOQ)",,,https://www.mouser.in/en/ProductDetail/Murata-Electronics/GRM1885C1H221JA01D,17
+C13,0,Suggested,Murata,GRM1555C1H331JA01D,330 pF · RC snubber,0402 · 50 V C0G · 5%,element14 India,Optional spare / DNP / check stock,,"1 (optional, check MOQ)",,,https://in.element14.com/murata/grm1555c1h331ja01d/cap-330pf-50v-5-c0g-np0-0402/dp/8819653,17
+R8,0,Suggested,Yageo,RC0402FR-0710RL,10 Ω · RC snubber,0402 · 1% · 62.5 mW,element14 India,Optional spare / DNP / check stock,,"1 (optional, check MOQ)",,,https://in.element14.com/yageo/rc0402fr-0710rl/res-10r-1-0-063w-0402-thick-film/dp/9238999,17
 Pack,1,Accessory,WLY · verify plug,WLY103443,1S protected battery,1500 mAh · 3.7 V · 4.2 V full,Robu,Recheck,1,1,469,469,https://robu.in/product-category/single-cell-micro-lipo-battery/,7
 J3 mate,1,Accessory,JST,SHR-02V-S-B,Battery-side housing,SH · 2 ways · 1 mm,element14 IN,Listed,100,100,5.47,547.0,https://in.element14.com/jst-japan-solderless-terminals/shr-02v-s-b/connector-housing-2way/dp/1679108,7
 J1 mates,2,Accessory,JST,SHR-03V-S-B,One housing at each end,SH · 3 ways · 1 mm,element14 IN,Listed,,,,,https://in.element14.com/jst-japan-solderless-terminals/shr-03v-s-b/housing-crimp-receptacle-1mm-3way/dp/1679109,7

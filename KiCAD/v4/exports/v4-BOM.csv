@@ -1,8 +1,8 @@
 References,Quantity to fit,Assembly,Value,Part number,Footprint,Notes,Order code,Selection
 C1,1,Fit,10uF,0603X106K160NT,C_0603_1608Metric,U1 input reservoir. Check at least 1 uF effective total at bias. TI typical 4.7 uF.,0603X106K160NT,Design
 C10,1,Fit,4.7uF,,C_0603_1608Metric,"IC1 pin 10 reservoir. Ceramic, low ESR below 200 mOhm recommended, >=10 V",CL10A475MO8NNNC,Suggested
-C12,0,DNP,220pF,,C_0603_1608Metric_DNP,Leave open. Optional feedforward tuning only after stability measurements.,GRM1885C1H221JA01D,Suggested
-C13,0,DNP,330pF,,C_0402_1005Metric_DNP,Optional switch-node snubber with R8. Tuning only,GRM1555C1H331JA01D,Suggested
+C12,0,DNP,220pF,,C_0603_1608Metric_DNP,DNP. Optional bench spare. 220 pF is a trial value. See guide page 17.,GRM1885C1H221JA01D,Suggested
+C13,0,DNP,330pF,,C_0402_1005Metric_DNP,DNP. Optional bench spare. Tune as a pair with R8. See guide page 17.,GRM1555C1H331JA01D,Suggested
 C15,1,Fit,3.3nF,,C_0603_1608Metric,U5 dVdt. 3.3 nF 50 V X7R 5%. Check the loaded startup ramp on TP2 and TP4.,CC0603JRX7R9BB332,Suggested
 C16,1,Fit,1uF,,C_0603_1608Metric,"U5 input bypass. X5R or X7R, >=10 V, 10%",CL10A105KO8NNNC,Suggested
 "C17, C23",2,Fit,100uF 10V,GRM31CR61A107MEA8L,C_1206_3216Metric,Check combined effective capacitance >=55 uF at 4.2 V across temperature and age. A8 suffix.,GRM31CR61A107MEA8L,Design
@@ -36,7 +36,7 @@ R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified,
 R21,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified,RC0603FR-072K7L,Suggested
 R19,1,Fit,4.7k,,R_0603_1608Metric,Green D1 current limit. Same resistor as R4 and R5.,RC0603FR-074K7L,Suggested
 "R4, R5",2,Fit,4.7k,,R_0603_1608Metric,R4 SDA and R5 SCL pull-ups to 3.3 V. 1% unless specified,RC0603FR-074K7L,Suggested
-R8,0,DNP,10R,,R_0402_1005Metric_DNP,Optional switch-node snubber with C13. Tuning only,RC0402FR-0710RL,Suggested
+R8,0,DNP,10R,,R_0402_1005Metric_DNP,DNP. Optional bench spare. Tune as a pair with C13. See guide page 17.,RC0402FR-0710RL,Suggested
 R9,1,Fit,47k,,R_0402_1005Metric,Pulls U1 enable up to VIN. 1% unless specified,RC0402FR-0747KL,Suggested
 U1,1,Fit,TPS61023DRLR,TPS61023DRLR,TPS61023DRLR,Boost converter for nominal 5 V at TP4. TPS61023DRLT also fits the DRL footprint,TPS61023DRLR,Design
 U2,1,Fit,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,SOT-23-5,3.3 V to 5 V data buffer. DBV pitch 0.95 mm. DCKR is incompatible. Pin 1 OE grounded. Pin 5 powered from LED5,SN74AHCT1G125DBVR,Design

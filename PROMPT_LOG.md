@@ -292,3 +292,9 @@ Preserved the user's DATA reroute and via edits and all 55 existing placements. 
 The 18 wired feedback comparisons and six low-cell endpoint runs completed. Keep 75 kΩ / 10.2 kΩ with C12 open for individual testing. No fixed pair passed all extremes. Rechecked passive input, bias, bounce, resistor pulse and drift, matrix load and controlled ramp. The XIAO build and host tests passed. ERC, DRC, parity, 0.10 mm silk, matrix DRC, 81 vias across 22 nets and all 11 fabrication files passed. Independent refill and plotted zones matched. All 51 pad-layer contacts showed thermal spokes including two at R26. FreeCAD imported 356 valid solids despite U6/U2 STEP source warnings.
 
 Production remains on hold. Verify voltage and trim, live insertion, pulse sharing, battery ratings, charging, temperature, USB detection, shake thresholds and ADC calibration on hardware. No enclosure testing requested.
+
+## 2026-12-22 · Document optional V4 tuning and assembly
+
+Added guide page 17 for the C12 feedback capacitor and the R8/C13 switch-node snubber. It explains the empty footprints, which measurements justify a trial fit and how to repeat the checks. Added separate front and rear placement maps on pages 18 and 19, with all three unpopulated pads highlighted. Listed exact optional spares and India supplier links in the guide, CSVs and Excel checklist. Kept each fitted quantity at zero and the build at 57 parts.
+
+Verified the PDF layout, navigation, original links and placement references against the published V4 coordinates. Preserved all 96 form controls and 49 checked boxes in the workbook. No hardware changes made. Local PCB edits are outside this commit. The tuning values remain bench trial options.
