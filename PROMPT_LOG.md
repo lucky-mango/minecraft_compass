@@ -302,3 +302,7 @@ Verified the PDF layout, navigation, original links and placement references aga
 ## 2026-12-23 · Clarify rear parts during first power-up
 
 Updated guide page 19 to distinguish an initial current-limited TP4 bench check from a fully populated V4. Described temporary omission of the five rear parts, when to fit each group and why a missing USB divider can leave GPIO21 floating. Reviewed the rendered page and verified that pages 1 to 18 and the bookmarks remained intact. The BOM still specifies all five positions for the complete build. No PCB or fabrication changes.
+
+## 2026-12-23 · Add the V4 first-power-up test procedure
+
+Added page 20 to the BOM and Power Guide with a 47 ohm, 1 W temporary series lead diagram, J3 polarity, open R14/R15 setup, TP4 meter check and instructions for an inconclusive startup. Added ordered prototype cases for controlled startup, sensors, matrix load, reconnect waveforms and USB charging. The resistor check does not qualify load or live insertion. Verified the rendered page, contents link, existing bookmarks and links. PCB, BOM and manufacturing data unchanged. Physical measurements remain pending.
