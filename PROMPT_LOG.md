@@ -298,3 +298,7 @@ Production remains on hold. Verify voltage and trim, live insertion, pulse shari
 Added guide page 17 for the C12 feedback capacitor and the R8/C13 switch-node snubber. It explains the empty footprints, which measurements justify a trial fit and how to repeat the checks. Added separate front and rear placement maps on pages 18 and 19, with all three unpopulated pads highlighted. Listed exact optional spares and India supplier links in the guide, CSVs and Excel checklist. Kept each fitted quantity at zero and the build at 57 parts.
 
 Verified the PDF layout, navigation, original links and placement references against the published V4 coordinates. Preserved all 96 form controls and 49 checked boxes in the workbook. No hardware changes made. Local PCB edits are outside this commit. The tuning values remain bench trial options.
+
+## 2026-12-23 · Clarify rear parts during first power-up
+
+Updated guide page 19 to distinguish an initial current-limited TP4 bench check from a fully populated V4. Described temporary omission of the five rear parts, when to fit each group and why a missing USB divider can leave GPIO21 floating. Reviewed the rendered page and verified that pages 1 to 18 and the bookmarks remained intact. The BOM still specifies all five positions for the complete build. No PCB or fabrication changes.
