@@ -11,6 +11,8 @@
 #define NEO_GRB 0
 #define NEO_KHZ800 0
 #define INPUT_PULLDOWN 0
+#define INPUT 2
+int analogReadMilliVolts(int){return 1900;}
 #define OUTPUT 1
 #define RISING 1
 #define DEG_TO_RAD (3.141592653589793/180)
@@ -80,6 +82,15 @@ int main(){
   peak=std::max(peak,sum);active=std::max(active,n);maxChannels=std::max(maxChannels,channels);
  }
  assert(peak==4600 && active==10 && maxChannels==22);
+ pins[21]=true;sample(4800);sample(4920);
+ assert(usbPresent && displayedPage==-1 && bars==3);
+ accel[0]=0;assert(!shaken(5200));
+ accel[0]=23000;assert(!shaken(5270));
+ accel[0]=-23000;assert(!shaken(5340));
+ accel[0]=23000;assert(shaken(5410));
+ showGauge(0);assert(strip.pixels[19] && strip.pixels[36] && strip.pixels[22]);
+ showGauge(350);assert(!strip.pixels[22]);
+ pins[21]=false;sample(5500);sample(5620);assert(!usbPresent);
  assert(std::abs(updateYaw(179,0,-179)-179.2)<0.001);
  printf("PASS pulse timing, ready, short transfers, overflow, timeout, recovery, wrap, 25 pages. Max RGB sum %d active pixels %d active channels %d\n",peak,active,maxChannels);
 }

@@ -4,19 +4,27 @@
 
 **Prototype only. Hold fabrication and live battery tests.** The revised model meets 4.80–5.20 V in the nominal load sweep. A high reference sensitivity still reaches 5.240 V. Use the [measurements and qualification procedure](verification/reconnect.md) before approving a build.
 
+## USB sensing and shake display · 22 December 2026
+
+Fit R25 (100 kΩ) and R26 (150 kΩ) on the back under the XIAO. VBUS drives D6/GPIO21 through this divider at 60% of VBUS. Reserve D6 for this input and use USB CDC. Earlier boards lack this divider and can read a floating input with this firmware. The XIAO charger still uses the bottom contacts. The boost stays on when the display blanks. Verify charge termination and net charge current with the display dark and during animation.
+
+USB presence blanks the needle after 100 ms. In either mode three alternating acceleration peaks on one axis within 600 ms bring up a three-second voltage gauge. It runs independently of the magnetometer. USB flashes the next bar when available. This indicates USB power only. Verify the pack is present. The gauge estimates terminal voltage including any loading or charging offset. Calibrate against a meter before relying on it. See guide p. 16 for thresholds. A low reading halves the needle colour codes below 3.40 V and restores full brightness above 3.55 V. Below 3.10 V the display blanks. These are provisional thresholds, with no hardware cutoff or closed-loop current control.
+
+[All 51 pad-layer contacts](verification/thermal-relief.csv) show thermal relief in the final pours. The audit samples zone copper 0.10 mm outside each pad, separately from routed tracks. A second refill and the Gerber polygons matched the saved zone geometry.
+
 ## 5 V regulation and battery protection · 21 December 2026
 
 Use 75 kΩ and 10.2 kΩ precision 0603 resistors at R1 and R2. Leave C12, C13 and R8 empty. R16, R22, R23 and R24 now form a parallel bank feeding C17 and C23. C24 adds a third identical 22 µF output capacitor. Use only matching artwork, placement data and stencils. The outline, holes, slot, modules, connectors and U1 switching loop are unchanged.
 
 ## Copper revision · 21 December 2026
 
-The [rear via map](verification/vias.png) identifies all 80 vias. See the [per-via measurements](verification/vias.csv) and [connectivity check](verification/README.md#via-audit--21-december-2026) for both sides.
+The [rear via map](verification/vias.png) identifies all 81 vias. See the [per-via measurements](verification/vias.csv) and [connectivity check](verification/README.md#via-audit--22-december-2026) for both sides.
 
 [Inspect the current copper map](verification/planes.png) with both sides viewed from above. The only front fill is GND. The rear power pours are 3.3 V and LED5 after R15. Local rear ground returns include the area under U1 required by the [TI layout guidance](../../Datasheets/tps61023.pdf#page=18). R15 still isolates V5 from LED5.
 
 All 45 front ground pads now use thermal relief. TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Short ground routes supplement constrained spokes, including at the battery slot on both sides. Vias remain solid. See the [pad audit and battery reconnect tests](verification/reconnect.md) for exceptions to four-way symmetry and outstanding risks.
 
-The [fabrication ZIP](exports/v4-Gerbers.zip) includes 80 vias and two battery drills. The [STEP](exports/v4.step), [top](exports/v4-top.png) and [bottom](exports/v4-bottom.png) show the revised board. The ZIP is for design review pending electrical qualification.
+The [fabrication ZIP](exports/v4-Gerbers.zip) includes 81 vias and two battery drills. The [STEP](exports/v4.step), [top](exports/v4-top.png) and [bottom](exports/v4-bottom.png) show the revised board. The ZIP is for design review pending electrical qualification.
 
 ## Full-brightness needle · 19 December 2026
 
@@ -30,7 +38,7 @@ This package incorporates the edited VIN widths near U1, the via at (113.25, 65.
 
 The compact U3 footprint omits the two unused carrier lands for MTDI and MTDO (17 and 18). The Seeed module needs no modification. A front copper keepout leaves the board clear beneath those contacts. Pads 1–16 and 19–22 retain their positions. Keep the compact footprint when updating from the library. The original full footprint extends past the new edge.
 
-The XIAO, MPU6050, QMC5883L, connectors, three mounting holes, internal battery slot, both logos and all seven rear probes retain their positions. The XIAO still omits only the two unused debug lands. All fitted parts remain on the front. Use the matching ZIP, stencil, placement file and STEP model.
+The XIAO, MPU6050, QMC5883L, connectors, three mounting holes, internal battery slot, both logos and all seven rear probes retain their positions. The XIAO still omits only the two unused debug lands. Fit R23 through R26 and C24 on the rear. Use the matching ZIP, stencil, placement file and STEP model.
 
 ## Reading the revised layout
 
@@ -38,7 +46,7 @@ See the [component guide](exports/V4_Compass_BOM_and_Power_Guide.pdf) for the po
 
 ### Shopping for one board
 
-Use the [Excel checklist](../../outputs/v4-bom-checklist/V4_BOM_Input_Revision.xlsx) or [consolidated shopping list](exports/v4-shopping-list.csv) to order each part once. The shopping list includes **36 board codes** for 55 placements and four accessory lines. Quantities exclude spares. Check minimum packs and the separate harness requirements. The workbook retains earlier sourcing records, found and purchased states. Use **Cart review** to distinguish those records from new recommendations, particularly C4, C5, C9, C15 and R19. A Robu cart search is a part-number lookup based on the supplied cart. It does not confirm live stock.
+Use the [Excel checklist](../../outputs/v4-bom-checklist/V4_BOM_Input_Revision.xlsx) or [consolidated shopping list](exports/v4-shopping-list.csv) to order each part once. The shopping list includes **37 board codes** for 57 placements and four accessory lines. Quantities exclude spares. Check minimum packs and the separate harness requirements. The workbook retains earlier sourcing records, found and purchased states. Use **Cart review** to distinguish those records from new recommendations, particularly C4, C5, C9, C15 and R19. A Robu cart search is a part-number lookup based on the supplied cart. It does not confirm live stock.
 
 | Order code | Qty | Locations |
 | --- | ---: | --- |
@@ -46,12 +54,12 @@ Use the [Excel checklist](../../outputs/v4-bom-checklist/V4_BOM_Input_Revision.x
 | GRM188R71H104KA93D | 6 | C5, C6, C8, C18, C20, C21 |
 | CL05B104KO5NNNC | 1 | C11 only, 0402 |
 | RC0603FR-074K7L | 3 | R4, R5, R19 |
-| RC0603FR-07100KL | 3 | R6, R7, R18 |
+| RC0603FR-07100KL | 4 | R6, R7, R18, R25 |
 | CL10A226MO7JZNC | 3 | C2, C3, C24 |
 | RC0603FR-072K7L | 2 | R12, R21 |
 | RC0603JR-070RL | 3 | R13, R14, R15 |
 
-R6 and R7 remain fitted. The ADC pin sees half the cell voltage, nominally 2.1 V at 4.2 V. The firmware does not yet report battery level. U4 pin 9 (AD0) connects to ground directly, keeping address 0x68 without R3.
+R6 and R7 remain fitted. The ADC pin sees half the cell voltage, nominally 2.1 V at 4.2 V. Shake for the approximate voltage display. U4 pin 9 (AD0) connects to ground directly, keeping address 0x68 without R3.
 
 For C9 use **220 nF**. [GRM188R71H224KAC4D](https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525) is the 50 V option. The earlier cart entry ending in 223KA01D is 22 nF. Skip the duplicate 10 Ω entries, 7 pF, 10 pF, 2.2 nH, 121 kΩ, 560 Ω and 0402 1 kΩ for this build. R20 takes 1 kΩ in 0603.
 
@@ -69,7 +77,7 @@ The V3 redstone graphics are board silkscreen polygons. The back keeps the origi
 
 The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
 
-All fitted parts are on the front. The area beneath the XIAO is clear of printed labels. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
+R23 through R26 and C24 are on the rear. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO3 through U2 and R17 to J1 pin 3.
 
 The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Widened local VIN and V5 traces and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
@@ -83,7 +91,7 @@ Fit 52 components on top. After front reflow, hand-solder R23 and R24 opposite t
 | 0402 | 4 | C11 clears L1 and C1 at VIN. R9 clears C1 and the wide VIN route. R10 and R11 keep the OV sense network between R13, R14, R16 and U5. |
 | 0805 and 1206 | 6 | Four parallel 1 Ω resistors and two parallel 100 µF capacitors |
 
-The fitted passives use 23 distinct order codes. D1–D3 remain 0402 LEDs. Leave C12, R8 and C13 empty. Their footprints have no stencil openings.
+The fitted passives use 24 distinct order codes. D1–D3 remain 0402 LEDs. Leave C12, R8 and C13 empty. Their footprints have no stencil openings.
 
 [TI section 8.2.2.4](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=15) recommends a feedforward zero near 1 kHz above 40 µF. The three local capacitors total 66 µF nominal, approximately 20.52 µF at 5 V from the [Samsung bias curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do). Even adding 5.6 µF nominal for the main matrix gives 26.12 µF. With 75 kΩ, 220 pF would place the zero at 9.65 kHz. Keep C12 open and verify loop response on hardware.
 
@@ -164,7 +172,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 ## Verification record
 
-The [release checker](../../test_code/v4_release_check.py) tests schematic and BOM data, placement, paste and the 11 fabrication files with KiCad 9.0.4. Run from the repository root. The revised board has 55 fitted components, three empty positions and seven rear probes. ERC, schematic parity, DRC, the separate 0.10 mm silk check, matrix DRC and the [80-via audit](verification/vias.csv) passed. Confirm manufacturing of the slot and plated half-holes before ordering. No enclosure fit check.
+The [release checker](../../test_code/v4_release_check.py) tests schematic and BOM data, placement, paste and the 11 fabrication files with KiCad 9.0.4. Run from the repository root. The revised board has 57 fitted components, three empty positions and seven rear probes. ERC, schematic parity, DRC, the separate 0.10 mm silk check, matrix DRC and the [81-via audit](verification/vias.csv) passed. Confirm manufacturing of the slot and plated half-holes before ordering. No enclosure fit check.
 
 The [test report](verification/reconnect.md) records all current rail, drift and protection tests. The [75 matrix cases](exports/v4-matrix-load.csv) cover the 25 compass frames at three battery levels. The ideal 2 kHz pulse estimate reaches 391 mA on page15 and needs 4.51 µF for a 0.20 V droop at TP2 = 3.1 V and 5 V output. Test with the real wiring and load. Firmware host tests passed timing, short transfers, overflow, timeout, wrap and recovery.
 

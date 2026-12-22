@@ -71,8 +71,10 @@ if __name__ == "__main__":
     parser.add_argument("fuse", type=Path)
     parser.add_argument("--corners", action="store_true", help="Equivalent feedback gain sensitivities")
     parser.add_argument("--trim", action="store_true", help="Screen the two adjustment values at the reference extremes")
+    parser.add_argument("--compare", action="store_true", help="Compare three dividers with and without C12")
+    parser.add_argument("--low-cell", action="store_true", help="Compare alternate divider endpoints at 3.1 V")
     args = parser.parse_args()
-    if args.corners and args.trim:
+    if sum((args.corners, args.trim, args.compare, args.low_cell)) > 1:
         parser.error("Choose one sensitivity at a time")
     cases = list(product([3.1, 3.7, 4.2], [16.418, 20.523], [False, True],
                          [0], [40], [289], [75], [10.2]))
@@ -89,6 +91,22 @@ if __name__ == "__main__":
             target = (1 + k) * ref + sign * .00151  # fixed sensitivity for comparison
             top = round(10.2 * (target / .600 - 1), 6)
             cases.append((v, 16.418, wire, 0, 40, 289, top, 10.2))
+    if args.compare:
+        cases = [(v, 16.418, True, c, 40, 289, r, bottom)
+                 for v, (r, bottom), c in product(
+                     [3.1, 3.7, 4.2], [(732, 100), (73.2, 10), (75, 10.2)], [0, 220])]
+    if args.low_cell:
+        cases = []
+        labels = []
+        for (r, bottom, tolerance), sign in product(
+                [(732, 100, .01), (73.2, 10, .001), (75, 10.2, .001)], [-1, 1]):
+            ref = .580 if sign < 0 else .610
+            upper = r * (1 + sign * tolerance)
+            gain = 1 + upper / (bottom * (1 - sign * tolerance))
+            target = ref * gain + sign * upper * 20e-6
+            equivalent = round(bottom * (target / .600 - 1), 6)
+            cases.append((3.1, 16.418, True, 0, 40, 289, equivalent, bottom))
+            labels.append([r, round(ref * 1000)])
     a, b = adapt(library(args.boost, BOOST), library(args.fuse, FUSE))
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(FIELDS[:6] + ["fitted_R1_k", "reference_proxy_mV"] + FIELDS[6:])
@@ -98,5 +116,9 @@ if __name__ == "__main__":
         (root/"ef.lib").write_text(b)
         with ProcessPoolExecutor(max_workers=6, max_tasks_per_child=1) as pool:
             for i, result in enumerate(pool.map(run, [(root, case) for case in cases])):
-                writer.writerow(annotate(result, i, args.corners, args.trim))
+                if args.compare or args.low_cell:
+                    label = labels[i] if args.low_cell else [result[6], ""]
+                    writer.writerow(result[:6] + label + result[6:])
+                else:
+                    writer.writerow(annotate(result, i, args.corners, args.trim))
                 sys.stdout.flush()

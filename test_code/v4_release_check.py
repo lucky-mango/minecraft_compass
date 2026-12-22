@@ -37,17 +37,20 @@ def check_parts(netlist, positions):
     parts = {c.get("ref"): c for c in ET.parse(netlist).findall("components/comp")}
     titles = ET.parse(EXPORTS / "v4-assembly.svg").findall(".//{*}title")
     probes = {f"TP{i}" for i in range(1, 8)}
-    assert set(parts) == set(bom) | probes and len(parts) == 65
+    assert set(parts) == set(bom) | probes and len(parts) == 67
     assert set(bom) == set(orders) == {t.text.split()[0] for t in titles}
-    assert len(titles) == len(bom) == 58
+    assert len(titles) == len(bom) == 60
     assert rows(positions) == rows(EXPORTS / "v4-positions.csv")
     fitted = {r["Ref"] for r in rows(positions)}
-    assert {r["Ref"] for r in rows(positions) if r["Side"] == "bottom"} == {"R23", "R24", "C24"}
-    assert len(fitted) == len(rows(positions)) == 55
+    assert {r["Ref"] for r in rows(positions) if r["Side"] == "bottom"} == {"R23", "R24", "C24", "R25", "R26"}
+    assert len(fitted) == len(rows(positions)) == 57
     assert set(bom) - fitted == {"C12", "C13", "R8"}
     assert "R3" not in parts
     nets = {(node.get("ref"), node.get("pin")): net.get("name")
             for net in ET.parse(netlist).findall("nets/net") for node in net.findall("node")}
+    assert nets["U3", "14"] == nets["R25", "1"] == "/USB_IN"
+    assert nets["U3", "7"] == nets["R25", "2"] == nets["R26", "1"] == "/USB_ON"
+    assert nets["R26", "2"] == "/GND"
     assert nets["R16", "1"] == "/BAT"
     assert {nets[r, "1"] for r in ("C2", "C3", "C24")} == {"/V5"}
     assert {nets[r, "2"] for r in ("C2", "C3", "C24")} == {"/GND"}
@@ -159,7 +162,7 @@ def main():
             "-o", str(fab) + "/", board)
         paste = (fab / "v4-F_Paste.gtp").read_text().splitlines()
         rear = (fab / "v4-B_Paste.gbp").read_text().splitlines()
-        for ref in ("R23", "R24", "C24"):
+        for ref in ("R23", "R24", "C24", "R25", "R26"):
             assert f"%TO.C,{ref}*%" in rear and f"%TO.C,{ref}*%" not in paste
         assert all(f"%TO.C,{ref}*%" not in paste for ref in ("R3", "C12", "C13", "R8"))
         with ZipFile(EXPORTS / "v4-Gerbers.zip") as archive:

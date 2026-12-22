@@ -29,8 +29,9 @@ R12,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,"U5 boost input current limit. 
 "R13, R14, R15",3,Fit,0R,,R_0603_1608Metric,"R13 boost input, R14 XIAO battery and charger, R15 U2 and matrix supply. Isolation jumper, >=1 A",RC0603JR-070RL,Suggested
 "R16, R22, R23, R24",4,Fit,1R HP,CRCW08051R00FKEAHP,R_0805_2012Metric,All four required. R23 and R24 on rear. 0.25 ohm total. Verify repetitive pulses and temperature on prototype.,CRCW08051R00FKEAHP,Design
 R17,1,Fit,100R,,R_0603_1608Metric,Matrix data series resistor on V4. 1% unless specified,RC0603FR-07100RL,Suggested
-R2,1,Fit,10.2k 0.1%,,R_0603_1608Metric,"Lower divider. Keep 100k only at R6, R7 and R18.",TNPW060310K2BEEA,Suggested
-"R6, R7, R18",3,Fit,100k,,R_0603_1608Metric,Battery divider R6/R7 and data bias R18.,RC0603FR-07100KL,Suggested
+R2,1,Fit,10.2k 0.1%,,R_0603_1608Metric,"Lower divider. Keep 100k only at R6, R7, R18 and R25.",TNPW060310K2BEEA,Suggested
+"R6, R7, R18, R25",4,Fit,100k,,R_0603_1608Metric,Battery divider R6/R7 and data bias R18 and USB sense R25.,RC0603FR-07100KL,Suggested
+R26,1,Fit,150k,,R_0603_1608Metric,USB sense to ground.,RC0603FR-07150KL,Suggested
 R20,1,Fit,1k,,R_0603_1608Metric,Limits D2 current on GPIO5. 1% unless specified,RC0603FR-071KL,Suggested
 R21,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,Limits D3 current on GPIO20. 1% unless specified,RC0603FR-072K7L,Suggested
 R19,1,Fit,4.7k,,R_0603_1608Metric,Green D1 current limit. Same resistor as R4 and R5.,RC0603FR-074K7L,Suggested

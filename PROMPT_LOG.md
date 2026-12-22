@@ -284,3 +284,11 @@ Entries summarize requests and results by milestone. The log starts with the V4 
 
 ## 2026-12-22 — V4 electrical uncertainty
 Resumed the requested power review. Audited the saved rail endpoints and added a controlled supply ramp to the passive model. Both Python checks passed. All 12 adjusted cases met the outer limits, 11 met the tighter settled ripple target. The 108 ramp cases peaked at 101 mA passive current. Actual startup, temperature, DC accuracy and battery connection require bench measurements.
+
+## 2026-12-22 — Minimal V4 changes, shake display and thermal relief
+
+Preserved the user's DATA reroute and via edits and all 55 existing placements. Added rear R25/R26, two vias and USB sensing on D6. Added shake-triggered voltage bars, USB display blanking and provisional low-voltage dimming. Updated the schematic, library, assembly and fabrication exports, guide and purchasing files. The revised workbook has 96 controls with 49 existing checks preserved.
+
+The 18 wired feedback comparisons and six low-cell endpoint runs completed. Keep 75 kΩ / 10.2 kΩ with C12 open for individual testing. No fixed pair passed all extremes. Rechecked passive input, bias, bounce, resistor pulse and drift, matrix load and controlled ramp. The XIAO build and host tests passed. ERC, DRC, parity, 0.10 mm silk, matrix DRC, 81 vias across 22 nets and all 11 fabrication files passed. Independent refill and plotted zones matched. All 51 pad-layer contacts showed thermal spokes including two at R26. FreeCAD imported 356 valid solids despite U6/U2 STEP source warnings.
+
+Production remains on hold. Verify voltage and trim, live insertion, pulse sharing, battery ratings, charging, temperature, USB detection, shake thresholds and ADC calibration on hardware. No enclosure testing requested.

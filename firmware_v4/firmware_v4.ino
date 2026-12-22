@@ -423,11 +423,85 @@ int headingToPage(float heading) {
     return static_cast<int>(floorf(page + 0.5f)) % PAGE_COUNT;
 }
 
+// R25/R26 on the USB-sense revision. Earlier boards have floating D6.
+constexpr int USB_SENSE = 21, CELL_ADC = 2;
+bool usbPresent = false, gaugeActive = false, dimNeedle = false;
+uint32_t gaugeStart = 0;
+int cellMv = 0, bars = 0;
+
+void updatePower(uint32_t now) {
+    static uint32_t lastRead = 0, edgeTime = 0;
+    static bool candidate = false;
+    bool raw = digitalRead(USB_SENSE);
+    if (raw != candidate) {
+        candidate = raw;
+        edgeTime = now;
+    }
+    if (now - edgeTime >= 100) usbPresent = candidate;
+    if (cellMv && now - lastRead < 250) return;
+    lastRead = now;
+    int sum = 0;
+    for (int i = 0; i < 16; ++i) sum += analogReadMilliVolts(CELL_ADC);
+    int reading = sum / 8; // Two equal 100k resistors
+    cellMv = cellMv ? (3 * cellMv + reading) / 4 : reading;
+    if (cellMv < 3400) dimNeedle = true;
+    if (cellMv > 3550) dimNeedle = false;
+    // Approximate terminal voltage only. Characterise with the actual pack.
+    const int threshold[] = {2800, 3550, 3720, 3850, 4020};
+    while (bars < 5 && cellMv >= threshold[bars] + 25) ++bars;
+    while (bars > 0 && cellMv < threshold[bars-1] - 25) --bars;
+}
+
+bool shaken(uint32_t now) {
+    static float gravity[3];
+    static int axis = -1, sign = 0, hits = 0;
+    static uint32_t start = 0, last = 0, previous = 0;
+    if (!previous || now - previous > 100) {
+        for (int i=0; i<3; ++i) gravity[i] = accel[i];
+        hits = 0;
+    }
+    previous = now;
+    if (now - start > 600) hits = 0;
+    float delta[3];
+    int strongest = 0;
+    for (int i=0; i<3; ++i) {
+        delta[i] = accel[i] - gravity[i];
+        gravity[i] += delta[i] * 0.12f;
+        if (fabsf(delta[i]) > fabsf(delta[strongest])) strongest = i;
+    }
+    if (!hits) axis = strongest;
+    if (fabsf(delta[axis]) < 14746 || (hits && now - last < 55)) return false;
+    int direction = delta[axis] > 0 ? 1 : -1;
+    if (hits && direction == sign) return false;
+    if (!hits) start = now;
+    sign = direction;
+    last = now;
+    if (++hits < 3) return false;
+    hits = 0;
+    return true;
+}
+
+void showGauge(uint32_t elapsed) {
+    strip.clear();
+    for (int i=0; i<5; ++i) {
+        unsigned color = bars == 1 ? 0x300000 : bars < 4 ? 0x241000 : 0x002800;
+        if (i >= bars) {
+            if (!usbPresent || i != bars || elapsed % 600 >= 300) continue;
+            color = 0x001020;
+        }
+        strip.setPixelColor(19+i, color);
+        strip.setPixelColor(36-i, color);
+    }
+    strip.show();
+}
+
 void showPage(int pageIndex) {
     strip.clear();
     const LEDState* page = pages[pageIndex];
     for (int i = 0; i < pageSizes[pageIndex]; ++i) {
-        strip.setPixelColor(page[i].index, page[i].color);
+        uint32_t color = page[i].color;
+        if (dimNeedle) color = (color & 0xfefefe) >> 1;
+        strip.setPixelColor(page[i].index, color);
     }
     strip.show();
 }
@@ -573,6 +647,7 @@ void serviceSensor(Sensor &s, bool motion, uint32_t now) {
 }
 
 void setup() {
+    pinMode(USB_SENSE, INPUT);
     Serial.begin(115200);
     pinMode(MPU_LED, OUTPUT);
     pinMode(MAG_LED, OUTPUT);
@@ -593,8 +668,34 @@ void setup() {
 
 void loop() {
     const uint32_t now = millis();
+    uint32_t previousImu = imu.lastReady;
     serviceSensor(imu, true, now);
+    updatePower(now);
+    static uint32_t lastGaugeDraw = 0;
+    if (imu.fresh && imu.lastReady != previousImu && shaken(now) && !gaugeActive && cellMv >= 3100) {
+        gaugeActive = true;
+        gaugeStart = now;
+        lastGaugeDraw = now - 100;
+    }
     serviceSensor(mag, false, now);
+    if (gaugeActive && (now - gaugeStart >= 3000 || cellMv < 3100)) {
+        gaugeActive = false;
+        strip.clear();
+        strip.show();
+    }
+    if (gaugeActive || usbPresent || cellMv < 3100) {
+        if (gaugeActive && now - lastGaugeDraw >= 100) {
+            showGauge(now - gaugeStart);
+            lastGaugeDraw = now;
+        } else if (!gaugeActive && displayedPage >= 0) {
+            strip.clear();
+            strip.show();
+        }
+        displayedPage = -1;
+        haveTilt = haveHeading = false;
+        delay(1);
+        return;
+    }
     if (!imu.online || !mag.online || now - imu.lastReady > 200 || now - mag.lastReady > 200) {
         haveTilt = haveHeading = false;
         if (displayedPage >= 0) {

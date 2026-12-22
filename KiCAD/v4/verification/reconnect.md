@@ -12,6 +12,12 @@ The same script checks saved switching results at 3.1, 3.7 and 4.2 V. For the st
 
 Even ideal fixed feedback gain would need to be at least 4.90/0.580 = 8.4483 and at most 5.10/0.610 = 8.3607 for the full PWM specification. Those intervals do not overlap. Select R1 per prototype only after measuring loaded DC. A guaranteed ±0.10 V across unscreened units requires tighter regulation.
 
+## Divider comparison · 22 December
+
+Run the rail command below with --compare or --low-cell. [18 nominal runs](dividers.csv) use the wired 289 mA step, 16.418 µF, and 3.1, 3.7 and 4.2 V. All nine open-C12 runs met the outer limits. Adding 220 pF to 732 kΩ / 100 kΩ exceeded 5.20 V at every input, peaking at 5.264 V.
+
+[Six low-cell sensitivities](low-cell.csv) use opposing 1% tolerances for the original pair and 0.1% for both lower impedance pairs, with ±20 nA leakage sensitivity scaled by the upper resistor. They approximate reference changes with equivalent gain. For 732 kΩ / 100 kΩ the low endpoint failed to reach 4.90 V (zero in the minimum field is a failure marker), the high endpoint reached 5.301 V. For 73.2 kΩ / 10 kΩ the J1 low was 4.809 V and the TP4 high 5.202 V. The 75 kΩ / 10.2 kΩ pair gave 4.818 V and 5.220 V respectively. At the far cable end its low fell to 4.781 V. Keep the current pair for the larger low-side margin and use individual screening below. Fixed production approval remains blocked. The model excludes the MCU and the USB sensing circuit. The existing replug results cover the same power components and do not simulate extracted parasitics.
+
 ## Choosing R1
 
 Start with 75 kΩ and 10.2 kΩ (R1 and R2, 0603, 0.1%). Keep C12 open. C2 and C3 remain beside U1. C24 adds one more of the same 22 µF 0603 parts on the back. The [Samsung bias curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do) suggests about 20.52 µF combined at 5 V. Use the actual three capacitors and verify loop stability. The [TI 1 kHz recommendation](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=15) is for larger effective capacitance. At 75 kΩ the former 220 pF gives 9.65 kHz.
@@ -51,7 +57,7 @@ Use the equivalent rectangular width E/Ppeak. Compare 1–100 µs against conser
 
 [TI switching results](reconnect.csv) include 20 attempts and all 14 distinct scenarios. Nine V4 attempts completed. Four V3 attempts stopped and other step sizes completed those scenarios. The 25 mΩ, 1 µH cold case reached 8.015 V at V3 VIN and 4.249 V at V4 VIN under light load. The V4 low-resistance replug reached 4.254 V at VIN. The highest V4 replug output was 5.13447 V versus 5.37901 V previously. Non-fault SW reached 5.745 V rounded up. The simulated SW short drives VIN negative, outside the valid model range. It cannot establish the cause of the V3 failure.
 
-[TI page 18](../../../Datasheets/tps61023.pdf#page=18) prioritizes C2 and the switching loop. C2 retains 1.44 mm to VOUT and 1.21 mm to GND on top, both without vias. C24 supplements those local capacitors. The longer ground paths for C1/C11 (8.52/7.52 mm) and C5/C6 (13.16/11.23 mm) remain. All 45 front ground pads use thermal relief. Some have fewer than four exits. See the [measurements](front-ground.csv), [via map](vias.png) and [copper](planes.png). The STEP import exposed 350 valid solids. KiCad logged pre-existing source warnings for U6 and U2. No enclosure fit check.
+[TI page 18](../../../Datasheets/tps61023.pdf#page=18) prioritizes C2 and the switching loop. C2 retains 1.44 mm to VOUT and 1.21 mm to GND on top, both without vias. C24 supplements those local capacitors. The longer ground paths for C1/C11 (8.52/7.52 mm) and C5/C6 (13.16/11.23 mm) remain. All 45 front ground pads use thermal relief. Some have fewer than four exits. See the [measurements](front-ground.csv), [via map](vias.png) and [copper](planes.png). FreeCAD 1.0 imported 356 valid solids including the USB divider and pads. KiCad logged pre-existing source warnings for U6 and U2. No enclosure fit check.
 
 ## Repeating the tests
 
