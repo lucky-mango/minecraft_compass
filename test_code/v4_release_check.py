@@ -37,19 +37,24 @@ def check_parts(netlist, positions):
     parts = {c.get("ref"): c for c in ET.parse(netlist).findall("components/comp")}
     titles = ET.parse(EXPORTS / "v4-assembly.svg").findall(".//{*}title")
     probes = {f"TP{i}" for i in range(1, 8)}
-    assert set(parts) == set(bom) | probes and len(parts) == 67
+    assert set(parts) == set(bom) | probes and len(parts) == 68
     assert set(bom) == set(orders) == {t.text.split()[0] for t in titles}
-    assert len(titles) == len(bom) == 60
+    assert len(titles) == len(bom) == 61
     assert rows(positions) == rows(EXPORTS / "v4-positions.csv")
     fitted = {r["Ref"] for r in rows(positions)}
-    assert {r["Ref"] for r in rows(positions) if r["Side"] == "bottom"} == {"R23", "R24", "C24", "R25", "R26"}
-    assert len(fitted) == len(rows(positions)) == 57
+    assert {r["Ref"] for r in rows(positions) if r["Side"] == "bottom"} == {"R23", "R24", "C24", "R25", "R26", "R27"}
+    assert len(fitted) == len(rows(positions)) == 58
     assert set(bom) - fitted == {"C12", "C13", "R8"}
     assert "R3" not in parts
     nets = {(node.get("ref"), node.get("pin")): net.get("name")
             for net in ET.parse(netlist).findall("nets/net") for node in net.findall("node")}
     assert nets["U3", "14"] == nets["R25", "1"] == "/USB_IN"
-    assert nets["U3", "7"] == nets["R25", "2"] == nets["R26", "1"] == "/USB_ON"
+    assert nets["U3", "9"] == nets["R25", "2"] == nets["R26", "1"] == "/USB_ON"
+    assert nets["U3", "7"] == nets["U2", "2"] == "/DATA"
+    assert nets["U3", "1"] == nets["R27", "1"] == "/BOOT2"
+    assert nets["R27", "2"] == nets["U3", "12"] == "/V3V3"
+    assert nets["U3", "3"] == nets["U4", "12"] == "/INT"
+    assert nets["U3", "11"] == nets["IC1", "15"] == "/DRDY"
     assert nets["R26", "2"] == "/GND"
     assert nets["R16", "1"] == "/BAT"
     assert {nets[r, "1"] for r in ("C2", "C3", "C24")} == {"/V5"}
@@ -62,13 +67,13 @@ def check_parts(netlist, positions):
     for ref in ("C17", "C23"):
         assert bom[ref]["Order code"] == "GRM31CR61A107MEA8L"
     assert nets["U4", "9"] == nets["U4", "18"] == "/GND"
-    assert nets["R6", "1"] == nets["R7", "2"] == nets["U3", "1"] == "/ADC"
+    assert nets["R6", "1"] == nets["R7", "2"] == nets["U3", "2"] == "/ADC"
     assert nets["R6", "2"] == "/GND" and nets["R7", "1"] == "/CELL"
     assert {nets["C12", p] for p in ("1", "2")} == {"/V5", "/FB"}
     assert {r for r in fitted if r.startswith(("C", "R")) and
             "_0402_" in bom[r]["Footprint"]} == {"C11", "R9", "R10", "R11"}
     for group in (("C1", "C4"), ("C5", "C6", "C8", "C18", "C20", "C21"),
-                  ("R4", "R5", "R19"), ("R12", "R21"), ("R6", "R7", "R18"), ("C2", "C3", "C24")):
+                  ("R4", "R5", "R19", "R27"), ("R12", "R21"), ("R6", "R7", "R18"), ("C2", "C3", "C24")):
         assert len({(bom[r]["Order code"], bom[r]["Footprint"]) for r in group}) == 1
     purchases = rows(EXPORTS / "v4-shopping-list.csv")
     assert len({r["Part number"] for r in purchases}) == len(purchases)
@@ -162,7 +167,7 @@ def main():
             "-o", str(fab) + "/", board)
         paste = (fab / "v4-F_Paste.gtp").read_text().splitlines()
         rear = (fab / "v4-B_Paste.gbp").read_text().splitlines()
-        for ref in ("R23", "R24", "C24", "R25", "R26"):
+        for ref in ("R23", "R24", "C24", "R25", "R26", "R27"):
             assert f"%TO.C,{ref}*%" in rear and f"%TO.C,{ref}*%" not in paste
         assert all(f"%TO.C,{ref}*%" not in paste for ref in ("R3", "C12", "C13", "R8"))
         with ZipFile(EXPORTS / "v4-Gerbers.zip") as archive:

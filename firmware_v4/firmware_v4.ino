@@ -2,7 +2,7 @@
 #include <Wire.h>
 #include <math.h>
 
-constexpr int LED_PIN = 3;
+constexpr int LED_PIN = 21;
 constexpr int LED_COUNT = 56;
 // V4 with 2.7 kOhm at R12. Budgeted for the compass frames below only.
 // Keep 50 on earlier boards with the 4.42 kOhm current-limit resistor.
@@ -423,8 +423,9 @@ int headingToPage(float heading) {
     return static_cast<int>(floorf(page + 0.5f)) % PAGE_COUNT;
 }
 
-// R25/R26 on the USB-sense revision. Earlier boards have floating D6.
-constexpr int USB_SENSE = 21, CELL_ADC = 2;
+// Pin revision: battery ADC on D1, USB sense on D8, matrix data on D6.
+// R27 pulls the unused GPIO2 high at reset. Keep MPU INT on RTC GPIO4.
+constexpr int USB_SENSE = 8, CELL_ADC = 3;
 bool usbPresent = false, gaugeActive = false, dimNeedle = false;
 uint32_t gaugeStart = 0;
 int cellMv = 0, bars = 0;
@@ -647,6 +648,8 @@ void serviceSensor(Sensor &s, bool motion, uint32_t now) {
 }
 
 void setup() {
+    digitalWrite(LED_PIN, LOW);
+    pinMode(LED_PIN, OUTPUT);
     pinMode(USB_SENSE, INPUT);
     Serial.begin(115200);
     pinMode(MPU_LED, OUTPUT);

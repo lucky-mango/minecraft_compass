@@ -28,9 +28,9 @@ C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 
 R1,1,Suggested,Vishay,TNPW060375K0BEEA,75 kΩ · upper feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060375k0beea/res-75k-0-1-0-125w-thin-film-smd/dp/3975698,6
 R2,1,Suggested,Vishay,TNPW060310K2BEEA,10.2 kΩ · lower feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060310k2beea/res-10k2-0-1-0-125w-thin-film/dp/3975641RL,6
 R6 R7 R18 R25,4,Suggested,Yageo,RC0603FR-07100KL,100 kΩ · ADC / data / USB,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100KL&post_type=product,6
-R26,1,Suggested,Yageo,RC0603FR-07150KL,150 kΩ · USB sense lower,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07150KL&post_type=product,6
+R26,1,Suggested,Yageo,RC0603FR-07150KL,150 kΩ · USB sense lower,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07150KL&post_type=product,21
 R19,1,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · green D1,0603 · 1% · 100 mW,Robu,With R4,,0,,0,https://robu.in/?s=RC0603FR-074K7L&post_type=product,6
-R4 R5,2,Suggested,Yageo,RC0603FR-074K7L,4.7 kΩ · I²C pull-ups,0603 · 1% · 100 mW,Robu,Cart / search,,3,,,https://robu.in/?s=RC0603FR-074K7L&post_type=product,6
+R4 R5 R27,3,Suggested,Yageo,RC0603FR-074K7L,4.7 kohm / I2C and GPIO2 pull-ups,0603 · 1% · 100 mW,Robu,Cart / search,,3,,,https://robu.in/?s=RC0603FR-074K7L&post_type=product,6
 R9,1,Suggested,Yageo,RC0402FR-0747KL,47 kΩ · enable pull-up,0402 · 1% · 62.5 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0402FR-0747KL&post_type=product,6
 R10,1,Suggested,Yageo,RT0402BRD0731K6L,31.6 kΩ · upper OV sense,0402 · 0.1% · 62.5 mW,LionCircuits,Check MOQ,,,,,https://www.lioncircuits.com/parts/RT0402BRD0731K6L,6
 R11,1,Suggested,Yageo,RT0402BRD0710KL,10 kΩ · lower OV sense,0402 · 0.1% · 62.5 mW,Robu,Cart / search,,,,,https://robu.in/?s=RT0402BRD0710KL&post_type=product,6
