@@ -306,3 +306,9 @@ Updated guide page 19 to distinguish an initial current-limited TP4 bench check 
 ## 2026-12-23 · Add the V4 first-power-up test procedure
 
 Added page 20 to the BOM and Power Guide with a 47 ohm, 1 W temporary series lead diagram, J3 polarity, open R14/R15 setup, TP4 meter check and instructions for an inconclusive startup. Added ordered prototype cases for controlled startup, sensors, matrix load, reconnect waveforms and USB charging. The resistor check does not qualify load or live insertion. Verified the rendered page, contents link, existing bookmarks and links. PCB, BOM and manufacturing data unchanged. Physical measurements remain pending.
+
+## 2026-12-24 · Correct the imported V4 board in Cuprio
+
+The owner asked to fix Cuprio's U1/C11 overlap and subsequent errors while preserving placement. Corrected U1's imported body from 1.7 x 1.7 x 1.5 mm to the TI DRL0006A maximum 1.3 x 1.7 x 0.6 mm. Component positions and pad net assignments were retained. Cuprio revalidation reported three ground/3V3 opens. A restricted finish operation repaired those nets while holding other nets fixed and regenerated the fills. Removed two new closely drilled ground vias and reconnected through existing ones. Cuprio revision 7 reports 137/137 connections, zero layout errors and zero schematic warnings.
+
+Electrical review leaves VIN, V5 and 3V3 unmeasured. Manufacturer review flags existing annular rings for PCBWay and warns about the edge-clearance setting and small labels. Manufacturer selection is pending. The internal battery half-holes need fab review. Copper and artwork must be checked in the actual downloaded draft before fabrication. Only the owner can sign off or download the Cuprio draft. The Cuprio changes have not been exported into KiCad, PDFs or local fabrication data. Local KiCad edits and backups remain outside this milestone.
