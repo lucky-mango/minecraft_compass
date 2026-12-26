@@ -4,9 +4,19 @@
 
 **Prototype only. Hold fabrication and live battery tests.** The revised model meets 4.80–5.20 V in the nominal load sweep. A high reference sensitivity still reaches 5.240 V. Use the [measurements and qualification procedure](verification/reconnect.md) before approving a build.
 
+## Reading the silkscreen · 26 December 2026
+
+All 22 capacitors and 26 resistors have a reference using V3's 0.8 × 0.8 mm lettering and 0.15 mm strokes. See the [front](exports/v4-top.png) and [back](exports/v4-bottom.png) with components installed.
+
+- **Unboxed** references are on the component side. The six fitted rear parts are R23–R27 and C24.
+- **BOX = FRONT** on the back identifies nearby front parts where a full-size label would cover a pad or component. The five boxes identify R19/R20, R22, R11/R10, R17/R18 and the group C13/C3/R8/C2/C11. Flip the board left to right to locate these parts. Keep the USB connector on the left when reading the front and on the right when reading the back.
+- **Leave C12, C13 and R8 empty** for the initial build. A box indicates the mounting side only. Use the [assembly map](exports/v4-assembly.svg) to confirm the exact pads.
+
+Use the local [Gerber archive](exports/v4-Gerbers.zip) for this artwork. The signed Cuprio V4-2 revision 1 archive predates these labels and omits the local U3 and U5 stencil windows.
+
 ## Local routing revision · 26 December 2026
 
-Use the local [board](v4.kicad_pcb) with the [updated placement file](exports/v4-positions.csv). C11 is at (114.60, 62.05) mm, rotated 90° beside U1. Its VIN end faces C1. The new ground via beside it has a 0.55 mm land and 0.30 mm drill. The VIN run between C1 and C20 is 0.40 mm wide. The BOOT2 drill now clears the XIAO pad. The firmware, BOM and three empty tuning positions are unchanged. This revision is local to the KiCad project and its Git exports. Cuprio retains the earlier layout.
+Use the local [board](v4.kicad_pcb) with the [updated placement file](exports/v4-positions.csv). C11 is at (114.60, 62.05) mm, rotated 90° beside U1. Its VIN end faces C1. The new ground via beside it has a 0.55 mm land and 0.30 mm drill. The VIN run between C1 and C20 is 0.40 mm wide. The BOOT2 drill now clears the XIAO pad. The firmware, BOM and three empty tuning positions are unchanged. This revision is local to the KiCad project and its Git exports. The signed Cuprio V4-2 import used this copper before the local silkscreen update.
 
 See [the routing measurements](verification/README.md#local-routing-checks--26-december-2026) for the thermal spokes, bypass paths and remaining manufacturing limits.
 
@@ -81,7 +91,7 @@ R6 and R7 remain fitted. The ADC pin sees half the cell voltage, nominally 2.1 V
 
 For C9 use **220 nF**. [GRM188R71H224KAC4D](https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525) is the 50 V option. The earlier cart entry ending in 223KA01D is 22 nF. Skip the duplicate 10 Ω entries, 7 pF, 10 pF, 2.2 nH, 121 kΩ, 560 Ω and 0402 1 kΩ for this build. R20 takes 1 kΩ in 0603.
 
-With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The housing covers these front legends after assembly. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
+With USB on the left, J1 reads DIN (3), 5V (2), GND (1) from top to bottom. The labels run along the right edge of the connector on the front. Read them before plugging in the cable. DIN identifies the matrix destination of the board's DOUT signal. J3 has + above −. The 5V, MPU and MAG labels sit beside their respective LEDs.
 
 **18 December 2026 indicator revision.** D1 monitors the boost output at TP4, before R15. U6 is the [Microchip TCM809LENB713](https://ww1.microchip.com/downloads/en/devicedoc/21661e.pdf). Its active-low reset output goes high after V5 stays above the threshold for 140–560 ms. The threshold is 4.63 V nominal, 4.56–4.70 V at 25 °C and 4.50–4.75 V over temperature. A sustained undervoltage turns D1 off. Very brief dips can be filtered. Check TP4 and TP7 against TP5 for voltage accuracy and load droop. This detector cannot indicate overvoltage or an open R15.
 
@@ -89,13 +99,13 @@ U6 pin 1 is ground, pin 2 drives R19 and pin 3 senses V5 with C18 nearby. [eleme
 
 The original [SN74AHCT1G125DBVR](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) accepts a logic high from 2 V and runs from LED5 (4.5–5.5 V). U2 pins 1 and 3 go to ground, 2 to DATA, 4 to R17 and 5 to LED5. C20 bypasses pin 5. Order the DBV package with 0.95 mm pitch. The [DCKR variant](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf#page=23) uses 0.65 mm pitch and will not fit. [element14 India](https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389) listed a five-piece minimum at ₹68.25 before shipping. Recheck price and UK dispatch. TI also lists [TPS61023DRLT](https://www.ti.com/product/TPS61023/part-details/TPS61023DRLT) as a carrier option for U1.
 
-The GND legend at J1 moved down 0.03 mm for silk clearance. TP1 remains at (103.80, 42.85) mm and TP6 reads 3V3 on the V3V3 net.
+TP1 remains at (103.80, 42.85) mm and TP6 reads 3V3 on the V3V3 net.
 
 The V3 redstone graphics are board silkscreen polygons. The back keeps the original centre at (96.4, 46.4) mm. The front keeps the original size and X coordinate, with its centre 2.15 mm lower at (116.5, 69.65) mm to clear U2 and C20. Both are visible in the board previews. The assembly map remains a component locator.
 
 The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each marked with its TP number and signal. Probe from the back with USB on the right. The SW probe location remains the top-side L1 termination, with no separate test pad or stub.
 
-R23 through R27 and C24 are on the rear. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO21 through U2 and R17 to J1 pin 3.
+R23 through R27 and C24 are on the rear. Use the [assembly map](exports/v4-assembly.svg) for IC and module positions. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO21 through U2 and R17 to J1 pin 3.
 
 The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 below U1 and C11 to its right bypass VIN. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Widened local VIN and V5 traces and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 

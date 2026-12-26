@@ -2,6 +2,14 @@
 
 **Start with the [revised battery network](reconnect.md).** Assembly remains on hold for the reference spread and physical pulse, thermal and stability checks. Earlier simulations below retain their original test conditions.
 
+## Silkscreen verification · 26 December 2026
+
+The local board has 30 front and 18 rear resistor and capacitor labels. Twelve of the rear labels are boxed to identify front components. All 48 are visible KiCad reference fields. Field centres are within 3.29 mm of the corresponding footprint origins. The connector legends use the same 0.8 × 0.8 mm size and 0.15 mm stroke.
+
+KiCad ERC, DRC, schematic parity and a separate 0.10 mm silk-clearance run passed. The extra geometry check found no reference or connector text crossing a via drill or solder-mask opening. R1 has about 0.054 mm to the nearest mask opening and the battery plus mark about 0.070 mm. Check the fabricator's silk clipping preview at both points and at J1 along the board edge. Physical print registration remains untested.
+
+The new local Gerbers differ from the preceding local release only on the two silkscreen layers. All 11 archive files passed comparison with fresh KiCad exports. The via audit again found continuity on all 23 via nets and no bridges. This artwork update leaves the electrical qualification below unchanged.
+
 ## Local routing checks · 26 December 2026
 
 The incoming KiCad board had four DRC errors. The VIN segment beside C1 had 0.120 mm clearance to its ground pad and 0.1505 mm to the front pour. The added GND via had a 0.40 mm land and 0.20 mm drill. The revised VIN segment is 0.40 mm wide, with 0.185 mm to C1 and at least 0.180 mm to the ground pour. Via 72 at (113.95, 61.90) mm has a 0.55 mm land, a 0.30 mm drill and 0.205 mm to VIN. The project rules and exclusions were unchanged.
