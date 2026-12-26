@@ -4,11 +4,17 @@
 
 **Prototype only. Hold fabrication and live battery tests.** The revised model meets 4.80–5.20 V in the nominal load sweep. A high reference sensitivity still reaches 5.240 V. Use the [measurements and qualification procedure](verification/reconnect.md) before approving a build.
 
+## Local routing revision · 26 December 2026
+
+Use the local [board](v4.kicad_pcb) with the [updated placement file](exports/v4-positions.csv). C11 is at (114.60, 62.05) mm, rotated 90° beside U1. Its VIN end faces C1. The new ground via beside it has a 0.55 mm land and 0.30 mm drill. The VIN run between C1 and C20 is 0.40 mm wide. The BOOT2 drill now clears the XIAO pad. The firmware, BOM and three empty tuning positions are unchanged. This revision is local to the KiCad project and its Git exports. Cuprio retains the earlier layout.
+
+See [the routing measurements](verification/README.md#local-routing-checks--26-december-2026) for the thermal spokes, bypass paths and remaining manufacturing limits.
+
 ## GPIO boot fix · 24 December 2026
 
 Use the matching PCB and firmware revision. Battery ADC moves from GPIO2 to GPIO3, matrix DATA from GPIO3 to GPIO21, and USB presence from GPIO21 to GPIO8. R27 is a fitted rear 4.7 kΩ 0603 pull-up from GPIO2 to 3.3 V. It shares RC0603FR-074K7L with R4, R5 and R19. MPU INT stays on GPIO4 for future wake work, QMC DRDY on GPIO10, activity LEDs on GPIO5/20 and I²C on GPIO6/7.
 
-U1 and C11 retain their original positions. Cuprio's overlap came from its oversized imported U1 body. The corrected maximum body is 1.3 × 1.7 × 0.6 mm from TI DRL0006A. The local footprint already had the correct body. All existing component poses, holes, slot and outline remain fixed. The local BAT_F open between U5 pins 3 and 4 was repaired with a short trace. The user's routing, via and silk edits are included in the matching exports.
+The 24 December pin change kept U1 and C11 in place. The later local rotation of C11 is shown above. Cuprio's overlap came from its oversized imported U1 body. The corrected maximum body is 1.3 × 1.7 × 0.6 mm from TI DRL0006A. The local footprint already had the correct body. The local BAT_F open between U5 pins 3 and 4 was repaired with a short trace. The user's routing, via and silk edits are included in the matching exports.
 
 GPIO2 high at reset follows Espressif's glitch recommendation. GPIO8 must be high for ROM download with GPIO9 low. The USB divider provides about 3.0 V at 5 V VBUS. Check battery cold boot, USB insertion, reset and manual USB download on hardware. GPIO21 is also ROM UART TX and may produce serial activity before setup. Firmware drives it low immediately and uses USB CDC, but first-pixel reset flashes still need a scope check. Do not burn eFuses to suppress logs. Hardware shake-to-wake remains future firmware work.
 
@@ -28,13 +34,13 @@ Use 75 kΩ and 10.2 kΩ precision 0603 resistors at R1 and R2. Leave C12, C13 an
 
 ## Copper revision · 21 December 2026
 
-The [rear via map](verification/vias.png) identifies all 82 vias. See the [per-via measurements](verification/vias.csv) and [connectivity check](verification/README.md#via-audit--24-december-2026) for both sides.
+The [rear via map](verification/vias.png) identifies all 83 vias. See the [per-via measurements](verification/vias.csv) and [connectivity check](verification/README.md#via-audit--26-december-2026) for both sides.
 
 [Inspect the current copper map](verification/planes.png) with both sides viewed from above. The only front fill is GND. The rear power pours are 3.3 V and LED5 after R15. Local rear ground returns include the area under U1 required by the [TI layout guidance](../../Datasheets/tps61023.pdf#page=18). R15 still isolates V5 from LED5.
 
 All 45 front ground pads now use thermal relief. TP5, TP6 and TP7 each have four 0.25 mm spokes. Other test pads use individual traces. Short ground routes supplement constrained spokes, including at the battery slot on both sides. Vias remain solid. See the [pad audit and battery reconnect tests](verification/reconnect.md) for exceptions to four-way symmetry and outstanding risks.
 
-The [fabrication ZIP](exports/v4-Gerbers.zip) includes 82 vias and two battery drills. The [STEP](exports/v4.step), [top](exports/v4-top.png) and [bottom](exports/v4-bottom.png) show the revised board. The ZIP is for design review pending electrical qualification.
+The [fabrication ZIP](exports/v4-Gerbers.zip) includes 83 vias and two battery drills. The [STEP](exports/v4.step), [top](exports/v4-top.png) and [bottom](exports/v4-bottom.png) show the revised board. The ZIP is for design review pending electrical qualification.
 
 ## Full-brightness needle · 19 December 2026
 
@@ -91,7 +97,7 @@ The [bottom view](exports/v4-bottom.png) shows the seven 1 mm test pads, each ma
 
 R23 through R27 and C24 are on the rear. Use the [assembly map](exports/v4-assembly.svg) for references omitted from the silkscreen. The five-pin level shifter U2 sits below L1, just left of the lower-right mounting hole with USB on the left. See section 08 of the [schematic](exports/v4-schematic.pdf) for the signal path from GPIO21 through U2 and R17 to J1 pin 3.
 
-The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 and C11 bypass VIN below U1. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Widened local VIN and V5 traces and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
+The power stage follows the orientation of [TPS61023 Figure 10-1, page 18](../../Datasheets/tps61023.pdf#page=18) rotated 90° counterclockwise. C2 and C3 bridge V5 and GND above U1. C1 below U1 and C11 to its right bypass VIN. L1 is to the right and the feedback divider is to the left. L1 moved 0.15 mm toward U1. Widened local VIN and V5 traces and stitching vias support the power paths. The optional snubber, via count and pour shapes differ from the example.
 
 ## Passive sizes and placement
 
@@ -148,7 +154,7 @@ Orange replaces amber for the magnetometer. These are generic parts. The listing
 The BatteryPower net class defaults to 0.80 mm for BAT, BAT_F and VIN. XiaoBattery defaults to 0.60 mm for CELL. These are routing defaults. Check local widths again after editing.
 
 - BAT runs at 0.80 mm from J3 toward R14 and R13. CELL has a short 0.50 mm connection to the two 0.30 mm drilled vias at R14 and 0.60 mm along the main run. The thinner branch feeds R7.
-- BAT_F uses 0.80 mm from R13 toward C16, with a 0.55 mm branch into U5 pin 4 and a 0.40 mm connection to pin 3. The narrow R10 trace is a sense connection. Check transients at U5.
+- BAT_F uses 0.80 mm from R13 toward C16, with a 0.40 mm branch into U5 pin 4 and a 0.40 mm connection to pin 3. The narrow R10 trace is a sense connection. Check transients at U5.
 - VIN leaves U5 on a short 0.35 mm escape and expands to 0.65 mm and then 0.80 mm. Check voltage drop under load, including the 0.52 mm run near the feedback network and the 0.32 and 0.50 mm SW sections.
 - A 45° routing grid applies to track directions. Three-way branches and multiple connections inside pads can still have perpendicular arms. Verify voltage drop and temperature at the intended load before production.
 
@@ -184,7 +190,7 @@ GPIO6/7 are SDA/SCL. GPIO4 listens to MPU INT and GPIO10 to QMC DRDY. Successful
 
 ## Verification record
 
-The [release checker](../../test_code/v4_release_check.py) tests schematic and BOM data, placement, paste and the 11 fabrication files with KiCad 9.0.4. Run from the repository root. The revised board has 58 fitted components, three empty positions and seven rear probes. ERC, schematic parity, DRC, the separate 0.10 mm silk check, matrix DRC and the [82-via audit](verification/vias.csv) passed. Confirm manufacturing of the slot and plated half-holes before ordering. No enclosure fit check.
+The [release checker](../../test_code/v4_release_check.py) tests schematic and BOM data, placement, paste and the 11 fabrication files with KiCad 9.0.4. Run from the repository root. The revised board has 58 fitted components, three empty positions and seven rear probes. ERC, schematic parity, DRC, the separate 0.10 mm silk check, matrix DRC and the [83-via audit](verification/vias.csv) passed. Confirm manufacturing of the slot and plated half-holes before ordering. No enclosure fit check.
 
 The [test report](verification/reconnect.md) records all current rail, drift and protection tests. The [75 matrix cases](exports/v4-matrix-load.csv) cover the 25 compass frames at three battery levels. The ideal 2 kHz pulse estimate reaches 391 mA on page15 and needs 4.51 µF for a 0.20 V droop at TP2 = 3.1 V and 5 V output. Test with the real wiring and load. Firmware host tests passed timing, short transfers, overflow, timeout, wrap and recovery.
 

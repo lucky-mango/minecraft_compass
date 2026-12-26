@@ -1,8 +1,25 @@
-# Compact V4 verification · 21 December 2026
+# Compact V4 verification · 26 December 2026
 
 **Start with the [revised battery network](reconnect.md).** Assembly remains on hold for the reference spread and physical pulse, thermal and stability checks. Earlier simulations below retain their original test conditions.
 
-## Pin revision checks · 24 December 2026
+## Local routing checks · 26 December 2026
+
+The incoming KiCad board had four DRC errors. The VIN segment beside C1 had 0.120 mm clearance to its ground pad and 0.1505 mm to the front pour. The added GND via had a 0.40 mm land and 0.20 mm drill. The revised VIN segment is 0.40 mm wide, with 0.185 mm to C1 and at least 0.180 mm to the ground pour. Via 72 at (113.95, 61.90) mm has a 0.55 mm land, a 0.30 mm drill and 0.205 mm to VIN. The project rules and exclusions were unchanged.
+
+The BAT_F feed to U5 pin 4 now measures 0.40 mm throughout the short branch. Removed a coincident 0.25 mm segment and a near-zero V5 segment inside U1. The 0.22 mm VIN and V5 runs terminate at TP2 and TP4. All 428 track sections are axial or diagonal within 0.00001 mm. The BOOT2 via moved 0.40 mm clear of the XIAO pad. The previous ZIP failed the new solder-mask check there.
+
+| Bypass path | Incoming rotated board | Corrected local board |
+|---|---:|---:|
+| C11 to U1 VIN | 1.70 mm | 1.66 mm |
+| C11 to U1 GND | 6.76 mm | 6.65 mm |
+| C1 to U1 VIN / GND | 1.77 / 8.78 mm | 1.77 / 8.78 mm |
+| C2 to U1 VOUT / GND | 1.44 / 1.21 mm | 1.44 / 1.21 mm |
+
+These are approximate pad-centre paths on the 25 µm copper grid. Each input ground return uses two vias. Compared with the earlier published horizontal C11, the VIN path grew from about 0.65 mm and the ground path shortened from 7.52 mm. The nearest U1/C11 pad edges are 0.94 mm apart. The [TI page 18](../../../Datasheets/tps61023.pdf#page=18) critical C2 loop stays on the front, the SW path is unchanged and the rear GND pour covers the U1 body. The paths do not establish ripple or stability.
+
+ERC, board DRC, schematic parity and the separate 0.10 mm silkscreen check passed. All 11 files match fresh exports. A second fill and the plotted zones match the saved pours. All 52 pad-layer contacts retain thermal relief. C1 and C11 now each have two ground spokes, down from three in the earlier horizontal layout. FreeCAD validated 359 STEP solids. The XIAO build and host tests passed. The 75 matrix cases, 36 passive input steps and 108 controlled ramps were repeated. The existing switching data still have six of twelve fixed-divider endpoint cases above 5.20 V. No new hardware measurements or switching simulations were made.
+
+## Earlier pin revision · 24 December 2026
 
 ERC, DRC, schematic parity, a separate 0.10 mm silk-clearance run and the 11-member fabrication comparison pass. The fitted BOM, purchasing totals and positions agree at 58 parts. All existing footprint poses match the user's starting board. R27 is the only added footprint. A pre-existing BAT_F open between U5 pins 3 and 4 was repaired. U1/C11 and the TI page 18 power-stage placement stay fixed. The decoupler locations and switching loop have not moved.
 
@@ -12,21 +29,21 @@ The XIAO build passes with USB CDC enabled and debug output disabled. Host tests
 
 The unchanged power-model checks still report 15/15 nominal cases in range, 6/12 fixed-divider endpoint sensitivities above 5.20 V, and 12/12 adjusted endpoint cases in range. These pin edits do not resolve the existing electrical qualification hold. No physical voltage, pulse, temperature or stability result has been added. Cuprio revision 11 reports no layout or schematic warnings and 139/139 connections, with VIN/V5/3.3 V unmeasured and fabrication advisories still open. Its copper and local KiCad are independent revisions with matching pin assignments.
 
-## Via audit · 24 December 2026
+## Via audit · 26 December 2026
 
-**No bare-board short between GND and either 5 V net.** The [numbered rear view](vias.png) uses the front-view coordinate system. The [82-row audit](vias.csv) lists the copper touching each via, its nearest other net on each layer and rear power clearances. There are 33 ground vias. The GPIO pin revision includes the new BOOT2 and relocated USB_ON transitions. The DATA transition reuses the former USB_ON via.
+**No bare-board short between GND and either 5 V net.** The [numbered rear view](vias.png) uses the front-view coordinate system. The [83-row audit](vias.csv) lists the copper touching each via, its nearest other net on each layer and rear power clearances. There are 34 ground vias. The GPIO pin revision includes the new BOOT2 and relocated USB_ON transitions. The DATA transition reuses the former USB_ON via.
 
 | Rear power net | Closest ground via | X, Y in mm | Via edge to power copper |
 |---|---:|---:|---:|
 | LED5 after R15 | 71 | 113.95, 56.95 | 0.3812 mm |
 | V5 before R15 | 50 | 107.35, 59.35 | 1.2337 mm |
-| V3V3 | 74 | 115.35, 49.45 | 0.3605 mm |
+| V3V3 | 75 | 115.35, 49.45 | 0.3605 mm |
 
 The measurements start at each via's outer copper edge. Ground fill can extend beyond that edge, so the actual etched gap between pours can be narrower. Across all vias the minimum distance to another net was 0.1500 mm on the front and 0.1703 mm on the rear. The project minimum is 0.15 mm. KiCad checked the entire layout with no DRC exclusions. An independent refill matched all via results.
 
-Run `python test_code/v4_via_audit.py` from the repository root with Shapely 2 and Python 3.11 or newer. The [checker](../../../test_code/v4_via_audit.py) reads both copper files and the mixed drill file from the fabrication ZIP. It checks via positions, diameters, drills and net labels against the saved board. It first joins touching copper shapes and plated holes by geometry, then checks the labels on each connected group. All 23 nets containing vias were continuous. In the previous revision an in-memory bridge between via 68 and LED5 triggered a short failure as expected. No test bridge was written to the board or ZIP.
+Run `python test_code/v4_via_audit.py` from the repository root with Shapely 2 and Python 3.11 or newer. The [checker](../../../test_code/v4_via_audit.py) reads both copper layers, both solder-mask layers and the mixed drill file from the fabrication ZIP. It checks via positions, diameters, drills and net labels against the saved board. It first joins touching copper shapes and plated holes by geometry, then checks the labels on each connected group. All 23 nets containing vias were continuous. In the previous revision an in-memory bridge between via 68 and LED5 triggered a short failure as expected. No test bridge was written to the board or ZIP.
 
-The refreshed ZIP includes the revised input network and the previous ground correction between C11 and C1. Both pads still have three ground connections. ERC, DRC, schematic parity and the 11-file release comparison passed. These checks cover design data. Inspect and measure the assembled board before applying power.
+Minimum nominal drill-edge gaps to mask openings are 0.135 mm front and 0.133 mm rear. This checks artwork only. The smallest annular ring is 0.10 mm. Confirm that the selected fabricator supports this and the plated battery slot. A 0.15 mm ring requirement would need further layout work. ERC, DRC, schematic parity and the 11-file release comparison passed. These checks cover design data. Inspect and measure the assembled board before applying power.
 
 ## Historical results before R22 and C23
 

@@ -1,7 +1,7 @@
 layer,pad,net,zone_spokes,arc_lengths_mm_at_0.10mm
-F.Cu,C1.2,/GND,3,0.35 0.35 0.35
+F.Cu,C1.2,/GND,2,0.35 0.35
 F.Cu,C10.2,/GND,3,0.25 0.25 0.25
-F.Cu,C11.2,/GND,3,0.25 0.25 0.25
+F.Cu,C11.2,/GND,2,0.25 0.25
 F.Cu,C13.2,/GND,2,0.25 0.25
 F.Cu,C15.2,/GND,3,0.25 0.25 0.25
 F.Cu,C16.2,/GND,3,0.35 0.35 0.35

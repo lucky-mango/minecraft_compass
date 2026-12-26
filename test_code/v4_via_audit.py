@@ -33,9 +33,12 @@ def board_vias(text):
 
 
 def gerber(text):
-    """Return flashed vias and actual filled copper by net and primitive type."""
+    """Read V4 copper by net, or negative solder-mask artwork as openings."""
     assert "%FSLAX46Y46*%" in text and "%MOMM*%" in text
     assert "%LPD*%" in text and "%LPC" not in text
+    mask = "%TF.FileFunction,Soldermask," in text
+    if mask:
+        assert "%TF.FilePolarity,Negative*%" in text
     shapes = defaultdict(list)
     apertures, flashes = {}, {}
     net = role = region = last = None
@@ -61,6 +64,9 @@ def gerber(text):
         elif line.startswith("X"):
             x, y, op = re.fullmatch(r"X(-?\d+)Y(-?\d+)D0([123])\*", line).groups()
             point = (int(x) / 1e6, -int(y) / 1e6)
+            if mask:
+                assert op == "3" and region is None  # V4 mask files use flashes only
+                net = "mask"
             assert net
             if region is not None:
                 assert op == ("1" if region else "2")
@@ -93,6 +99,19 @@ def gerber(text):
             raise ValueError(f"Unsupported Gerber command {line}")
     assert region is None
     return flashes, {k: s.union_all(parts) for k, parts in shapes.items()}
+
+
+def check_tenting(vias, fab):
+    # Same-net overlap can pass DRC even when a hole opens into a solder pad.
+    for name in ("v4-F_Mask.gts", "v4-B_Mask.gbs"):
+        _, shapes = gerber(fab.read(name).decode())
+        openings = shapes["mask", "pad"]
+        gap, xy, net = min(
+            (s.Point(round(x, 3), round(y, 3)).distance(openings) - drill / 2, (x, y), net)
+            for (x, y), (net, _, drill) in vias.items()
+        )
+        assert gap > 0, ("via drill intersects mask opening", name, xy, net, gap)
+        print(f"{name}: closest via drill to mask opening {gap:.4f} mm at {xy} {net}")
 
 
 def connectivity(layers, drill, vias):
@@ -171,6 +190,7 @@ def main():
     vias = board_vias((ROOT / "v4.kicad_pcb").read_text(encoding="utf8"))
     layers = []
     with ZipFile(ROOT / "exports/v4-Gerbers.zip") as fab:
+        check_tenting(vias, fab)
         for name in LAYERS:
             flashes, shapes = gerber(fab.read(name).decode())
             assert flashes == {xy: v[:2] for xy, v in vias.items()}, name
