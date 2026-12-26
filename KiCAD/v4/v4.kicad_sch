@@ -26,6 +26,7 @@
 (rectangle(start 247.65 29.21)(end 403.86 93.98)(stroke(width 0.23)(type default)(color 55 103 125 1))(fill(type none))(uuid "c01d64db-b2ad-519d-8a03-273be1ac5dd3"))
 (text "03    5 V boost     /     automatic enable"(exclude_from_sim no)(at 251.46 35.56 0)(effects(font(size 1.72 1.72)) (justify left bottom))(uuid "3dd7b2b6-7d3f-56f9-a965-e5b9c1592491"))
 (text "C2 and C3 return directly to U1.4. Probe SW on L1.2. TP4 output is 5 V nominal."(exclude_from_sim no)(at 251.46 88.9 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "20d1e518-c82f-5162-af52-f242c3a89fdc"))
+(text "Start with R1 75k and R2 10.2k. Only for repeated loaded TP4 DC error, test R1 73.2k if high or 76.8k if low. See guide p15."(exclude_from_sim no)(at 251.46 92.075 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "3fbde14c-e71c-409f-873f-53e11172b073"))
 (rectangle(start 13.97 97.79)(end 144.78 187.96)(stroke(width 0.23)(type default)(color 55 103 125 1))(fill(type none))(uuid "f88a25c3-f613-5efb-88f3-444648e9b900"))
 (text "04    Controller and battery sense"(exclude_from_sim no)(at 17.78 104.14 0)(effects(font(size 1.72 1.72)) (justify left bottom))(uuid "cd3085c4-42f0-519c-bc53-6662094458e2"))
 (text "ADC GPIO3. DATA GPIO21. USB GPIO8. GPIO2 pulled up by R27."(exclude_from_sim no)(at 17.78 182.88 0)(effects(font(size 1.25 1.25)) (justify left bottom))(uuid "53722a00-cc52-5b41-a2d8-a4da1481efac"))

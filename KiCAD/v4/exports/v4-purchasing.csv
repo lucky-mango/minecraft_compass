@@ -25,7 +25,7 @@ C15,1,Suggested,Yageo,CC0603JRX7R9BB332,3.3 nF · U5 ramp timing,0603 · 50 V X7
 C16,1,Suggested,Samsung,CL10A105KO8NNNC,1 µF · eFuse input,0603 · 16 V X5R · 10%,Robu,Cart / search,,,,,https://robu.in/?s=CL10A105KO8NNNC&post_type=product,5
 C17 C23,2,Design,Murata,GRM31CR61A107MEA8L,100 µF each · parallel,1206 · 10 V X5R · 20%,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/murata/grm31cr61a107mea8l/capacitor-mlc-100uf-10v-1206/dp/4537688,5
 C22,1,Suggested,Samsung,CL10B103KB8NNNC,10 nF · MPU VLOGIC,0603 · 50 V X7R · 10%,element14 IN,Check stock,,,,,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408,5
-R1,1,Suggested,Vishay,TNPW060375K0BEEA,75 kΩ · upper feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060375k0beea/res-75k-0-1-0-125w-thin-film-smd/dp/3975698,6
+R1,1,Suggested,Vishay,TNPW060375K0BEEA,75 kΩ · upper feedback · start here,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ. Optional replacements only after DC tests on p15.,,,,,https://in.element14.com/vishay/tnpw060375k0beea/res-75k-0-1-0-125w-thin-film-smd/dp/3975698,6
 R2,1,Suggested,Vishay,TNPW060310K2BEEA,10.2 kΩ · lower feedback,0603 · 0.1% · 125 mW,element14 IN,Check stock / MOQ,,,,,https://in.element14.com/vishay/tnpw060310k2beea/res-10k2-0-1-0-125w-thin-film/dp/3975641RL,6
 R6 R7 R18 R25,4,Suggested,Yageo,RC0603FR-07100KL,100 kΩ · ADC / data / USB,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07100KL&post_type=product,6
 R26,1,Suggested,Yageo,RC0603FR-07150KL,150 kΩ · USB sense lower,0603 · 1% · 100 mW,Robu,Cart / search,,,,,https://robu.in/?s=RC0603FR-07150KL&post_type=product,21

@@ -20,6 +20,8 @@ Run the rail command below with --compare or --low-cell. [18 nominal runs](divid
 
 ## Choosing R1
 
+**Use the [expanded voltage screen](rail-window.md) for the current decision.** The older table and plot below cover TP4 and J1 only. With the far end included, three more fixed-divider cases miss the outer window. The expanded heavy-load sweep also reveals a weak-cell failure with an adjusted divider. Keep the electrical hold.
+
 Start with 75 kΩ and 10.2 kΩ (R1 and R2, 0603, 0.1%). Keep C12 open. C2 and C3 remain beside U1. C24 adds one more of the same 22 µF 0603 parts on the back. The [Samsung bias curve](https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do) suggests about 20.52 µF combined at 5 V. Use the actual three capacitors and verify loop stability. The [TI 1 kHz recommendation](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=15) is for larger effective capacitance. At 75 kΩ the former 220 pF gives 9.65 kHz.
 
 | Switching test | Result at TP4 and J1 |
@@ -36,7 +38,7 @@ The [PWM reference](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=5) spans
 
 1. With power off, check resistance, polarity and the slot. Isolate R14/R15 and USB. Use a current-limited source, dummy load and short probe returns. Verify U1 startup, TP2, SW, TP4, U5 limit and recovery. Check the matrix only after the rail is stable.
 2. Target 4.90–5.10 V under load. For a consistently high DC output with the nominal pair, test a single [73.2 kΩ R1](https://in.element14.com/panasonic/era3aeb7322v/res-73k2-0-1-0-1w-0603-thin-film/dp/4756899). For a consistently low output, test [76.8 kΩ](https://in.element14.com/te-connectivity/cpf0603b76k8e1/res-76k8-0-1-0-063w-0603-thin/dp/2331367). These are optional **replacements**. At nominal reference they shift the output by approximately 105 mV. A transient alone requires investigation of loop response, layout, load and wiring.
-3. Repeat after any change with R14 then R15 fitted, including all 25 frames, idle, load release and controlled reapplication at each input voltage. Reject peaks above 5.20 V or running dips below 4.80 V at either point. Check J3 current including XIAO and charging separately. With U5 at 0.847 A only 153 mA remains against [JST's 1 A rating with 28 AWG](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf). U5 bypass paths include R14 and the damping bank. Stop on unexpected limiting, heat, ringing or resets.
+3. Repeat after any change with R14 then R15 fitted, including all 25 frames, idle, load release and controlled reapplication at each input voltage. Reject peaks above 5.20 V or running dips below 4.80 V at TP4, J1 and the connected matrix. Check J3 current including XIAO and charging separately. With U5 at 0.847 A only 153 mA remains against [JST's 1 A rating with 28 AWG](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf). U5 bypass paths include R14 and the damping bank. Stop on unexpected limiting, heat, ringing or resets.
 
 ## Battery protection
 

@@ -22,7 +22,7 @@ IC1,1,Fit,QMC5883L,QMC5883L,QMC5883L,Magnetic field sensor for heading. I2C addr
 J1,1,Fit,MATRIX,SM03B-SRSS-TB(LF)(SN),JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,"Matrix output. Main matrix R1 is 470 ohms on DIN. Check bulk capacitance. 1 GND, 2 LED5, 3 DOUT",SM03B-SRSS-TB(LF)(SN),Design
 J3,1,Fit,BATTERY,SM02B-SRSS-TB(LF)(SN),V3_Battery_SH,"Protected 1S pack only. Pad 1 negative, pad 2 positive. No reverse protection. Check total current including XIAO against 1 A with 28 AWG.",SM02B-SRSS-TB(LF)(SN),Design
 L1,1,Fit,1uH,XEL4030-102MEC,IND_XEL4030-102MEC,Energy storage for U1. 1 uH shielded. SW on pad 2,XEL4030-102MEC,Design
-R1,1,Fit,75k 0.1%,,R_0603_1608Metric,Upper divider. Use with precision 10.2k at R2.,TNPW060375K0BEEA,Suggested
+R1,1,Fit,75k 0.1%,,R_0603_1608Metric,Upper divider with R2 10.2k. Start at 75k. For repeated loaded TP4 DC error only see guide p15 and optional R1 replacements in shopping list.,TNPW060375K0BEEA,Suggested
 R10,1,Fit,31.6k 0.1%,,R_0402_1005Metric,U5 upper overvoltage divider. 0.1%,RT0402BRD0731K6L,Suggested
 R11,1,Fit,10k 0.1%,,R_0402_1005Metric,U5 lower overvoltage divider. 0.1%,RT0402BRD0710KL,Suggested
 R12,1,Fit,2.7k,RC0603FR-072K7L,R_0603_1608Metric,"U5 boost input current limit. 1%, 0.78 A nominal for full-brightness compass frames",RC0603FR-072K7L,Suggested

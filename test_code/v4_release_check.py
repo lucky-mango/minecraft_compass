@@ -8,6 +8,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
+from v4_rail_window import audit, bounds
+
 ROOT = Path(__file__).resolve().parents[1] / "KiCAD/v4"
 EXPORTS = ROOT / "exports"
 
@@ -76,6 +78,10 @@ def check_parts(netlist, positions):
                   ("R4", "R5", "R19", "R27"), ("R12", "R21"), ("R6", "R7", "R18"), ("C2", "C3", "C24")):
         assert len({(bom[r]["Order code"], bom[r]["Footprint"]) for r in group}) == 1
     purchases = rows(EXPORTS / "v4-shopping-list.csv")
+    replacements = [r for r in purchases if r["Type"] == "Optional replacement"]
+    assert {r["Part number"] for r in replacements} == {"ERA3AEB7322V", "CPF0603B76K8E1"}
+    assert all(r["References"] == "R1" and r["Qty per build"] == "0"
+               and r["Link"].startswith("https://in.element14.com/") for r in replacements)
     assert len({r["Part number"] for r in purchases}) == len(purchases)
     for purchase in purchases:
         if purchase["Type"] == "PCB":
@@ -118,14 +124,14 @@ def check_rail_reports():
             assert all(float(row["C12_pF"]) == 0 and float(row["fitted_R1_k"]) == 75
                        and float(row["R2_k"]) == 10.2 for row in data)
         assert {float(row["cell_V"]) for row in data} == {3.1, 3.7, 4.2}
-        low = [min(float(row["min_running_V"]), float(row["J1_min_V"])) for row in data]
-        high = [max(float(row["peak_V"]), float(row["J1_max_V"])) for row in data]
+        low, high = zip(*(bounds(row) for row in data))
         failures = sum(a < 4.8 or b > 5.2 for a, b in zip(low, high))
         print(f"{name}: {min(low):.5f} to {max(high):.5f} V, {failures}/{len(data)} outside limits")
         if failures:
             print("Electrical hold: verify each board before release.")
         if name != "rail-corners":
             assert not failures, name
+    audit(root / "rail-window.csv")
 
 
 def artwork(data):

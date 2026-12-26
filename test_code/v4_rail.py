@@ -16,7 +16,7 @@ from v4_reconnect import circuit
 FIELDS = "cell_V local_uF wire C12_pF step_ns load_mA model_R1_k R2_k status peak_V min_running_V pre_step_peak_V release_peak_V remote_max_V remote_min_V TP2_max_V SW_max_V J1_max_V J1_min_V steady_min_V steady_max_V".split()
 
 
-def run(job):
+def run(job, *, include_means=False):
     root, case = job
     v, cap, wire, ff, step, ma, top, bottom = case
     os.chdir(tempfile.mkdtemp(dir=root))
@@ -46,8 +46,13 @@ def run(job):
     except RuntimeError as err:
         if "ngspice failed at run" not in str(err):
             raise
-        return [*case, "solver_failed", *([""]*12)]
-    t, bat, vin, out, sw, i, il, remote, j1 = np.loadtxt(tmp/"run.dat").T
+        return [*case, "solver_failed", *([""]*(15 if include_means else 12))]
+    return measure(tmp/"run.dat", case, include_means=include_means)
+
+
+def measure(path, case, *, include_means=False):
+    wire = case[2]
+    t, bat, vin, out, sw, i, il, remote, j1 = np.loadtxt(path).T
     assert all(np.isfinite(col).all() for col in (t, bat, vin, out, sw, i, il, remote, j1))
     assert t[0] == 0 and t[-1] >= .00345 and np.all(np.diff(t) >= 0)
     def minimum(x):
@@ -56,6 +61,13 @@ def run(job):
     results = [out.max(), minimum(out), out[t < .002].max(), out[t >= .0028].max(),
                remote.max() if wire else None, minimum(remote) if wire else None, vin.max(), sw.max(), j1.max(), minimum(j1),
                out[(t > .0026) & (t < .0028)].min(), out[(t > .0026) & (t < .0028)].max()]
+    if include_means:
+        # ngspice samples unevenly. Include the boundaries of the last 200 us
+        # before release and integrate in time rather than averaging rows.
+        times = np.r_[.0026, t[(t > .0026) & (t < .0028)], .0028]
+        for signal in (out, j1, remote if wire else None):
+            results.append(None if signal is None else
+                           np.trapezoid(np.interp(times, t, signal), times) / np.ptp(times))
     return [*case, "complete", *("" if a is None else f"{a:.5f}" for a in results)]
 
 
