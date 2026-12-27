@@ -1,0 +1,41 @@
+Part number,References,Units per board,Vendor,Listing,Note
+IP5306-I2C,U1,1,Varnitronics,https://www.varnitronics.com/components/p/ip5306-i2c-C488349,C488349 only. Check variant and lot.
+SN74AHCT1G125DBVR,U2,1,element14 IN,https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389,DBV only. DCK does not fit.
+113991054,U3,1,Robu,https://robu.in/product/seeed-studio-xiao-esp32c3-tiny-mcu-board-with-wi-fi-and-ble-battery-charge-supported-power-efficiency-and-rich-interface/,
+MPU-6050,U4,1,Microplacer,https://lcscindia.com/part/MPU-6050,
+TPS259573DSGR,U5,1,Mouser IN,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR,
+TCM809LENB713,U6,1,element14 IN,https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744,
+SN74LVC1G07DBVR,U7,1,Mouser IN,https://www.mouser.in/en/c/?q=SN74LVC1G07DBV,Open-drain KEY driver
+QMC5883L,IC1,1,Probots,https://probots.co.in/qmc5883l-ic.html,
+XEL4030-102MEC,L1,1,Mouser IN,https://www.mouser.in/en/ProductDetail/Coilcraft/XEL4030-102MEC?qs=chTDxNqvsynxP6L4IWrGOQ%3D%3D,Check startup and temperature.
+SM03B-SRSS-TB(LF)(SN),J1,1,Robu,https://robu.in/product-category/male-pin-connector/,
+SM02B-SRSS-TB(LF)(SN),J3,1,Robu,https://robu.in/product-category/male-pin-connector/,Pin 2 positive. Verify cable.
+RDNA-B34.4,D1,1,RoboticsDNA,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product,
+RDNA-C40.3,D2,1,RoboticsDNA,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product,
+RDNA-B34.2,D3,1,RoboticsDNA,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product,
+CL10A226MO7JZNC,C1 C2 C3 C24 C25,5,Robu,https://robu.in/?s=CL10A226MO7JZNC&post_type=product,"Boost input, output and BAT sense"
+0603X106K160NT,C4 C26,2,Robu,https://robu.in/?s=0603X106K160NT&post_type=product,MPU supply and isolated U1 VIN
+GRM188R71H104KA93D,C5 C6 C8 C18 C20 C21 C27,7,Robu,https://robu.in/?s=GRM188R71H104KA93D&post_type=product,Bypass
+CL10B222KB8NNNC,C7,1,Robu,https://robu.in/?s=CL10B222KB8NNNC&post_type=product,
+GRM188R71H224KAC4D,C9,1,element14 IN,https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525,
+CL10A475MO8NNNC,C10,1,Evelta,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/,
+CC0603JRX7R9BB332,C15,1,Robu,https://robu.in/product/cc0603jrx7r9bb332-yageo-cap-ceramic-0-0033uf-50v-x7r-5-pad-smd-0603-125c-t-r/,
+CL10A105KO8NNNC,C16,1,Robu,https://robu.in/?s=CL10A105KO8NNNC&post_type=product,
+GRM31CR61A107MEA8L,C17 C23,2,element14 IN,https://in.element14.com/murata/grm31cr61a107mea8l/capacitor-mlc-100uf-10v-1206/dp/4537688,Check combined capacitance at 4.2 V
+CL10B103KB8NNNC,C22,1,element14 IN,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408,
+RC0603FR-072K2L,R4 R5,2,element14 IN,https://in.element14.com/yageo/rc0603fr-072k2l/res-2k2-1-0-1w-0603-thick-film/dp/2421864,3.3 V bus pull-ups
+RC0603FR-07100KL,R6 R7 R18 R25,4,Robu,https://robu.in/?s=RC0603FR-07100KL&post_type=product,
+RC0603FR-0710KL,R9,1,element14 IN,https://in.element14.com/yageo/rc0603fr-0710kl/res-10k-1-0-1w-0603-thick-film/dp/2421850,KEY series resistor
+RT0402BRD0731K6L,R10,1,LionCircuits,https://www.lioncircuits.com/parts/RT0402BRD0731K6L,
+RT0402BRD0710KL,R11,1,Robu,https://robu.in/?s=RT0402BRD0710KL&post_type=product,
+RC0603FR-072K7L,R12 R21,2,element14 IN,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530,
+RC0603JR-070RL,R13 R14 R15,3,Robu,https://robu.in/?s=RC0603JR-070RL&post_type=product,
+CRCW08051R00FKEAHP,R16 R22 R23 R24,4,element14 IN,https://in.element14.com/vishay/crcw08051r00fkeahp/res-1r-1-0-5w-0805-thick-film/dp/2614328,Pulse type. Check repetitive drift.
+RC0603FR-07100RL,R17,1,Robu,https://robu.in/?s=RC0603FR-07100RL&post_type=product,
+RC0603FR-074K7L,R19 R27,2,Robu,https://robu.in/?s=RC0603FR-074K7L&post_type=product,
+RC0603FR-071KL,R20,1,Robu,https://robu.in/?s=RC0603FR-071KL&post_type=product,
+RC0603FR-07150KL,R26,1,Robu,https://robu.in/?s=RC0603FR-07150KL&post_type=product,
+RL0603FR-070R5L,R28,1,element14 IN,https://in.element14.com/yageo/rl0603fr-070r5l/res-0r5-1-0-1w-0603-thick-film/dp/3497005,BAT sense only
+SHR-02V-S-B,J3 mate,1,element14 IN,https://in.element14.com/jst-japan-solderless-terminals/shr-02v-s-b/connector-housing-2way/dp/1679108,Accessory. Verify fit and polarity.
+SHR-03V-S-B,J1 mates,2,element14 IN,https://in.element14.com/jst-japan-solderless-terminals/shr-03v-s-b/housing-crimp-receptacle-1mm-3way/dp/1679109,Accessory. Verify fit and polarity.
+ASSHSSH28K152,Leads,5,element14 IN,https://in.element14.com/jst-japan-solderless-terminals/asshssh28k152/cable-assy-crimp-socket-crimp/dp/5110499,Accessory. Verify fit and polarity.

@@ -1,0 +1,38 @@
+References,Quantity,Value,Package,Part number,Vendor,Note,Listing
+U1,1,IP5306-I2C,ESOP-8,IP5306-I2C,Varnitronics,C488349 only. Check variant and lot.,https://www.varnitronics.com/components/p/ip5306-i2c-C488349
+U2,1,SN74AHCT1G125DBVR,SOT-23-5,SN74AHCT1G125DBVR,element14 IN,DBV only. DCK does not fit.,https://in.element14.com/texas-instruments/sn74ahct1g125dbvr/ic-74ahct-single-gate-smd/dp/3119389
+U3,1,XIAO-ESP32-C3,XIAO,113991054,Robu,,https://robu.in/product/seeed-studio-xiao-esp32c3-tiny-mcu-board-with-wi-fi-and-ble-battery-charge-supported-power-efficiency-and-rich-interface/
+U4,1,MPU-6050,QFN-24,MPU-6050,Microplacer,,https://lcscindia.com/part/MPU-6050
+U5,1,TPS259573DSGR,WSON-8,TPS259573DSGR,Mouser IN,,https://www.mouser.in/en/ProductDetail/Texas-Instruments/TPS259573DSGR
+U6,1,TCM809LENB713,SOT-23-3,TCM809LENB713,element14 IN,,https://in.element14.com/microchip/tcm809lenb713/reset-monitor-4-63v-sot-23b-3/dp/9762744
+U7,1,SN74LVC1G07DBVR,SOT-23-5,SN74LVC1G07DBVR,Mouser IN,Open-drain KEY driver,https://www.mouser.in/en/c/?q=SN74LVC1G07DBV
+IC1,1,QMC5883L,LGA,QMC5883L,Probots,,https://probots.co.in/qmc5883l-ic.html
+L1,1,1uH,XEL4030,XEL4030-102MEC,Mouser IN,Check startup and temperature.,https://www.mouser.in/en/ProductDetail/Coilcraft/XEL4030-102MEC?qs=chTDxNqvsynxP6L4IWrGOQ%3D%3D
+J1,1,MATRIX,SH 3 pin,SM03B-SRSS-TB(LF)(SN),Robu,,https://robu.in/product-category/male-pin-connector/
+J3,1,BATTERY,SH 2 pin,SM02B-SRSS-TB(LF)(SN),Robu,Pin 2 positive. Verify cable.,https://robu.in/product-category/male-pin-connector/
+D1,1,Green,0402,RDNA-B34.4,RoboticsDNA,,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
+D2,1,Blue,0402,RDNA-C40.3,RoboticsDNA,,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
+D3,1,Orange,0402,RDNA-B34.2,RoboticsDNA,,https://roboticsdna.in/shop/?filter_category=smd-led&post_type=product
+C1 C2 C3 C24 C25,5,22uF,0603,CL10A226MO7JZNC,Robu,"Boost input, output and BAT sense",https://robu.in/?s=CL10A226MO7JZNC&post_type=product
+C4 C26,2,10uF,0603,0603X106K160NT,Robu,MPU supply and isolated U1 VIN,https://robu.in/?s=0603X106K160NT&post_type=product
+C5 C6 C8 C18 C20 C21 C27,7,100nF,0603,GRM188R71H104KA93D,Robu,Bypass,https://robu.in/?s=GRM188R71H104KA93D&post_type=product
+C7,1,2.2nF,0603,CL10B222KB8NNNC,Robu,,https://robu.in/?s=CL10B222KB8NNNC&post_type=product
+C9,1,220nF,0603,GRM188R71H224KAC4D,element14 IN,,https://in.element14.com/murata/grm188r71h224kac4d/cap-0-22-f-50v-10-x7r-0603/dp/2688525
+C10,1,4.7uF,0603,CL10A475MO8NNNC,Evelta,,https://evelta.com/passive-components/capacitors/smd-multilayer-ceramic-capacitors/
+C15,1,3.3nF,0603,CC0603JRX7R9BB332,Robu,,https://robu.in/product/cc0603jrx7r9bb332-yageo-cap-ceramic-0-0033uf-50v-x7r-5-pad-smd-0603-125c-t-r/
+C16,1,1uF,0603,CL10A105KO8NNNC,Robu,,https://robu.in/?s=CL10A105KO8NNNC&post_type=product
+C17 C23,2,100uF 10V,1206,GRM31CR61A107MEA8L,element14 IN,Check combined capacitance at 4.2 V,https://in.element14.com/murata/grm31cr61a107mea8l/capacitor-mlc-100uf-10v-1206/dp/4537688
+C22,1,10nF,0603,CL10B103KB8NNNC,element14 IN,,https://in.element14.com/samsung-electro-mechanics/cl10b103kb8nnnc/cap-0-01uf-50v-mlcc-0603/dp/3013408
+R4 R5,2,2.2k,0603,RC0603FR-072K2L,element14 IN,3.3 V bus pull-ups,https://in.element14.com/yageo/rc0603fr-072k2l/res-2k2-1-0-1w-0603-thick-film/dp/2421864
+R6 R7 R18 R25,4,100k,0603,RC0603FR-07100KL,Robu,,https://robu.in/?s=RC0603FR-07100KL&post_type=product
+R9,1,10k,0603,RC0603FR-0710KL,element14 IN,KEY series resistor,https://in.element14.com/yageo/rc0603fr-0710kl/res-10k-1-0-1w-0603-thick-film/dp/2421850
+R10,1,31.6k 0.1%,0402,RT0402BRD0731K6L,LionCircuits,,https://www.lioncircuits.com/parts/RT0402BRD0731K6L
+R11,1,10k 0.1%,0402,RT0402BRD0710KL,Robu,,https://robu.in/?s=RT0402BRD0710KL&post_type=product
+R12 R21,2,2.7k,0603,RC0603FR-072K7L,element14 IN,,https://in.element14.com/yageo/rc0603fr-072k7l/res-2k7-1-0-1w-0603-thick-film/dp/9238530
+R13 R14 R15,3,0R,0603,RC0603JR-070RL,Robu,,https://robu.in/?s=RC0603JR-070RL&post_type=product
+R16 R22 R23 R24,4,1R HP,0805,CRCW08051R00FKEAHP,element14 IN,Pulse type. Check repetitive drift.,https://in.element14.com/vishay/crcw08051r00fkeahp/res-1r-1-0-5w-0805-thick-film/dp/2614328
+R17,1,100R,0603,RC0603FR-07100RL,Robu,,https://robu.in/?s=RC0603FR-07100RL&post_type=product
+R19 R27,2,4.7k,0603,RC0603FR-074K7L,Robu,,https://robu.in/?s=RC0603FR-074K7L&post_type=product
+R20,1,1k,0603,RC0603FR-071KL,Robu,,https://robu.in/?s=RC0603FR-071KL&post_type=product
+R26,1,150k,0603,RC0603FR-07150KL,Robu,,https://robu.in/?s=RC0603FR-07150KL&post_type=product
+R28,1,0R5,0603,RL0603FR-070R5L,element14 IN,BAT sense only,https://in.element14.com/yageo/rl0603fr-070r5l/res-0r5-1-0-1w-0603-thick-film/dp/3497005
