@@ -2,3 +2,4 @@ exports/gerbers/* binary
 exports/*.step binary
 exports/*.pdf binary
 exports/*.svg binary
+Compass.3dshapes/*.step binary

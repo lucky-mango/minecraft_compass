@@ -289,7 +289,7 @@
 		(thermal_gap 0.18)
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.3x2.3mm.step"
+	(model "${KIPRJMOD}/Compass.3dshapes/IP5306-I2C_ESOP8.step"
 		(offset
 			(xyz 0 0 0)
 		)
