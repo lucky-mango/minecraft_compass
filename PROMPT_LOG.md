@@ -390,3 +390,9 @@ Confirmed that the schematic, BOM, orders and placements match the owner-edited 
 The owner requested verification of the funnel dimensions and approved a separate FreeCAD revision to improve solder clearance. Measured 1.150 mm at the PCB and 0.200219 mm at the thin end. Created minecraftCompassVer.4_AI.FCStd with 0.175 mm outward offsets per opening edge and a 5.617581 degree taper over 3.05 mm.
 
 FreeCAD 1.0.1 reopened and recomputed all affected features without errors. Verified one valid top plate solid, a fully constrained sketch, all 56 opening centers, and 0.800 mm and 0.200 mm widths across all 94 dividers. The original SHA-256 matched. In plan view 172 of 224 KiCad LED pads still extend under the grid by up to 0.357 mm. The model leaves 0.14 mm above the solder mask. Flush seating with actual solder joints needs a physical fit check.
+
+## 2026-12-29 - Reduce the AI front screen to 0.50 mm
+
+The owner requested removing 0.25 mm from inside each LED cavity while preserving the divider widths. Deepened the AI model's grid-funnel pocket from 3.05 to 3.30 mm and adjusted the taper to 5.194429 degrees.
+
+FreeCAD 1.0.1 reopened and recomputed the model without errors. The top plate is one valid solid. Verified 0.50 mm of material across all 56 cavity ends, 0.80 and 0.20 mm widths on all 94 dividers, and matching exterior geometry and assembly placements. Physical screen thickness and PCB fit remain untested.
