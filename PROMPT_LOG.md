@@ -376,3 +376,7 @@ The owner asked for a visible U1 model in KiCad and clarified that their input q
 Replaced a missing HSOP model link on the V5 board and library footprint with a project-relative IP5306-I2C STEP built to nominal package dimensions from page 10. Refreshed the assembly STEP, both previews and a detail render. Enabled SMD visibility in an isolated preview configuration only. Left the user's open editor and global settings unchanged.
 
 Only the model link changed in the board and footprint. DRC, opens, parity and V5 release checks passed. FreeCAD verified nine seated contacts, one valid package solid, all 60 assembly references including U1 and no U1 intersections over 0.0001 mm³. The STEP importer logged unresolved-reference messages for U6 and U2. Both are present in the output. The model is illustrative and does not qualify battery operation or 5 V regulation. No schematic, copper, fabrication, firmware or V4 changes.
+
+## 2026-12-28 - Publish V4 routing edits
+
+Published the owner's saved V4 trace-width and routing edits on BAT_F, V5 and VIN and the rear silkscreen changes. Matched the board by SHA-256 to the reviewed snapshot and refreshed the two affected Gerbers and fabrication ZIP. The review passed ERC, DRC, schematic parity, copper refill, BOM and placement checks and all 83 vias. Bare-board prototype only. The prior fixed-divider simulations still have 9 of 12 corners outside the voltage window, and bench qualification remains open.
