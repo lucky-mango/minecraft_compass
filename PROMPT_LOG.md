@@ -384,3 +384,9 @@ Published the owner's saved V4 trace-width and routing edits on BAT_F, V5 and VI
 ## 2026-12-28 - Synchronize V4 release documents
 
 Confirmed that the schematic, BOM, orders and placements match the owner-edited V4. Refreshed KiCad reports, via measurements, STEP and preview renders, and current board artwork and notes in the guide. The bare-board Gerbers already match. Physical 5 V qualification remains open.
+
+## 2026-12-29 - Thin the V4 top plate LED grid in an AI copy
+
+The owner requested verification of the funnel dimensions and approved a separate FreeCAD revision to improve solder clearance. Measured 1.150 mm at the PCB and 0.200219 mm at the thin end. Created minecraftCompassVer.4_AI.FCStd with 0.175 mm outward offsets per opening edge and a 5.617581 degree taper over 3.05 mm.
+
+FreeCAD 1.0.1 reopened and recomputed all affected features without errors. Verified one valid top plate solid, a fully constrained sketch, all 56 opening centers, and 0.800 mm and 0.200 mm widths across all 94 dividers. The original SHA-256 matched. In plan view 172 of 224 KiCad LED pads still extend under the grid by up to 0.357 mm. The model leaves 0.14 mm above the solder mask. Flush seating with actual solder joints needs a physical fit check.
