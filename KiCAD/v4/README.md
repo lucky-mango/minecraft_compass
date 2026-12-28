@@ -9,7 +9,7 @@
 All 22 capacitors and 26 resistors have a reference using V3's 0.8 × 0.8 mm lettering and 0.15 mm strokes. See the [front](exports/v4-top.png) and [back](exports/v4-bottom.png) with components installed.
 
 - **Unboxed** references are on the component side. The six fitted rear parts are R23–R27 and C24.
-- **BOX = FRONT** on the back identifies nearby front parts where a full-size label would cover a pad or component. The five boxes identify R19/R20, R22, R11/R10, R17/R18 and the group C13/C3/R8/C2/C11. Flip the board left to right to locate these parts. Keep the USB connector on the left when reading the front and on the right when reading the back.
+- **Boxed labels** on the back identify nearby front parts where a full-size label would cover a pad or component. The five boxes identify R19/R20, R22, R11/R10, R17/R18 and the group C13/C3/R8/C2/C11. Flip the board left to right to locate these parts. Keep the USB connector on the left when reading the front and on the right when reading the back.
 - **Leave C12, C13 and R8 empty** for the initial build. A box indicates the mounting side only. Use the [assembly map](exports/v4-assembly.svg) to confirm the exact pads.
 
 Use the local [Gerber archive](exports/v4-Gerbers.zip) for this artwork. The signed Cuprio V4-2 revision 1 archive predates these labels and omits the local U3 and U5 stencil windows.

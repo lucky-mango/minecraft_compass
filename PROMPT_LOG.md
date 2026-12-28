@@ -380,3 +380,7 @@ Only the model link changed in the board and footprint. DRC, opens, parity and V
 ## 2026-12-28 - Publish V4 routing edits
 
 Published the owner's saved V4 trace-width and routing edits on BAT_F, V5 and VIN and the rear silkscreen changes. Matched the board by SHA-256 to the reviewed snapshot and refreshed the two affected Gerbers and fabrication ZIP. The review passed ERC, DRC, schematic parity, copper refill, BOM and placement checks and all 83 vias. Bare-board prototype only. The prior fixed-divider simulations still have 9 of 12 corners outside the voltage window, and bench qualification remains open.
+
+## 2026-12-28 - Synchronize V4 release documents
+
+Confirmed that the schematic, BOM, orders and placements match the owner-edited V4. Refreshed KiCad reports, via measurements, STEP and preview renders, and current board artwork and notes in the guide. The bare-board Gerbers already match. Physical 5 V qualification remains open.
