@@ -402,3 +402,9 @@ FreeCAD 1.0.1 reopened and recomputed the model without errors. The top plate is
 The owner reported that the two case screws sat proud and chose to keep the existing 61° angle for a trial fit. In minecraftCompassVer.4_AI.FCStd, increased the mouth diameter of countersink_1 and countersink_2 to 6.317809 mm and the drill depth of each hole feature to 2.70 mm. The conical seats now extend 2.646495 mm from the underside.
 
 FreeCAD 1.0.1 reopened the saved model and recomputed both holes and the dependent features without errors. The bottom plate is one valid solid. The two seats account for the 4.545106 mm³ removed. Both hole centers, 3.20 mm through-bores, other bodies and assembly placements were preserved. Physical flush seating still needs a test print with the actual screws.
+
+## 2027-01-01 - Add straight entrances to the V4 bottom-plate countersinks
+
+The owner clarified that both seats should start 0.10 mm inside the bottom plate with the original 6.20 mm opening. The total seating change remains 0.10 mm from the original design. Added a fully constrained sketch linked to the screw boss centers and a 0.10 mm annular pad named Straight countersink entrances in minecraftCompassVer.4_AI.FCStd. Left automatic face refinement off because it invalidated the trial solid.
+
+FreeCAD reopened the saved model and recomputed the affected features with no errors. Both 6.20 mm cylindrical entrances run from 0 to 0.10 mm, followed by the 61-degree tapers to 2.646495 mm and the original 3.20 mm through-bores. The bottom plate is one valid solid. The top plate and assembly placements are unchanged. A test print with the actual screws is still needed to confirm flush seating.
