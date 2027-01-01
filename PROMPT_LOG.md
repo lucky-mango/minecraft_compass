@@ -396,3 +396,9 @@ FreeCAD 1.0.1 reopened and recomputed all affected features without errors. Veri
 The owner requested removing 0.25 mm from inside each LED cavity while preserving the divider widths. Deepened the AI model's grid-funnel pocket from 3.05 to 3.30 mm and adjusted the taper to 5.194429 degrees.
 
 FreeCAD 1.0.1 reopened and recomputed the model without errors. The top plate is one valid solid. Verified 0.50 mm of material across all 56 cavity ends, 0.80 and 0.20 mm widths on all 94 dividers, and matching exterior geometry and assembly placements. Physical screen thickness and PCB fit remain untested.
+
+## 2027-01-01 - Deepen both bottom-plate screw seats by 0.10 mm
+
+The owner reported that the two case screws sat proud and chose to keep the existing 61° angle for a trial fit. In minecraftCompassVer.4_AI.FCStd, increased the mouth diameter of countersink_1 and countersink_2 to 6.317809 mm and the drill depth of each hole feature to 2.70 mm. The conical seats now extend 2.646495 mm from the underside.
+
+FreeCAD 1.0.1 reopened the saved model and recomputed both holes and the dependent features without errors. The bottom plate is one valid solid. The two seats account for the 4.545106 mm³ removed. Both hole centers, 3.20 mm through-bores, other bodies and assembly placements were preserved. Physical flush seating still needs a test print with the actual screws.
